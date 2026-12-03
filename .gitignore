@@ -7,7 +7,7 @@ bin/
 .env.test.local
 .env.bak.*
 logs/
-backups/
+/backups/
 docs-site/dist/
 docs-site/.astro/
 playwright-report/
