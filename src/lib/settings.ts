@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { systemSettings } from "@/db/schema";
 import { encryptSetupToken, decryptSetupToken } from "./setup-token";
+import { isValidIanaTimezone } from "./analytics/definitions";
 
 // Section E: Security settings schema
 export const SecuritySettingsSchema = z.object({
@@ -82,12 +83,17 @@ export const LabelConfigSchema = z.object({
 
 export const DefaultColumnConfigSchema = z.object({
   name: z.string().min(1),
+  category: z.enum(["todo", "active", "done"]).optional(),
   wipLimit: z.number().int().min(0).nullable().default(null),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Must be valid hex color"),
 });
 
 export const AppearanceSettingsSchema = z.object({
   defaultTheme: z.enum(["light", "dark", "system"]).default("system"),
+  timezone: z
+    .string()
+    .refine(isValidIanaTimezone, "Must be a valid IANA timezone")
+    .default("UTC"),
   dateTimeFormat: z.enum([
     "YYYY-MM-DD HH:mm",
     "MM/DD/YYYY hh:mm A",
@@ -108,10 +114,10 @@ export const AppearanceSettingsSchema = z.object({
     { name: "backend", color: "#F59E0B" },
   ]),
   defaultColumns: z.array(DefaultColumnConfigSchema).default([
-    { name: "Backlog", wipLimit: null, color: "#434B56" },
-    { name: "In Progress", wipLimit: 5, color: "#C84317" },
-    { name: "Review", wipLimit: 3, color: "#C2410C" },
-    { name: "Done", wipLimit: null, color: "#15803D" },
+    { name: "Backlog", category: "todo", wipLimit: null, color: "#434B56" },
+    { name: "In Progress", category: "active", wipLimit: 5, color: "#C84317" },
+    { name: "Review", category: "active", wipLimit: 3, color: "#C2410C" },
+    { name: "Done", category: "done", wipLimit: null, color: "#15803D" },
   ]),
 });
 export type AppearanceSettings = z.infer<typeof AppearanceSettingsSchema>;
@@ -162,6 +168,14 @@ export const NotificationsSettingsSchema = z.object({
 });
 export type NotificationsSettings = z.infer<typeof NotificationsSettingsSchema>;
 
+export const BackupSettingsSchema = z.object({
+  enabled: z.boolean().default(false),
+  intervalHours: z.number().int().min(1).max(168).default(24),
+  retentionCount: z.number().int().min(1).max(90).default(7),
+  includeMinio: z.boolean().default(true),
+});
+export type BackupSettings = z.infer<typeof BackupSettingsSchema>;
+
 export const SETTINGS_SCHEMAS = {
   security: SecuritySettingsSchema,
   storage: StorageSettingsSchema,
@@ -169,6 +183,7 @@ export const SETTINGS_SCHEMAS = {
   appearance: AppearanceSettingsSchema,
   team_default_columns: TeamDefaultColumnsSchema,
   notifications: NotificationsSettingsSchema,
+  backups: BackupSettingsSchema,
 } as const;
 
 export type SettingKey = keyof typeof SETTINGS_SCHEMAS;

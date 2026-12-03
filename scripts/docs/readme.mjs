@@ -10,7 +10,7 @@ function renderReadmeRoadmapSection(versionInfo, docsSiteUrl) {
     "- **Ticketing and Workflow**: Ticket dependencies and subtasks, Sprints and cycles, Ticket templates and recurring tickets, Bulk actions and multi-select, Saved views and custom filters",
     "- **Views and Analytics**: List and table view, My Work, Cycle time and WIP metrics",
     "- **Git and Developer Integrations**: Inbound GitHub and GitLab webhooks, Email-to-ticket and public intake form, Personal API tokens",
-    "- **Security, Audit, and Operations**: Audit log viewer, Two-factor authentication, passkeys, and SSO, Backup and restore UI",
+    "- **Security, Audit, and Operations**: Audit log viewer, Passkeys (WebAuthn), Backup and restore UI",
     "",
     "- **Out of scope**: Docker / container images, native desktop and mobile apps.",
     `- **Full details**: [Patchwork v1.0.0 Roadmap](${docsSiteUrl}documentation/project/roadmap/)`,

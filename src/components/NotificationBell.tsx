@@ -141,7 +141,7 @@ export function NotificationBell({
         {unreadCount > 0 && (
           <span
             data-testid="notification-unread-badge"
-            className="absolute -top-1.5 -right-1.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--pw-accent)] px-1 py-0.2 font-mono text-[10px] font-bold leading-tight text-white tabular-nums"
+            className="absolute -top-1.5 -right-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--pw-accent)] px-1 font-mono text-[10px] font-bold leading-none text-white tabular-nums"
           >
             {badgeText}
           </span>

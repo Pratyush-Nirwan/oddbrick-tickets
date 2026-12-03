@@ -6,6 +6,38 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [v0.9.0] - 2026-12-03
+
+### Highlights
+- Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
+- Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.
+- External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.
+
+### Added
+- **Boards:** Added `Shift`/`Cmd`/`Ctrl`-click multi-select bulk actions and pinned sidebar Saved Views.
+- **Boards:** Added a cross-board `/my-work` workspace with Assigned, Watching, Created, Due soon, and Overdue tabs.
+- **Boards:** Added a sortable, paginated, inline-editable List and Table board view plus `/view list` command.
+- **Boards:** Added admin-only `/analytics` organization-wide telemetry, team/board matrix, risk mix, and CSV export.
+- **Boards:** Added board Cycle Time, Lead Time, Throughput, Time in Column, and WIP metrics with SVG charts and table toggles.
+- **Boards:** Added board sprints (`upcoming`, `active`, `completed`), ticket rollover, burndown/velocity charts, and `/sprint` command.
+- **Tickets:** Added board ticket templates and worker-scheduled daily/weekly/monthly recurring ticket generation.
+- **Tickets:** Added cycle-checked ticket dependencies, checklist subtasks, board badges, and `/depends` + `/subtask` commands.
+- **Tickets:** Added token-protected `/intake/[slug]` public bug-report forms and `/api/intake/email` bridge.
+- **Tickets:** Hardened single-writer ticket activity logs, workflow column categories, and historical backfill migration.
+- **System Configuration:** Added append-only security audit logging, `/api/system/audit-logs`, and a filterable CSV-exportable Audit Log viewer.
+- **System Configuration:** Added organization timezone setting and default column workflow categories in Appearance settings.
+- **System Configuration:** Added scheduled PostgreSQL and MinIO backup archives, SHA-256 verification, download, and guarded restore UI.
+- **Security:** Added scoped personal access tokens (`pw_pat_...`) with Bearer auth and Account Settings UI.
+- **Security:** Added WebAuthn passkey registration, management, and passwordless sign-in alongside email and password.
+- **Webhooks:** Added HMAC/token-verified inbound GitHub & GitLab webhooks for auto-linking PRs/commits and transitions.
+- **Interface:** Added custom `404` and `500` error boundary pages with retry and workspace recovery actions.
+- **Interface:** Replaced the stacked org list with a compact org switcher dropdown and streamlined the workspace sidebar.
+
+### Fixed
+- **Installer:** Updated `getMigrationStatus` and diagnostics to track migrations `0012` through `0023`.
+- **Security:** Closed `POST /api/auth/register` on un-setup instances so public registration cannot bypass the Admin Setup Token.
+- **Interface:** Added modal `Escape` dismissal, control `aria-label` attributes, keyboard-focusable columns, and contrast fixes.
+
 ## [v0.8.1-beta] - 2026-11-28
 
 ### Highlights
@@ -92,7 +124,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Documentation:** Added the Astro Starlight documentation site with generated references, coverage checks, and automated screenshots ([docs](/introduction/overview/)).
 - **Performance:** Added shared UI motion primitives, geometry-matched skeleton loaders, error boundaries, and a Reduce motion toggle ([docs](/user-guide/shortcuts-and-themes/)).
 
-[Unreleased]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.1-beta...HEAD
+[Unreleased]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.9.0...HEAD
+[v0.9.0]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.1-beta...v0.9.0
 [v0.8.1-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.0-beta...v0.8.1-beta
 [v0.8.0-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.7.1-beta...v0.8.0-beta
 [v0.7.1-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.7.0-beta...v0.7.1-beta

@@ -85,7 +85,7 @@ if (isTTY) {
   let clack;
   try {
     clack = await import("@clack/prompts");
-  } catch {}
+  } catch { }
 
   if (clack) {
     clack.intro("Patchwork Development Database Seeder");
@@ -160,7 +160,7 @@ async function ensureBucket() {
   } catch {
     try {
       await s3.send(new CreateBucketCommand({ Bucket: s3Bucket }));
-    } catch {}
+    } catch { }
   }
 }
 
@@ -173,7 +173,7 @@ async function deleteMinioObjects(keys) {
         Delete: { Objects: keys.map((k) => ({ Key: k })), Quiet: true },
       })
     );
-  } catch {}
+  } catch { }
 }
 
 async function deleteOrgMinioObjects(orgId) {
@@ -187,7 +187,7 @@ async function deleteOrgMinioObjects(orgId) {
     if (listRes.Contents && listRes.Contents.length > 0) {
       await deleteMinioObjects(listRes.Contents.map((c) => c.Key).filter(Boolean));
     }
-  } catch {}
+  } catch { }
 }
 
 // Helper to create simple valid PDF buffer
@@ -233,7 +233,7 @@ async function extractText(filename, contentType, buffer) {
       const pdfParse = pdfParseModule.default || pdfParseModule;
       const parsed = await pdfParse(buffer);
       if (parsed?.text) return parsed.text.trim().slice(0, 100000);
-    } catch {}
+    } catch { }
     const raw = buffer.toString("latin1");
     const matches = Array.from(raw.matchAll(/\(([^()\\]{2,})\)/g)).map((m) => m[1]);
     return matches.join(" ").slice(0, 100000);
@@ -736,12 +736,18 @@ try {
       const boardColumns = [];
       for (const col of columnDefs) {
         const colId = crypto.randomUUID();
+        const cat =
+          col.name === "Backlog" || col.name === "Todo"
+            ? "todo"
+            : col.name === "Done"
+              ? "done"
+              : "active";
         await client.query(
-          `INSERT INTO columns (id, board_id, name, position, wip_limit, color, created_at)
-           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-          [colId, boardId, col.name, col.pos, col.wip, col.color, projectCreatedAt]
+          `INSERT INTO columns (id, board_id, name, position, wip_limit, color, category, created_at)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+          [colId, boardId, col.name, col.pos, col.wip, col.color, cat, projectCreatedAt]
         );
-        boardColumns.push({ id: colId, name: col.name, pos: col.pos });
+        boardColumns.push({ id: colId, name: col.name, pos: col.pos, category: cat });
       }
 
       const pObj = {
@@ -962,6 +968,7 @@ try {
       };
       seededTickets.push(ticketObj);
 
+      const backlogCol = project.columns[0];
       // Activities: created
       await client.query(
         `INSERT INTO ticket_activities (id, ticket_id, actor_id, action, details, created_at)
@@ -971,7 +978,14 @@ try {
           ticketId,
           reporter.id,
           "ticket.created",
-          JSON.stringify({ title: ticketObj.title, priority }),
+          JSON.stringify({
+            schemaVersion: 1,
+            title: ticketObj.title,
+            priority,
+            columnId: backlogCol.id,
+            columnName: backlogCol.name,
+            source: "api",
+          }),
           createdDate,
         ]
       );
@@ -995,26 +1009,66 @@ try {
         seededActivities.push(1);
       }
 
-      // Activities: moved to current column
+      // Activities: multi-step transitions for analytics realism
       if (targetColumn.name !== "Backlog") {
-        const moveDate = new Date(createdDate.getTime() + 7200 * 1000);
-        await client.query(
-          `INSERT INTO ticket_activities (id, ticket_id, actor_id, action, details, created_at)
-           VALUES ($1, $2, $3, $4, $5, $6)`,
-          [
-            crypto.randomUUID(),
-            ticketId,
-            assignee?.id ?? reporter.id,
-            "ticket.moved",
-            JSON.stringify({
-              fromColumnName: "Backlog",
-              toColumnName: targetColumn.name,
-              toColumnId: targetColumn.id,
-            }),
-            moveDate,
-          ]
-        );
-        seededActivities.push(1);
+        const inProgCol = project.columns.find((c) => c.name === "In Progress") || targetColumn;
+        const reviewCol = project.columns.find((c) => c.name === "In Review") || targetColumn;
+        const actor = assignee?.id ?? reporter.id;
+        if (targetColumn.name === "Done" && inProgCol.id !== targetColumn.id) {
+          const tStart = new Date(createdDate.getTime() + 4 * 3600 * 1000);
+          const tReview = new Date(createdDate.getTime() + 20 * 3600 * 1000);
+          const tDone = new Date(createdDate.getTime() + 44 * 3600 * 1000);
+          const hops = [
+            { from: backlogCol, to: inProgCol, at: tStart },
+            { from: inProgCol, to: reviewCol, at: tReview },
+            { from: reviewCol, to: targetColumn, at: tDone },
+          ];
+          for (const hop of hops) {
+            if (hop.from.id === hop.to.id) continue;
+            await client.query(
+              `INSERT INTO ticket_activities (id, ticket_id, actor_id, action, details, created_at)
+               VALUES ($1, $2, $3, $4, $5, $6)`,
+              [
+                crypto.randomUUID(),
+                ticketId,
+                actor,
+                "ticket.moved",
+                JSON.stringify({
+                  schemaVersion: 1,
+                  fromColumnId: hop.from.id,
+                  fromColumnName: hop.from.name,
+                  toColumnId: hop.to.id,
+                  toColumnName: hop.to.name,
+                  source: "drag",
+                }),
+                hop.at,
+              ]
+            );
+            seededActivities.push(1);
+          }
+        } else {
+          const moveDate = new Date(createdDate.getTime() + 7200 * 1000);
+          await client.query(
+            `INSERT INTO ticket_activities (id, ticket_id, actor_id, action, details, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6)`,
+            [
+              crypto.randomUUID(),
+              ticketId,
+              actor,
+              "ticket.moved",
+              JSON.stringify({
+                schemaVersion: 1,
+                fromColumnId: backlogCol.id,
+                fromColumnName: backlogCol.name,
+                toColumnId: targetColumn.id,
+                toColumnName: targetColumn.name,
+                source: "drag",
+              }),
+              moveDate,
+            ]
+          );
+          seededActivities.push(1);
+        }
       }
     }
 
@@ -1412,7 +1466,7 @@ try {
   // ROLLBACK ON ERROR
   try {
     await client.query("ROLLBACK");
-  } catch {}
+  } catch { }
 
   // Delete uploaded MinIO objects
   if (uploadedS3Keys && uploadedS3Keys.length > 0) {

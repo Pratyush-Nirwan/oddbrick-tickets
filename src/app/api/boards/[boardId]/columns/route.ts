@@ -14,6 +14,7 @@ export async function POST(
       name: String(body.name || ""),
       wipLimit: body.wipLimit !== undefined && body.wipLimit !== null ? Number(body.wipLimit) : null,
       color: body.color ? String(body.color) : undefined,
+      category: body.category !== undefined ? (String(body.category) as "todo" | "active" | "done") : undefined,
     });
     return NextResponse.json({ column }, { status: 201 });
   } catch (err) {

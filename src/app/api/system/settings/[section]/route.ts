@@ -16,6 +16,7 @@ import { encryptSetupToken } from "@/lib/setup-token";
 import { db } from "@/db";
 import { sessions } from "@/db/schema";
 import { AppError } from "@/lib/errors";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function GET(
   req: NextRequest,
@@ -90,7 +91,7 @@ export async function PUT(
   { params }: { params: Promise<{ section: string }> }
 ) {
   try {
-    const { auth } = await requireAdminAuth(req);
+    const { auth, orgId } = await requireAdminAuth(req);
     const { section } = await params;
 
     if (!(section in SETTINGS_SCHEMAS)) {
@@ -103,6 +104,15 @@ export async function PUT(
     // Check for special action: sign out all users
     if (key === "security" && body.action === "sign-out-all") {
       await db.delete(sessions);
+      await recordAuditLog({
+        orgId,
+        actorId: auth.user.id,
+        actorEmail: auth.user.email,
+        action: "auth.force_signout",
+        targetType: "session",
+        targetId: "all",
+        req,
+      });
       return NextResponse.json({
         success: true,
         message: "All user sessions have been terminated",
@@ -196,6 +206,16 @@ export async function PUT(
     }
 
     const updated = await setSystemSetting(key, payloadToSave, auth.user.id);
+    await recordAuditLog({
+      orgId,
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "system.settings.updated",
+      targetType: "system_settings",
+      targetId: key,
+      req,
+      metadata: { section: key },
+    });
     if (key === "notifications") {
       const notif = updated as NotificationsSettings;
       const hasSmtpPassword = Boolean(notif.smtp.passwordCiphertext);

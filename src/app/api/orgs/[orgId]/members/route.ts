@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { handleApiError, requireRequestAuth } from "@/lib/http";
 import { addOrgMember, listOrgMembers } from "@/lib/hierarchy";
 import type { OrgRole } from "@/db/schema";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function GET(
   req: NextRequest,
@@ -31,6 +32,16 @@ export async function POST(
       name: body.name ? String(body.name) : undefined,
       password: body.password ? String(body.password) : undefined,
       role: (body.role || "member") as OrgRole,
+    });
+    await recordAuditLog({
+      orgId,
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "org.role.changed",
+      targetType: "user",
+      targetId: member.userId,
+      req,
+      metadata: { role: member.role },
     });
     return NextResponse.json({ member }, { status: 201 });
   } catch (err) {

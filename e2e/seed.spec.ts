@@ -31,7 +31,7 @@ test.describe("Seeded Workspace E2E Smoke Test", () => {
     await page.getByTestId("auth-submit-btn").click();
 
     // 2. Workspace loads -> verify organization name and navigation
-    await expect(page.getByTestId("org-item-acme-corp")).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole("button", { name: "Acme Corporation" })).toBeVisible({ timeout: 10000 });
     await expect(page.getByText("Cloud Infrastructure & IaC").first()).toBeVisible();
 
     // 3. Click into a board

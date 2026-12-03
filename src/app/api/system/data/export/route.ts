@@ -14,10 +14,12 @@ import {
 import { handleApiError } from "@/lib/http";
 import { requireAdminAuth } from "@/lib/system";
 import { getSystemSetting } from "@/lib/settings";
+import { sanitizeFilename } from "@/lib/platform";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function GET(req: NextRequest) {
   try {
-    const { orgId, org } = await requireAdminAuth(req);
+    const { auth, orgId, org } = await requireAdminAuth(req);
     const format = req.nextUrl.searchParams.get("format") || "json";
 
     // 1. Fetch Users in Org (without passwords)
@@ -132,11 +134,22 @@ export async function GET(req: NextRequest) {
           `${t.key},${t.number},${safeTitle},${t.priority},${safeLabels},${t.teamId},${t.projectId},${t.boardId},${t.createdAt.toISOString()}`
         );
       }
+      await recordAuditLog({
+        orgId,
+        actorId: auth.user.id,
+        actorEmail: auth.user.email,
+        action: "export.system_data",
+        targetType: "export",
+        targetId: "csv",
+        req,
+        metadata: { format: "csv", ticketCount: orgTickets.length },
+      });
+      const csvName = sanitizeFilename(`${org.slug}-tickets-${Date.now()}.csv`, "tickets.csv");
       return new NextResponse(csvLines.join("\n"), {
         status: 200,
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": `attachment; filename="${org.slug}-tickets-${Date.now()}.csv"`,
+          "Content-Disposition": `attachment; filename="${csvName}"`,
         },
       });
     }
@@ -159,11 +172,22 @@ export async function GET(req: NextRequest) {
       labels,
     };
 
+    await recordAuditLog({
+      orgId,
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "export.system_data",
+      targetType: "export",
+      targetId: "json",
+      req,
+      metadata: { format: "json", ticketCount: orgTickets.length },
+    });
+    const jsonName = sanitizeFilename(`${org.slug}-backup-${Date.now()}.json`, "backup.json");
     return new NextResponse(JSON.stringify(exportData, null, 2), {
       status: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": `attachment; filename="${org.slug}-backup-${Date.now()}.json"`,
+        "Content-Disposition": `attachment; filename="${jsonName}"`,
       },
     });
   } catch (err) {

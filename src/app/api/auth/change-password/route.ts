@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { changeUserPassword } from "@/lib/auth";
 import { handleApiError, requireRequestAuth } from "@/lib/http";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,6 +15,14 @@ export async function POST(req: NextRequest) {
           ? String(body.currentPassword)
           : undefined,
       newPassword: String(body.newPassword || ""),
+    });
+    await recordAuditLog({
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "auth.password.change",
+      targetType: "user",
+      targetId: auth.user.id,
+      req,
     });
     return NextResponse.json({ user });
   } catch (err) {

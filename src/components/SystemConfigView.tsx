@@ -16,9 +16,10 @@ Search,
 Share2,
 Palette,
 Bell,
-Activity,
-Database,
-AlertTriangle,
+  Activity,
+  Database,
+  FileText,
+  AlertTriangle,
 ArrowLeft,
 Sun,
 Moon,CheckCircle2,
@@ -39,6 +40,7 @@ import { IntegrationsSection } from "./system/IntegrationsSection";
 import { NotificationsSection } from "./system/NotificationsSection";
 import { AppearanceSection } from "./system/AppearanceSection";
 import { HealthDiagnosticsSection } from "./system/HealthDiagnosticsSection";
+import { AuditLogSection } from "./system/AuditLogSection";
 import { DataBackupSection } from "./system/DataBackupSection";
 import { DangerZoneSection } from "./system/DangerZoneSection";
 export { UserRoleBadges } from "./system/UserRoleBadges";
@@ -163,6 +165,7 @@ export function SystemConfigView({
     { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4" /> },
     { id: "appearance", label: "Appearance & Defaults", icon: <Palette className="h-4 w-4" /> },
     { id: "health", label: "Health & Diagnostics", icon: <Activity className="h-4 w-4" /> },
+    { id: "audit-logs", label: "Audit Log", icon: <FileText className="h-4 w-4" /> },
     { id: "data-backup", label: "Data & Backup", icon: <Database className="h-4 w-4" /> },
     {
       id: "danger-zone",
@@ -288,7 +291,7 @@ export function SystemConfigView({
                       ? "bg-red-500/15 text-red-600 dark:text-red-400 font-semibold"
                       : "bg-[var(--pw-accent)] text-white font-semibold"
                     : item.danger
-                    ? "text-red-600/80 dark:text-red-400/80 hover:bg-red-500/10"
+                    ? "text-red-700 dark:text-red-400 hover:bg-red-500/10"
                     : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] hover:text-[var(--pw-ink)]"
                 }`}
               >
@@ -305,10 +308,10 @@ export function SystemConfigView({
         </aside>
 
         {/* Section View */}
-        <main className="flex-1 overflow-y-auto bg-[var(--pw-bg)] p-6">
+        <main className="flex-1 overflow-y-auto bg-[var(--pw-bg)] p-4 sm:p-6">
           <RegionErrorBoundary regionName="system configuration">
             <Fade key={activeSection} duration="fast">
-              <div className="max-w-5xl mx-auto space-y-6">
+              <div className="w-full max-w-[1600px] mx-auto space-y-6">
             {activeSection === "users" && (
               <UsersSection
                 orgId={activeOrgId}
@@ -354,8 +357,11 @@ export function SystemConfigView({
             {activeSection === "health" && (
               <HealthDiagnosticsSection />
             )}
+            {activeSection === "audit-logs" && (
+              <AuditLogSection showToast={showToast} />
+            )}
             {activeSection === "data-backup" && (
-              <DataBackupSection showToast={showToast} />
+              <DataBackupSection csrfToken={csrfToken} showToast={showToast} />
             )}
             {activeSection === "danger-zone" && (
               <DangerZoneSection

@@ -17,6 +17,7 @@ import {
   isLastAdmin,
 } from "@/lib/system";
 import { AppError } from "@/lib/errors";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function GET(req: NextRequest) {
   try {
@@ -100,6 +101,17 @@ export async function POST(req: NextRequest) {
 
       deletedCount++;
     }
+
+    await recordAuditLog({
+      orgId,
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "danger.action.executed",
+      targetType: "org",
+      targetId: orgId,
+      req,
+      metadata: { operation: "delete_deactivated_users", deletedCount },
+    });
 
     return NextResponse.json({
       success: true,

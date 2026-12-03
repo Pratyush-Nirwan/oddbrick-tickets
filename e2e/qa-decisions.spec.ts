@@ -118,7 +118,7 @@ test.describe("QA Decisions E2E (QA-10 UI & QA-15 SSE)", () => {
     await page.goto("/");
     await page.getByLabel(/email/i).fill(userEmail);
     await page.getByLabel(/password/i).fill(userPass);
-    await page.getByRole("button", { name: /sign in/i }).click();
+    await page.getByTestId("auth-submit-btn").click();
 
     await expect(page.getByTestId("kanban-board-canvas")).toBeVisible({
       timeout: 15000,
@@ -168,7 +168,7 @@ test.describe("QA Decisions E2E (QA-10 UI & QA-15 SSE)", () => {
     await page.goto("/");
     await page.getByLabel(/email/i).fill(userEmail);
     await page.getByLabel(/password/i).fill(userPass);
-    await page.getByRole("button", { name: /sign in/i }).click();
+    await page.getByTestId("auth-submit-btn").click();
 
     await expect(page.getByTestId("kanban-board-canvas")).toBeVisible({
       timeout: 15000,
@@ -205,7 +205,7 @@ test.describe("QA Decisions E2E (QA-10 UI & QA-15 SSE)", () => {
     await page.unroute("**/api/boards/*/tickets");
     await page.getByLabel(/email/i).fill(userEmail);
     await page.getByLabel(/password/i).fill(userPass);
-    await page.getByRole("button", { name: /sign in/i }).click();
+    await page.getByTestId("auth-submit-btn").click();
 
     await expect(page.getByTestId("kanban-board-canvas")).toBeVisible({
       timeout: 15000,

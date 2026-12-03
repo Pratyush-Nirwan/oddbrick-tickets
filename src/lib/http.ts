@@ -10,6 +10,7 @@ import { AppError, UnauthorizedError } from "./errors";
 import { EmailTakenError } from "./email";
 import { ensureMigrated } from "@/db";
 import { recordServerError } from "./diagnostics";
+import { API_TOKEN_PREFIX, validatePersonalApiToken } from "./api-tokens";
 
 export async function requireRequestAuth(
   req: NextRequest,
@@ -21,6 +22,14 @@ export async function requireRequestAuth(
   const bearerToken = bearerHeader?.startsWith("Bearer ")
     ? bearerHeader.slice(7).trim()
     : undefined;
+
+  if (!cookieToken && bearerToken && bearerToken.startsWith(API_TOKEN_PREFIX)) {
+    const patAuth = await validatePersonalApiToken(bearerToken, req.method);
+    if (!patAuth) {
+      throw new UnauthorizedError("API token is invalid or expired");
+    }
+    return patAuth;
+  }
 
   const token = cookieToken || bearerToken;
   if (!token) {

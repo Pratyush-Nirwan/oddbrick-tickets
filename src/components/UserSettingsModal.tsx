@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Bell, Keyboard, Moon, RotateCcw, Sun, X } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Bell, Copy, KeyRound, Keyboard, Moon, RotateCcw, Sun, Trash2, X } from "lucide-react";
 import { Presence, Scale } from "@/components/ui/motion";
 import { Skeleton, SkeletonRegion, Surface } from "@/components/ui/skeleton";
 import { apiFetchJson } from "@/lib/api-client";
+import { isPasskeySupported, registerPasskeyInBrowser } from "@/lib/webauthn-client";
 import { buildDate, displayVersion } from "@/lib/version";
 import {
   getReduceMotionPreference,
@@ -40,7 +41,36 @@ export function UserSettingsModal({
   onUpdateShortcut,
   onResetShortcuts,
 }: UserSettingsModalProps) {
-  const [activeTab, setActiveTab] = useState<"general" | "notifications">("general");
+  const [activeTab, setActiveTab] = useState<"general" | "notifications" | "security" | "tokens">("general");
+  const [apiTokens, setApiTokens] = useState<Array<{
+    id: string;
+    name: string;
+    tokenPrefix: string;
+    scopes: string[];
+    lastUsedAt: string | null;
+    expiresAt: string | null;
+    createdAt: string;
+  }>>([]);
+  const [tokensLoading, setTokensLoading] = useState(false);
+  const [tokensLoaded, setTokensLoaded] = useState(false);
+  const [tokensError, setTokensError] = useState<string | null>(null);
+  const [newTokenName, setNewTokenName] = useState("");
+  const [newTokenScope, setNewTokenScope] = useState<"read" | "write">("read");
+  const [newTokenDays, setNewTokenDays] = useState<number | null>(90);
+  const [revealedRawToken, setRevealedRawToken] = useState<string | null>(null);
+  const [tokenBusy, setTokenBusy] = useState(false);
+  const [passkeys, setPasskeys] = useState<Array<{
+    id: string;
+    name: string;
+    coseAlg: number;
+    lastUsedAt: string | null;
+    createdAt: string;
+  }>>([]);
+  const [passkeysLoading, setPasskeysLoading] = useState(false);
+  const [passkeysLoaded, setPasskeysLoaded] = useState(false);
+  const [passkeyError, setPasskeyError] = useState<string | null>(null);
+  const [newPasskeyName, setNewPasskeyName] = useState("");
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
   const [recordingId, setRecordingId] = useState<ShortcutActionId | null>(null);
   const [conflictMsg, setConflictMsg] = useState<string | null>(null);
   const [reduceMotionPref, setReduceMotionPref] = useState<boolean>(() =>
@@ -68,8 +98,49 @@ export function UserSettingsModal({
   const [notifMsg, setNotifMsg] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !recordingId) {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, recordingId, onClose]);
+
+  const loadPasskeys = useCallback(() => {
+    setPasskeysLoading(true);
+    setPasskeyError(null);
+    apiFetchJson("/api/auth/passkeys")
+      .then((d: { passkeys?: typeof passkeys }) => {
+        setPasskeys(Array.isArray(d.passkeys) ? d.passkeys : []);
+        setPasskeysLoaded(true);
+      })
+      .catch((err) => {
+        setPasskeyError(err instanceof Error ? err.message : "Failed to load passkeys");
+      })
+      .finally(() => setPasskeysLoading(false));
+  }, []);
+
+  const loadApiTokens = useCallback(() => {
+    setTokensLoading(true);
+    setTokensError(null);
+    apiFetchJson("/api/auth/tokens")
+      .then((d: { tokens?: typeof apiTokens }) => {
+        setApiTokens(Array.isArray(d.tokens) ? d.tokens : []);
+        setTokensLoaded(true);
+      })
+      .catch((err) => {
+        setTokensError(err instanceof Error ? err.message : "Failed to load API tokens");
+      })
+      .finally(() => setTokensLoading(false));
+  }, []);
+
+  useEffect(() => {
     if (open) {
       setReduceMotionPref(getReduceMotionPreference());
+      loadPasskeys();
+      loadApiTokens();
       apiFetchJson("/api/account/notifications")
         .then((d: {
           preferences?: typeof notifPrefs;
@@ -82,7 +153,94 @@ export function UserSettingsModal({
         })
         .catch(() => undefined);
     }
-  }, [open]);
+  }, [open, loadPasskeys, loadApiTokens]);
+
+  const getCookieCsrf = () => {
+    if (typeof document === "undefined") return "";
+    const match = document.cookie.match(/(?:^|;\s*)patchwork_csrf=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  };
+
+  const handleCreateApiToken = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTokenName.trim()) return;
+    setTokensError(null);
+    setTokenBusy(true);
+    try {
+      const scopes = newTokenScope === "write" ? ["read", "write"] : ["read"];
+      const res = (await apiFetchJson(
+        "/api/auth/tokens",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            name: newTokenName.trim(),
+            scopes,
+            expiresInDays: newTokenDays,
+          }),
+        },
+        { csrfToken: getCookieCsrf() || undefined }
+      )) as { token: (typeof apiTokens)[number]; rawToken: string };
+      setApiTokens((prev) => [res.token, ...prev]);
+      setRevealedRawToken(res.rawToken);
+      setNewTokenName("");
+    } catch (err) {
+      setTokensError(err instanceof Error ? err.message : "Failed to create API token");
+    } finally {
+      setTokenBusy(false);
+    }
+  };
+
+  const handleRevokeApiToken = async (id: string) => {
+    setTokensError(null);
+    setTokenBusy(true);
+    try {
+      await apiFetchJson(
+        `/api/auth/tokens/${id}`,
+        { method: "DELETE" },
+        { csrfToken: getCookieCsrf() || undefined }
+      );
+      setApiTokens((prev) => prev.filter((t) => t.id !== id));
+    } catch (err) {
+      setTokensError(err instanceof Error ? err.message : "Failed to revoke API token");
+    } finally {
+      setTokenBusy(false);
+    }
+  };
+
+  const handleAddPasskey = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasskeyError(null);
+    setPasskeyBusy(true);
+    try {
+      const created = await registerPasskeyInBrowser(
+        newPasskeyName || "Passkey",
+        getCookieCsrf()
+      );
+      setPasskeys((prev) => [created, ...prev]);
+      setNewPasskeyName("");
+    } catch (err) {
+      setPasskeyError(err instanceof Error ? err.message : "Failed to register passkey");
+    } finally {
+      setPasskeyBusy(false);
+    }
+  };
+
+  const handleDeletePasskey = async (id: string) => {
+    setPasskeyError(null);
+    setPasskeyBusy(true);
+    try {
+      await apiFetchJson(
+        `/api/auth/passkeys/${id}`,
+        { method: "DELETE" },
+        { csrfToken: getCookieCsrf() || undefined }
+      );
+      setPasskeys((prev) => prev.filter((p) => p.id !== id));
+    } catch (err) {
+      setPasskeyError(err instanceof Error ? err.message : "Failed to remove passkey");
+    } finally {
+      setPasskeyBusy(false);
+    }
+  };
 
   const updateNotifPref = async (patch: Record<string, unknown>) => {
     if (!notifPrefs) return;
@@ -183,6 +341,34 @@ export function UserSettingsModal({
             }`}
           >
             Notifications
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-testid="account-security-tab"
+            aria-selected={activeTab === "security"}
+            onClick={() => setActiveTab("security")}
+            className={`rounded px-3 py-1.5 text-xs font-medium transition ${
+              activeTab === "security"
+                ? "bg-[var(--pw-accent)] text-white"
+                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)]"
+            }`}
+          >
+            Security & Passkeys
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-testid="account-tokens-tab"
+            aria-selected={activeTab === "tokens"}
+            onClick={() => setActiveTab("tokens")}
+            className={`rounded px-3 py-1.5 text-xs font-medium transition ${
+              activeTab === "tokens"
+                ? "bg-[var(--pw-accent)] text-white"
+                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)]"
+            }`}
+          >
+            API Tokens
           </button>
         </div>
 
@@ -361,6 +547,240 @@ export function UserSettingsModal({
                   </div>
                 </div>
               </>
+              )}
+            </SkeletonRegion>
+          </Surface>
+        ) : activeTab === "security" ? (
+          <Surface variant="dialog" className="max-h-[65vh] space-y-4 overflow-y-auto pr-1 text-xs" data-testid="account-security-panel">
+            <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="font-semibold text-[var(--pw-ink)]">Passkeys (WebAuthn)</div>
+                  <div className="text-[11px] text-[var(--pw-ink-muted)]">
+                    Sign in with Touch ID, Face ID, Windows Hello, or a hardware security key.
+                  </div>
+                </div>
+                <KeyRound className="h-4 w-4 shrink-0 text-[var(--pw-ink-muted)]" />
+              </div>
+
+              {passkeyError && (
+                <div className="rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-[11px] text-red-600 dark:text-red-400">
+                  {passkeyError}
+                </div>
+              )}
+
+              {isPasskeySupported() ? (
+                <form onSubmit={handleAddPasskey} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={newPasskeyName}
+                    onChange={(e) => setNewPasskeyName(e.target.value)}
+                    placeholder="Passkey label (e.g. Work Laptop)"
+                    className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={passkeyBusy}
+                    data-testid="add-passkey-btn"
+                    className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                  >
+                    {passkeyBusy ? "Working..." : "Add Passkey"}
+                  </button>
+                </form>
+              ) : (
+                <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-2 text-[11px] text-[var(--pw-ink-muted)]">
+                  This browser context does not support WebAuthn passkeys.
+                </div>
+              )}
+            </div>
+
+            {passkeyError && (
+              <div className="rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-[11px] text-red-600 dark:text-red-400 flex items-center justify-between gap-2">
+                <span>{passkeyError}</span>
+                <button
+                  type="button"
+                  onClick={loadPasskeys}
+                  className="rounded border border-red-500/40 px-1.5 py-0.5 text-[10px] font-medium hover:bg-red-500/10"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            <SkeletonRegion
+              isLoading={passkeysLoading && !passkeysLoaded}
+              hasData={passkeysLoaded || Boolean(passkeyError)}
+              skeleton={
+                <Surface variant="card" className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]" aria-hidden="true">
+                  {[0, 1].map((i) => (
+                    <div key={i} className="flex items-center justify-between px-3 py-2.5">
+                      <div className="space-y-1">
+                        <Skeleton className="h-3.5 w-28" />
+                        <Skeleton className="h-2.5 w-36" />
+                      </div>
+                      <Skeleton className="h-6 w-14" />
+                    </div>
+                  ))}
+                </Surface>
+              }
+            >
+              {passkeys.length === 0 ? (
+                <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-muted)]">
+                  No passkeys registered yet. Add one above for passwordless sign-in.
+                </div>
+              ) : (
+                <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  {passkeys.map((pk) => (
+                    <div key={pk.id} className="flex items-center justify-between gap-2 px-3 py-2.5">
+                      <div className="min-w-0">
+                        <div className="font-medium text-[var(--pw-ink)] truncate">{pk.name}</div>
+                        <div className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                          Added {new Date(pk.createdAt).toISOString().slice(0, 10)}
+                          {pk.lastUsedAt
+                            ? ` · Last used ${new Date(pk.lastUsedAt).toISOString().slice(0, 10)}`
+                            : " · Never used"}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={passkeyBusy}
+                        onClick={() => handleDeletePasskey(pk.id)}
+                        aria-label={`Remove ${pk.name}`}
+                        className="rounded p-1.5 text-[var(--pw-ink-muted)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </SkeletonRegion>
+          </Surface>
+        ) : activeTab === "tokens" ? (
+          <Surface variant="dialog" className="max-h-[65vh] space-y-4 overflow-y-auto pr-1 text-xs" data-testid="account-tokens-panel">
+            <form onSubmit={handleCreateApiToken} className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-2.5">
+              <div className="font-semibold text-[var(--pw-ink)]">Create Personal API Token</div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input
+                  type="text"
+                  required
+                  value={newTokenName}
+                  onChange={(e) => setNewTokenName(e.target.value)}
+                  placeholder="Token name (e.g. CI Script)"
+                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                />
+                <select
+                  value={newTokenScope}
+                  onChange={(e) => setNewTokenScope(e.target.value === "write" ? "write" : "read")}
+                  aria-label="Token scope"
+                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                >
+                  <option value="read">Read-only</option>
+                  <option value="write">Read & Write</option>
+                </select>
+                <select
+                  value={newTokenDays === null ? "never" : String(newTokenDays)}
+                  onChange={(e) =>
+                    setNewTokenDays(e.target.value === "never" ? null : Number(e.target.value))
+                  }
+                  aria-label="Token expiration"
+                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                >
+                  <option value="30">30 days</option>
+                  <option value="90">90 days</option>
+                  <option value="365">1 year</option>
+                  <option value="never">No expiration</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                disabled={tokenBusy || !newTokenName.trim()}
+                className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+              >
+                {tokenBusy ? "Working..." : "Generate Token"}
+              </button>
+            </form>
+
+            {revealedRawToken && (
+              <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-1.5 text-[11px]">
+                <div className="font-semibold text-emerald-700 dark:text-emerald-300">
+                  Copy your personal access token now (shown once):
+                </div>
+                <div className="flex items-center gap-2 font-mono break-all text-[var(--pw-ink)]">
+                  <span className="flex-1">{revealedRawToken}</span>
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard.writeText(revealedRawToken)}
+                    aria-label="Copy API token"
+                    className="rounded p-1 hover:bg-black/10"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {tokensError && (
+              <div className="rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-[11px] text-red-600 dark:text-red-400 flex items-center justify-between gap-2">
+                <span>{tokensError}</span>
+                <button
+                  type="button"
+                  onClick={loadApiTokens}
+                  className="rounded border border-red-500/40 px-1.5 py-0.5 text-[10px] font-medium"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            <SkeletonRegion
+              isLoading={tokensLoading && !tokensLoaded}
+              hasData={tokensLoaded || Boolean(tokensError)}
+              skeleton={
+                <Surface variant="card" className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]" aria-hidden="true">
+                  {[0, 1].map((i) => (
+                    <div key={i} className="flex items-center justify-between px-3 py-2.5">
+                      <Skeleton className="h-3.5 w-36" />
+                      <Skeleton className="h-5 w-14" />
+                    </div>
+                  ))}
+                </Surface>
+              }
+            >
+              {apiTokens.length === 0 ? (
+                <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-muted)]">
+                  No personal API tokens created yet.
+                </div>
+              ) : (
+                <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  {apiTokens.map((tok) => (
+                    <div key={tok.id} className="flex items-center justify-between gap-2 px-3 py-2.5">
+                      <div className="min-w-0">
+                        <div className="font-medium text-[var(--pw-ink)] truncate">
+                          {tok.name}{" "}
+                          <span className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                            ({tok.tokenPrefix}…)
+                          </span>
+                        </div>
+                        <div className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                          Scopes: {tok.scopes.join(", ")}
+                          {tok.expiresAt
+                            ? ` · Expires ${new Date(tok.expiresAt).toISOString().slice(0, 10)}`
+                            : " · Never expires"}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={tokenBusy}
+                        onClick={() => handleRevokeApiToken(tok.id)}
+                        aria-label={`Revoke ${tok.name}`}
+                        className="rounded p-1.5 text-[var(--pw-ink-muted)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
               )}
             </SkeletonRegion>
           </Surface>

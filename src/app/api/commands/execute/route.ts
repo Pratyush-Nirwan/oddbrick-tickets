@@ -20,6 +20,8 @@ import { addTicketLink } from "@/lib/links";
 import { createColumn } from "@/lib/hierarchy";
 import { getTicketWatchStatus, setTicketMute, unwatchTicket, watchTicket } from "@/lib/watchers";
 import { markAllNotificationsRead } from "@/lib/notifications";
+import { addTicketDependency, createTicketSubtask } from "@/lib/dependencies-subtasks";
+import { assignTicketToSprint, listBoardSprints } from "@/lib/sprints";
 
 const ExecuteCommandSchema = z.object({
   command: z.string().min(1).max(64),
@@ -225,6 +227,7 @@ export async function POST(req: NextRequest) {
           columnId,
           assigneeId,
           labels,
+          source: "command",
         });
 
         return NextResponse.json({
@@ -241,7 +244,7 @@ export async function POST(req: NextRequest) {
         const ticket = await resolveAccessibleTicketByKey(actorId, rawKey || "", orgId);
         const colName = colParts.join(" ").trim();
         const col = await resolveColumnOnBoard(ticket.boardId, colName);
-        const updated = await moveTicket(actorId, ticket.id, { targetColumnId: col.id });
+        const updated = await moveTicket(actorId, ticket.id, { targetColumnId: col.id, source: "command" });
         return NextResponse.json({
           ok: true,
           message: `Moved ${ticket.key} to ${col.name}`,
@@ -256,7 +259,7 @@ export async function POST(req: NextRequest) {
         const ticket = await resolveAccessibleTicketByKey(actorId, rawKey || "", orgId);
         const target = targetParts.join(" ").trim();
         const assigneeId = await resolveTeamAssignee(ticket.teamId, actorId, target);
-        const updated = await updateTicket(actorId, ticket.id, { assigneeId });
+        const updated = await updateTicket(actorId, ticket.id, { assigneeId, source: "command" });
         return NextResponse.json({
           ok: true,
           message: assigneeId
@@ -275,7 +278,7 @@ export async function POST(req: NextRequest) {
         if (!VALID_PRIORITIES.has(p)) {
           throw new AppError("Invalid priority. Use urgent, high, medium, or low.", 400);
         }
-        const updated = await updateTicket(actorId, ticket.id, { priority: p });
+        const updated = await updateTicket(actorId, ticket.id, { priority: p, source: "command" });
         return NextResponse.json({
           ok: true,
           message: `Set ${ticket.key} priority to ${p}`,
@@ -305,7 +308,7 @@ export async function POST(req: NextRequest) {
           nextLabels = exists ? currentLabels : [...currentLabels, addName];
         }
 
-        const updated = await updateTicket(actorId, ticket.id, { labels: nextLabels });
+        const updated = await updateTicket(actorId, ticket.id, { labels: nextLabels, source: "command" });
         return NextResponse.json({
           ok: true,
           message: `Updated labels on ${ticket.key}`,
@@ -319,7 +322,7 @@ export async function POST(req: NextRequest) {
         const [rawKey, ...dateParts] = positional;
         const ticket = await resolveAccessibleTicketByKey(actorId, rawKey || "", orgId);
         const dueDate = parseDueDateArg(dateParts.join(" "));
-        const updated = await updateTicket(actorId, ticket.id, { dueDate });
+        const updated = await updateTicket(actorId, ticket.id, { dueDate, source: "command" });
         return NextResponse.json({
           ok: true,
           message: dueDate
@@ -368,7 +371,7 @@ export async function POST(req: NextRequest) {
       case "archive": {
         const [rawKey] = positional;
         const ticket = await resolveAccessibleTicketByKey(actorId, rawKey || "", orgId);
-        const updated = await archiveTicket(actorId, ticket.id);
+        const updated = await archiveTicket(actorId, ticket.id, "command");
         return NextResponse.json({
           ok: true,
           message: `Archived ${ticket.key}`,
@@ -483,6 +486,66 @@ export async function POST(req: NextRequest) {
           ok: true,
           message: `Marked ${updated} notification${updated === 1 ? "" : "s"} as read`,
           updated,
+        });
+      }
+
+      case "depends": {
+        const rawKey = (flags.ticket || positional[0] || "").trim();
+        const blockerKey = (flags.blocker || positional[1] || "").trim();
+        const ticket = await resolveAccessibleTicketByKey(actorId, rawKey, orgId);
+        await addTicketDependency(actorId, ticket.id, {
+          relatedTicketKey: blockerKey,
+          direction: "blocked_by",
+        });
+        return NextResponse.json({
+          ok: true,
+          message: `${ticket.key} is now blocked by ${blockerKey.toUpperCase()}`,
+          boardId: ticket.boardId,
+          ticketId: ticket.id,
+        });
+      }
+
+      case "subtask": {
+        const rawKey = (flags.ticket || positional[0] || "").trim();
+        const title = (flags.title || positional.slice(1).join(" ") || "").trim();
+        const ticket = await resolveAccessibleTicketByKey(actorId, rawKey, orgId);
+        const subtask = await createTicketSubtask(actorId, ticket.id, title);
+        return NextResponse.json({
+          ok: true,
+          message: `Added subtask to ${ticket.key}: ${subtask.title}`,
+          boardId: ticket.boardId,
+          ticketId: ticket.id,
+          subtask,
+        });
+      }
+
+      case "sprint": {
+        const rawKey = (flags.ticket || positional[0] || "").trim();
+        const sprintName = (flags.sprint || positional.slice(1).join(" ") || "").trim();
+        const ticket = await resolveAccessibleTicketByKey(actorId, rawKey, orgId);
+        if (sprintName.toLowerCase() === "none" || sprintName.toLowerCase() === "backlog") {
+          await assignTicketToSprint(actorId, ticket.id, null);
+          return NextResponse.json({
+            ok: true,
+            message: `Moved ${ticket.key} to backlog`,
+            boardId: ticket.boardId,
+            ticketId: ticket.id,
+          });
+        }
+        const boardSprints = await listBoardSprints(actorId, ticket.boardId);
+        const target =
+          sprintName.toLowerCase() === "active"
+            ? boardSprints.find((s) => s.status === "active")
+            : boardSprints.find((s) => s.name.toLowerCase() === sprintName.toLowerCase());
+        if (!target) {
+          throw new NotFoundError(`Sprint "${sprintName}" not found on this board`);
+        }
+        await assignTicketToSprint(actorId, ticket.id, target.id);
+        return NextResponse.json({
+          ok: true,
+          message: `Assigned ${ticket.key} to ${target.name}`,
+          boardId: ticket.boardId,
+          ticketId: ticket.id,
         });
       }
 

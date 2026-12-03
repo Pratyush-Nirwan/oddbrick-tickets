@@ -18,6 +18,7 @@ requireBoardRole,getEffectiveTeamRole
 import { AppError } from "../errors";
 import { listUserOrgs } from "./orgs";
 import { listOrgTeams,listTeamMembers } from "./teams";
+import { getTicketMetaCounts } from "../dependencies-subtasks";
 
 export async function createProject(
   actorId: string,
@@ -106,12 +107,14 @@ export async function deleteProject(actorId: string, projectId: string) {
   await db.delete(projects).where(eq(projects.id, projectId));
 }
 
+import { inferColumnCategory } from "../analytics/definitions";
+
 const DEFAULT_COLUMNS = [
-  { name: "Backlog", color: "#64748B", wipLimit: 6 },
-  { name: "Todo", color: "#3B82F6", wipLimit: 4 },
-  { name: "In Progress", color: "#F59E0B", wipLimit: 3 },
-  { name: "In Review", color: "#8B5CF6", wipLimit: 2 },
-  { name: "Done", color: "#10B981", wipLimit: null },
+  { name: "Backlog", category: "todo" as const, color: "#64748B", wipLimit: 6 },
+  { name: "Todo", category: "todo" as const, color: "#3B82F6", wipLimit: 4 },
+  { name: "In Progress", category: "active" as const, color: "#F59E0B", wipLimit: 3 },
+  { name: "In Review", category: "active" as const, color: "#8B5CF6", wipLimit: 2 },
+  { name: "Done", category: "done" as const, color: "#10B981", wipLimit: null },
 ];
 
 export async function createBoard(
@@ -147,6 +150,7 @@ export async function createBoard(
       .values({
         boardId: board.id,
         name: c.name.trim(),
+        category: (c as { category?: "todo" | "active" | "done" }).category || inferColumnCategory(c.name, i, colsToCreate.length),
         position: i,
         wipLimit: c.wipLimit ?? null,
         color: c.color || "#64748B",
@@ -235,12 +239,17 @@ export async function getBoardWithDetails(actorId: string, boardId: string) {
     }
   }
 
+  const metaCounts = await getTicketMetaCounts(ticketIds);
+
   const enrichedTickets = boardTickets.map((t) => ({
     ...t,
     commentCount: commentCounts.get(t.id) || 0,
     attachmentCount: attachmentCounts.get(t.id) || 0,
     linkCount: linkCounts.get(t.id) || 0,
     isWatching: watchedSet.has(t.id),
+    blockedByCount: metaCounts[t.id]?.blockedByCount || 0,
+    subtaskTotal: metaCounts[t.id]?.subtaskTotal || 0,
+    subtaskCompleted: metaCounts[t.id]?.subtaskCompleted || 0,
   }));
 
   const members = await listTeamMembers(actorId, board.teamId);

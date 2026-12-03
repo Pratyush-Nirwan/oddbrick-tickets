@@ -18,6 +18,7 @@ export async function POST(
           : body.position !== undefined
           ? Number(body.position)
           : undefined,
+      source: body.source === "drag" || body.source === "inline" || body.source === "command" ? body.source : "api",
     });
     return NextResponse.json({ ticket });
   } catch (err) {

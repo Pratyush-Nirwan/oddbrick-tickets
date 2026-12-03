@@ -31,6 +31,19 @@ export const EXPECTED_TABLES = [
   "webhook_endpoints",
   "webhook_deliveries",
   "worker_health",
+  "audit_logs",
+  "user_passkeys",
+  "auth_challenges",
+  "backup_jobs",
+  "ticket_dependencies",
+  "ticket_subtasks",
+  "sprints",
+  "ticket_templates",
+  "recurring_tickets",
+  "saved_views",
+  "inbound_git_webhooks",
+  "intake_forms",
+  "personal_access_tokens",
 ];
 
 function quoteIdent(ident) {
@@ -360,6 +373,46 @@ export async function getMigrationStatus(
           existingTables.has("notifications") &&
           existingTables.has("worker_health")
         ) {
+          appliedCount++;
+        } else if (file.startsWith("0012") && existingColumns.has("columns.category")) {
+          appliedCount++;
+        } else if (file.startsWith("0013") && existingTables.has("ticket_activities")) {
+          appliedCount++;
+        } else if (file.startsWith("0014") && existingTables.has("audit_logs")) {
+          appliedCount++;
+        } else if (
+          file.startsWith("0015") &&
+          existingTables.has("user_passkeys") &&
+          existingTables.has("auth_challenges")
+        ) {
+          appliedCount++;
+        } else if (file.startsWith("0016") && existingTables.has("backup_jobs")) {
+          appliedCount++;
+        } else if (
+          file.startsWith("0017") &&
+          existingTables.has("ticket_dependencies") &&
+          existingTables.has("ticket_subtasks")
+        ) {
+          appliedCount++;
+        } else if (
+          file.startsWith("0018") &&
+          existingTables.has("sprints") &&
+          existingColumns.has("tickets.sprint_id")
+        ) {
+          appliedCount++;
+        } else if (
+          file.startsWith("0019") &&
+          existingTables.has("ticket_templates") &&
+          existingTables.has("recurring_tickets")
+        ) {
+          appliedCount++;
+        } else if (file.startsWith("0020") && existingTables.has("saved_views")) {
+          appliedCount++;
+        } else if (file.startsWith("0021") && existingTables.has("inbound_git_webhooks")) {
+          appliedCount++;
+        } else if (file.startsWith("0022") && existingTables.has("intake_forms")) {
+          appliedCount++;
+        } else if (file.startsWith("0023") && existingTables.has("personal_access_tokens")) {
           appliedCount++;
         }
       }

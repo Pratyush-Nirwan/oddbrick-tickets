@@ -70,11 +70,10 @@ export function isMacBrowser(): boolean {
 
 export function normalizeShortcutCombo(raw: string): string {
   const parts = raw
-    .trim()
     .toLowerCase()
     .split("+")
-    .map((p) => p.trim())
-    .filter(Boolean);
+    .map((p) => (p === " " ? " " : p.trim()))
+    .filter((p) => p.length > 0);
 
   if (parts.length === 0) return "";
 

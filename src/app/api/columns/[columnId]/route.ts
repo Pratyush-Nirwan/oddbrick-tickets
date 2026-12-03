@@ -19,6 +19,7 @@ export async function PATCH(
             : Number(body.wipLimit)
           : undefined,
       color: body.color !== undefined ? String(body.color) : undefined,
+      category: body.category !== undefined ? (String(body.category) as "todo" | "active" | "done") : undefined,
     });
     return NextResponse.json({ column });
   } catch (err) {

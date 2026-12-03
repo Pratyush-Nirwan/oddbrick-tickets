@@ -4,6 +4,22 @@ import React, { useState, useEffect, useCallback } from "react";
 import { XCircle } from "lucide-react";
 import { SystemSectionSkeleton } from "@/components/skeletons/SystemConfigSkeleton";
 import { SkeletonRegion } from "@/components/ui/skeleton";
+import type { ColumnCategory } from "@/lib/analytics/definitions";
+
+const COMMON_TIMEZONES = [
+  "UTC",
+  "America/New_York",
+  "America/Chicago",
+  "America/Denver",
+  "America/Los_Angeles",
+  "Europe/London",
+  "Europe/Berlin",
+  "Europe/Paris",
+  "Asia/Kolkata",
+  "Asia/Singapore",
+  "Asia/Tokyo",
+  "Australia/Sydney",
+];
 
 export function AppearanceSection({
   csrfToken,
@@ -14,6 +30,7 @@ export function AppearanceSection({
 }) {
   const [defaultTheme, setDefaultTheme] = useState("system");
   const [dateTimeFormat, setDateTimeFormat] = useState("YYYY-MM-DD HH:mm");
+  const [timezone, setTimezone] = useState("UTC");
   const [priorities, setPriorities] = useState<
     Array<{ id: string; label: string; color: string; rank: number }>
   >([]);
@@ -21,7 +38,7 @@ export function AppearanceSection({
     Array<{ id: string; name: string; color: string }>
   >([]);
   const [defaultColumns, setDefaultColumns] = useState<
-    Array<{ id: string; name: string; position: number }>
+    Array<{ id: string; name: string; position: number; category?: ColumnCategory }>
   >([]);
   const [newLabelName, setNewLabelName] = useState("");
   const [newLabelColor, setNewLabelColor] = useState("#3B82F6");
@@ -35,6 +52,7 @@ export function AppearanceSection({
       if (d.settings) {
         setDefaultTheme(d.settings.defaultTheme);
         setDateTimeFormat(d.settings.dateTimeFormat);
+        setTimezone(d.settings.timezone || "UTC");
         setPriorities(d.settings.priorities || []);
         setLabels(d.settings.labels || []);
         setDefaultColumns(d.settings.defaultColumns || []);
@@ -63,6 +81,7 @@ export function AppearanceSection({
         body: JSON.stringify({
           defaultTheme,
           dateTimeFormat,
+          timezone,
           priorities,
           labels,
           defaultColumns,
@@ -153,7 +172,83 @@ export function AppearanceSection({
               <option value="DD/MM/YYYY HH:mm">DD/MM/YYYY HH:mm (EU-24h)</option>
             </select>
           </div>
+
+          <div className="col-span-2">
+            <label className="block font-medium text-[var(--pw-ink)] mb-1">
+              Organization Timezone (Analytics &amp; Due Dates)
+            </label>
+            <div className="flex gap-2">
+              <select
+                data-testid="appearance-timezone-select"
+                value={COMMON_TIMEZONES.includes(timezone) ? timezone : "__custom"}
+                onChange={(e) => {
+                  if (e.target.value !== "__custom") setTimezone(e.target.value);
+                }}
+                className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+              >
+                {COMMON_TIMEZONES.map((tz) => (
+                  <option key={tz} value={tz}>
+                    {tz}
+                  </option>
+                ))}
+                {!COMMON_TIMEZONES.includes(timezone) && (
+                  <option value="__custom">Custom ({timezone})</option>
+                )}
+              </select>
+              <input
+                type="text"
+                data-testid="appearance-timezone-input"
+                aria-label="Custom IANA timezone"
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                placeholder="IANA timezone (e.g. UTC)"
+                className="w-48 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+              />
+            </div>
+          </div>
         </div>
+
+        {/* Default Columns */}
+        {defaultColumns.length > 0 && (
+          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+            <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+              Default Board Columns &amp; Workflow Categories
+            </h3>
+            <div className="space-y-2">
+              {defaultColumns.map((col, idx) => (
+                <div key={col.id || idx} className="flex items-center gap-3">
+                  <input
+                    type="text"
+                    value={col.name}
+                    onChange={(e) => {
+                      const next = [...defaultColumns];
+                      next[idx] = { ...next[idx], name: e.target.value };
+                      setDefaultColumns(next);
+                    }}
+                    className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+                  />
+                  <select
+                    aria-label={`Workflow category for ${col.name}`}
+                    value={col.category || "active"}
+                    onChange={(e) => {
+                      const next = [...defaultColumns];
+                      next[idx] = {
+                        ...next[idx],
+                        category: e.target.value as ColumnCategory,
+                      };
+                      setDefaultColumns(next);
+                    }}
+                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+                  >
+                    <option value="todo">Todo</option>
+                    <option value="active">Active</option>
+                    <option value="done">Done</option>
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Priorities palette */}
         <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">

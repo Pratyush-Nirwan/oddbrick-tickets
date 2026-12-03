@@ -97,13 +97,14 @@ export async function generateDiagnosticsBundle(): Promise<DiagnosticsBundle> {
     dbStatus = "unhealthy";
   }
 
-  // Migration status
+  // Migration status (count SQL migrations directly so hand-authored migrations are included)
   let totalMigrations = 0;
   try {
-    const journalPath = path.join(process.cwd(), "drizzle", "meta", "_journal.json");
-    if (fs.existsSync(journalPath)) {
-      const journal = JSON.parse(fs.readFileSync(journalPath, "utf8"));
-      totalMigrations = Array.isArray(journal.entries) ? journal.entries.length : 0;
+    const drizzleDir = path.join(process.cwd(), "drizzle");
+    if (fs.existsSync(drizzleDir)) {
+      totalMigrations = fs
+        .readdirSync(drizzleDir)
+        .filter((f) => f.endsWith(".sql")).length;
     }
   } catch {
     // ignore

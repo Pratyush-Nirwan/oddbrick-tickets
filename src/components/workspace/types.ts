@@ -44,6 +44,10 @@ export interface OrgSummary {
   teams: TeamSummary[];
 }
 
+import type { ColumnCategory } from "@/lib/analytics/definitions";
+
+export type BoardViewMode = "kanban" | "calendar" | "list" | "analytics";
+
 export interface ColumnItem {
   id: string;
   boardId: string;
@@ -51,6 +55,7 @@ export interface ColumnItem {
   position: number;
   wipLimit: number | null;
   color: string;
+  category?: ColumnCategory;
 }
 
 export interface TicketItem {
@@ -74,6 +79,10 @@ export interface TicketItem {
   attachmentCount?: number;
   linkCount?: number;
   isWatching?: boolean;
+  blockedByCount?: number;
+  subtaskTotal?: number;
+  subtaskCompleted?: number;
+  sprintId?: string | null;
   createdAt: string;
   updatedAt: string;
 }

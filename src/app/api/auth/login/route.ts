@@ -7,6 +7,7 @@ import {
 } from "@/lib/auth";
 import { attachAuthCookies, handleApiError } from "@/lib/http";
 import { ensureMigrated } from "@/db";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,6 +28,15 @@ export async function POST(req: NextRequest) {
       });
       clearLoginFailures(rateKey);
 
+      await recordAuditLog({
+        actorId: auth.user.id,
+        actorEmail: auth.user.email,
+        action: "auth.login.success",
+        targetType: "session",
+        targetId: auth.user.id,
+        req,
+      });
+
       const res = NextResponse.json({
         user: auth.user,
         csrfToken: auth.session.csrfToken,
@@ -35,6 +45,13 @@ export async function POST(req: NextRequest) {
       return attachAuthCookies(res, auth);
     } catch (err) {
       recordLoginFailure(rateKey, windowMs);
+      await recordAuditLog({
+        actorEmail: email || null,
+        action: "auth.login.failure",
+        targetType: "session",
+        req,
+        metadata: { reason: err instanceof Error ? err.message : "Login failed" },
+      });
       throw err;
     }
   } catch (err) {

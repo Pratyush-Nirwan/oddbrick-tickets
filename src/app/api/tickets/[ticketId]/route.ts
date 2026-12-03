@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { handleApiError, requireRequestAuth } from "@/lib/http";
 import { getTicketFullDetails, updateTicket, deleteTicket } from "@/lib/tickets";
+import { assignTicketToSprint } from "@/lib/sprints";
 import { getAttachmentDownloadUrl } from "@/lib/attachments";
 import type { TicketPriority } from "@/db/schema";
 
@@ -54,7 +55,16 @@ export async function PATCH(
             ? new Date(body.dueDate)
             : null
           : undefined,
+      source: body.source === "inline" || body.source === "command" ? body.source : "api",
     });
+    if (body.sprintId !== undefined) {
+      const updatedWithSprint = await assignTicketToSprint(
+        auth.user.id,
+        ticketId,
+        body.sprintId ? String(body.sprintId) : null
+      );
+      return NextResponse.json({ ticket: updatedWithSprint });
+    }
     return NextResponse.json({ ticket });
   } catch (err) {
     return handleApiError(err);

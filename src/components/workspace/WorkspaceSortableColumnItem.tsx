@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PRIORITY_STYLES } from "@/lib/priority";
 import { checkSubRoleTransition, getColumnStage } from "@/lib/workflow-stages";
+import type { ColumnCategory } from "@/lib/analytics/definitions";
 import type { BoardData, ColumnItem, TicketItem } from "./types";
 
 interface WorkspaceSortableColumnProps {
@@ -33,12 +34,15 @@ interface WorkspaceSortableColumnProps {
   setDraggedTicketId: (id: string | null) => void;
   handleMoveTicket: (ticketId: string, targetColId: string, targetIndex?: number) => void;
   handleRenameColumn: (col: ColumnItem) => void;
+  handleUpdateColumnCategory?: (columnId: string, category: ColumnCategory) => void;
   handleDeleteColumn: (columnId: string) => void;
   handleMoveColumnOrder: (index: number, direction: -1 | 1) => void;
   setNewTicketColumnId: (colId: string) => void;
   setShowNewTicket: (show: boolean) => void;
   selectedTicketId: string | null;
   setSelectedTicketId: (id: string | null) => void;
+  selectedTicketIds?: string[];
+  onToggleSelectTicket?: (id: string, shiftKey: boolean) => void;
   boardMembers: BoardData["members"];
   allColumns: ColumnItem[];
   allTickets: TicketItem[];
@@ -58,12 +62,15 @@ export function WorkspaceSortableColumnItem({
   setDraggedTicketId,
   handleMoveTicket,
   handleRenameColumn,
+  handleUpdateColumnCategory,
   handleDeleteColumn,
   handleMoveColumnOrder,
   setNewTicketColumnId,
   setShowNewTicket,
   selectedTicketId,
   setSelectedTicketId,
+  selectedTicketIds = [],
+  onToggleSelectTicket,
   boardMembers,
   allColumns,
   allTickets,
@@ -193,6 +200,23 @@ export function WorkspaceSortableColumnItem({
               {col.wipLimit ? `${colTickets.length}/${col.wipLimit}` : colTickets.length}
             </span>
 
+            {canEditStructure && handleUpdateColumnCategory && (
+              <select
+                aria-label={`Category for ${col.name}`}
+                data-testid={`column-category-${col.id}`}
+                value={col.category || "active"}
+                onChange={(e) =>
+                  handleUpdateColumnCategory(col.id, e.target.value as ColumnCategory)
+                }
+                title="Workflow category for analytics"
+                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1 py-0.5 text-[10px] text-[var(--pw-ink-secondary)]"
+              >
+                <option value="todo">Todo</option>
+                <option value="active">Active</option>
+                <option value="done">Done</option>
+              </select>
+            )}
+
             {canEditStructure && (
               <div className="flex items-center">
                 <button
@@ -247,7 +271,12 @@ export function WorkspaceSortableColumnItem({
       </div>
 
       {/* Column Tickets List */}
-      <div className="flex-1 overflow-y-auto p-2 space-y-2">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={`${col.name} tickets`}
+        className="flex-1 overflow-y-auto p-2 space-y-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--pw-accent)]"
+      >
         {colTickets.map((ticket, idx) => {
           const assignee = boardMembers.find((m) => m.id === ticket.assigneeId);
           const prio = PRIORITY_STYLES[ticket.priority];
@@ -277,9 +306,19 @@ export function WorkspaceSortableColumnItem({
                   setDraggedTicketId(null);
                 }
               }}
-              onClick={() => setSelectedTicketId(ticket.id)}
+              onClick={(e) => {
+                if ((e.shiftKey || e.metaKey || e.ctrlKey) && onToggleSelectTicket) {
+                  e.preventDefault();
+                  onToggleSelectTicket(ticket.id, e.shiftKey);
+                  return;
+                }
+                setSelectedTicketId(ticket.id);
+              }}
               className={`group cursor-pointer rounded border p-2.5 transition-[transform,opacity,border-color,background-color] duration-150 ${draggedTicketId === ticket.id ? "opacity-50 scale-[0.98]" : ""
-                } ${rollbackTicketId === ticket.id ? "pw-dnd-rollback border-[var(--pw-urgent)]" : ""} ${selectedTicketId === ticket.id
+                } ${rollbackTicketId === ticket.id ? "pw-dnd-rollback border-[var(--pw-urgent)]" : ""} ${
+                selectedTicketIds.includes(ticket.id)
+                  ? "border-[var(--pw-accent)] ring-1 ring-[var(--pw-accent)] bg-[var(--pw-accent-soft)]/30"
+                  : selectedTicketId === ticket.id
                   ? "border-[var(--pw-accent)] bg-[var(--pw-surface-hover)]"
                   : "border-[var(--pw-border)] bg-[var(--pw-bg)] hover:border-[var(--pw-ink-muted)]"
                 }`}
@@ -332,8 +371,27 @@ export function WorkspaceSortableColumnItem({
                         {ticket.linkCount}
                       </span>
                     )}
+                    {(ticket.subtaskTotal ?? 0) > 0 && (
+                      <span
+                        className="flex items-center gap-0.5"
+                        title="Subtasks"
+                        data-testid="card-subtask-badge"
+                      >
+                        ✓ {ticket.subtaskCompleted ?? 0}/{ticket.subtaskTotal}
+                      </span>
+                    )}
+                    {(ticket.blockedByCount ?? 0) > 0 && (
+                      <span
+                        className="rounded bg-amber-500/15 px-1 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-300"
+                        title="Blocked by unresolved dependencies"
+                        data-testid="card-blocked-badge"
+                      >
+                        Blocked ({ticket.blockedByCount})
+                      </span>
+                    )}
                     {ticket.isWatching && (
                       <span
+                        role="img"
                         className="flex items-center text-[var(--pw-accent)]"
                         title="Watching"
                         aria-label="Watching"

@@ -1,22 +1,27 @@
 import { eq,asc } from "drizzle-orm";
 import { db } from "@/db";
 import {
-columns
+columns,
+type ColumnCategory,
 } from "@/db/schema";
 import {
 requireBoardRole
 } from "../rbac";
 import { AppError,NotFoundError } from "../errors";
 import { realtimeHub } from "../realtime";
+import { inferColumnCategory, VALID_COLUMN_CATEGORIES } from "../analytics/definitions";
 
 export async function createColumn(
   actorId: string,
   boardId: string,
-  input: { name: string; wipLimit?: number | null; color?: string }
+  input: { name: string; wipLimit?: number | null; color?: string; category?: ColumnCategory }
 ) {
   const { board } = await requireBoardRole(actorId, boardId, "lead");
   const name = input.name.trim();
   if (!name) throw new AppError("Column name is required", 400);
+  if (input.category && !VALID_COLUMN_CATEGORIES.includes(input.category)) {
+    throw new AppError("Invalid column category", 400);
+  }
 
   const existing = await db
     .select()
@@ -25,12 +30,15 @@ export async function createColumn(
     .orderBy(asc(columns.position));
 
   const position = existing.length > 0 ? existing[existing.length - 1].position + 1 : 0;
+  const category: ColumnCategory =
+    input.category || inferColumnCategory(name, existing.length, existing.length + 1);
 
   const [col] = await db
     .insert(columns)
     .values({
       boardId,
       name,
+      category,
       position,
       wipLimit: input.wipLimit ?? null,
       color: input.color || "#64748B",
@@ -52,7 +60,7 @@ export async function createColumn(
 export async function updateColumn(
   actorId: string,
   columnId: string,
-  input: { name?: string; wipLimit?: number | null; color?: string }
+  input: { name?: string; wipLimit?: number | null; color?: string; category?: ColumnCategory }
 ) {
   const [col] = await db.select().from(columns).where(eq(columns.id, columnId)).limit(1);
   if (!col) throw new NotFoundError("Column not found");
@@ -69,6 +77,12 @@ export async function updateColumn(
   }
   if (input.color !== undefined) {
     updates.color = input.color;
+  }
+  if (input.category !== undefined) {
+    if (!VALID_COLUMN_CATEGORIES.includes(input.category)) {
+      throw new AppError("Invalid column category", 400);
+    }
+    updates.category = input.category;
   }
 
   const [updated] = await db

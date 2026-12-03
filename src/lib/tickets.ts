@@ -1,4 +1,5 @@
 import { eq, and, asc, sql } from "drizzle-orm";
+import { z } from "zod";
 import { db } from "@/db";
 import {
   tickets,
@@ -16,6 +17,7 @@ import { AppError, NotFoundError, ForbiddenError } from "./errors";
 import { realtimeHub } from "./realtime";
 import { getColumnStage, type WorkflowStage } from "./workflow-stages";
 import { emitDomainEvent, notifyDomainEventWorker, type DbOrTx } from "./domain-events";
+import { invalidateBoardAnalyticsCache } from "./analytics/board-analytics";
 import { applyAutoWatch, getTicketWatchStatus } from "./watchers";
 import { listMentionableUsers, validateAndSanitizeMentions } from "./mentions";
 
@@ -23,26 +25,121 @@ export { getColumnStage, type WorkflowStage };
 
 const VALID_PRIORITIES: TicketPriority[] = ["urgent", "high", "medium", "low", "none"];
 
-export async function recordActivity(
+export type ActivitySource = "drag" | "inline" | "command" | "api" | "system" | "backfill";
+
+const ActivitySourceSchema = z
+  .enum(["drag", "inline", "command", "api", "system", "backfill"])
+  .default("api");
+
+const TicketActivityDetailsSchema = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("ticket.created"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      key: z.string(),
+      title: z.string(),
+      columnId: z.string(),
+      columnName: z.string().default(""),
+      priority: z.string(),
+      source: ActivitySourceSchema,
+      synthetic: z.boolean().optional(),
+    }),
+  }),
+  z.object({
+    action: z.literal("ticket.moved"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      fromColumnId: z.string(),
+      toColumnId: z.string(),
+      fromColumnName: z.string(),
+      toColumnName: z.string(),
+      source: ActivitySourceSchema,
+    }),
+  }),
+  z.object({
+    action: z.literal("ticket.priority_changed"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      from: z.string(),
+      to: z.string(),
+      source: ActivitySourceSchema,
+    }),
+  }),
+  z.object({
+    action: z.literal("ticket.assignee_changed"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      fromUserId: z.string().nullable(),
+      toUserId: z.string().nullable(),
+      source: ActivitySourceSchema,
+    }),
+  }),
+  z.object({
+    action: z.literal("ticket.due_date_changed"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      fromDate: z.string().nullable(),
+      toDate: z.string().nullable(),
+      source: ActivitySourceSchema,
+    }),
+  }),
+  z.object({
+    action: z.literal("ticket.archived"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      columnId: z.string().optional(),
+      columnName: z.string().optional(),
+      archivedAt: z.string().optional(),
+      source: ActivitySourceSchema,
+    }),
+  }),
+  z.object({
+    action: z.literal("ticket.restored"),
+    details: z.object({
+      schemaVersion: z.literal(1).default(1),
+      columnId: z.string().optional(),
+      columnName: z.string().optional(),
+      source: ActivitySourceSchema,
+    }),
+  }),
+]);
+
+export async function recordTicketActivity(
   input: {
     ticketId: string;
-    actorId: string;
+    actorId: string | null;
     action: string;
     details: Record<string, unknown>;
   },
   tx: DbOrTx = db
 ) {
+  let validatedDetails: Record<string, unknown> = {
+    schemaVersion: 1,
+    ...input.details,
+  };
+  const parsed = TicketActivityDetailsSchema.safeParse({
+    action: input.action,
+    details: validatedDetails,
+  });
+  if (parsed.success) {
+    validatedDetails = parsed.data.details as Record<string, unknown>;
+  }
+
   const [act] = await tx
     .insert(ticketActivities)
     .values({
       ticketId: input.ticketId,
       actorId: input.actorId,
       action: input.action,
-      details: input.details,
+      details: validatedDetails,
+      createdAt: sql`now()`,
     })
     .returning();
+  invalidateBoardAnalyticsCache();
   return act;
 }
+
+export const recordActivity = recordTicketActivity;
 
 export async function createTicket(
   actorId: string,
@@ -55,8 +152,10 @@ export async function createTicket(
     labels?: string[];
     assigneeId?: string | null;
     dueDate?: Date | string | null;
+    source?: ActivitySource;
   }
 ) {
+  const source: ActivitySource = input.source || "api";
   const { board, role, subRole } = await requireBoardRole(actorId, boardId, "member");
   const title = input.title.trim();
   if (!title) throw new AppError("Ticket title is required", 400);
@@ -151,16 +250,25 @@ export async function createTicket(
       })
       .returning();
 
-    await recordActivity(
+    const [targetColRow] = await tx
+      .select({ name: columns.name })
+      .from(columns)
+      .where(eq(columns.id, created.columnId))
+      .limit(1);
+
+    await recordTicketActivity(
       {
         ticketId: created.id,
         actorId,
         action: "ticket.created",
         details: {
+          schemaVersion: 1,
           key: created.key,
           title: created.title,
           columnId: created.columnId,
+          columnName: targetColRow?.name || "",
           priority: created.priority,
+          source,
         },
       },
       tx
@@ -220,8 +328,10 @@ export async function updateTicket(
     labels?: string[];
     assigneeId?: string | null;
     dueDate?: Date | string | null;
+    source?: ActivitySource;
   }
 ) {
+  const source: ActivitySource = input.source || "api";
   const { ticket } = await requireTicketRole(actorId, ticketId, "member");
   const changes: Record<string, { from: unknown; to: unknown }> = {};
   const updates: Partial<typeof tickets.$inferInsert> = {
@@ -276,6 +386,10 @@ export async function updateTicket(
     }
   }
 
+  if (Object.keys(changes).length === 0) {
+    return ticket;
+  }
+
   const { updated, domainEvent } = await db.transaction(async (tx) => {
     let newlyMentionedUserIds: string[] = [];
     if (updates.description !== undefined) {
@@ -294,19 +408,79 @@ export async function updateTicket(
       .where(eq(tickets.id, ticketId))
       .returning();
 
-    let ev = null;
-    if (Object.keys(changes).length > 0) {
-      await recordActivity(
+    if (changes.priority) {
+      await recordTicketActivity(
+        {
+          ticketId,
+          actorId,
+          action: "ticket.priority_changed",
+          details: {
+            schemaVersion: 1,
+            from: String(changes.priority.from),
+            to: String(changes.priority.to),
+            source,
+          },
+        },
+        tx
+      );
+    }
+
+    if (changes.assigneeId) {
+      await recordTicketActivity(
+        {
+          ticketId,
+          actorId,
+          action: "ticket.assignee_changed",
+          details: {
+            schemaVersion: 1,
+            fromUserId: (changes.assigneeId.from as string | null) ?? null,
+            toUserId: (changes.assigneeId.to as string | null) ?? null,
+            source,
+          },
+        },
+        tx
+      );
+    }
+
+    if (changes.dueDate) {
+      await recordTicketActivity(
+        {
+          ticketId,
+          actorId,
+          action: "ticket.due_date_changed",
+          details: {
+            schemaVersion: 1,
+            fromDate: (changes.dueDate.from as string | null) ?? null,
+            toDate: (changes.dueDate.to as string | null) ?? null,
+            source,
+          },
+        },
+        tx
+      );
+    }
+
+    const otherFieldChanges: Record<string, { from: unknown; to: unknown }> = {};
+    for (const key of ["title", "description", "labels"] as const) {
+      if (changes[key]) otherFieldChanges[key] = changes[key];
+    }
+    for (const [field, diff] of Object.entries(otherFieldChanges)) {
+      await recordTicketActivity(
         {
           ticketId,
           actorId,
           action: "ticket.updated",
-          details: { changes },
+          details: {
+            schemaVersion: 1,
+            field,
+            changes: { [field]: diff },
+            source,
+          },
         },
         tx
       );
+    }
 
-      ev = await emitDomainEvent(tx, {
+    const ev = await emitDomainEvent(tx, {
         eventType: "ticket.updated",
         aggregateId: ticket.id,
         orgId: ticket.orgId,
@@ -325,12 +499,11 @@ export async function updateTicket(
         },
       });
 
-      if (changes.assigneeId && row.assigneeId) {
-        await applyAutoWatch(row, row.assigneeId, "assignee", tx);
-      }
-      for (const mId of newlyMentionedUserIds) {
-        await applyAutoWatch(row, mId, "mentioned", tx);
-      }
+    if (changes.assigneeId && row.assigneeId) {
+      await applyAutoWatch(row, row.assigneeId, "assignee", tx);
+    }
+    for (const mId of newlyMentionedUserIds) {
+      await applyAutoWatch(row, mId, "mentioned", tx);
     }
 
     return { updated: row, domainEvent: ev };
@@ -359,8 +532,10 @@ export async function moveTicket(
   input: {
     targetColumnId: string;
     targetPosition?: number;
+    source?: ActivitySource;
   }
 ) {
+  const source: ActivitySource = input.source || "api";
   const { ticket, role, subRole } = await requireTicketRole(actorId, ticketId, "member");
   const [sourceCol] = await db
     .select()
@@ -453,7 +628,7 @@ export async function moveTicket(
   }
 
   if (isSameColumn) {
-    const { updated, desiredIndex, domainEvent } = await db.transaction(async (tx) => {
+    const { updated, desiredIndex } = await db.transaction(async (tx) => {
       const colTickets = await tx
         .select()
         .from(tickets)
@@ -481,44 +656,8 @@ export async function moveTicket(
         .where(eq(tickets.id, ticket.id))
         .limit(1);
 
-      await recordActivity(
-        {
-          ticketId: ticket.id,
-          actorId,
-          action: "ticket.moved",
-          details: {
-            fromColumnId: sourceColumnId,
-            toColumnId: targetCol.id,
-            fromColumnName: sourceCol?.name || "",
-            toColumnName: targetCol.name,
-            fromPosition: ticket.position,
-            toPosition: nextIndex,
-          },
-        },
-        tx
-      );
-
-      const ev = await emitDomainEvent(tx, {
-        eventType: "ticket.moved",
-        aggregateId: ticket.id,
-        orgId: ticket.orgId,
-        teamId: ticket.teamId,
-        boardId: ticket.boardId,
-        actorId,
-        metadata: {
-          ticketKey: ticket.key,
-          fromColumnId: sourceColumnId,
-          toColumnId: targetCol.id,
-          fromColumnName: sourceCol?.name || "",
-          toColumnName: targetCol.name,
-          crossColumn: false,
-        },
-      });
-
-      return { updated: row, desiredIndex: nextIndex, domainEvent: ev };
+      return { updated: row, desiredIndex: nextIndex };
     });
-
-    await notifyDomainEventWorker(domainEvent?.id);
 
     await realtimeHub.publish({
       type: "ticket.moved",
@@ -583,18 +722,18 @@ export async function moveTicket(
         .where(eq(tickets.id, ticket.id))
         .limit(1);
 
-      await recordActivity(
+      await recordTicketActivity(
         {
           ticketId: ticket.id,
           actorId,
           action: "ticket.moved",
           details: {
+            schemaVersion: 1,
             fromColumnId: sourceColumnId,
             toColumnId: targetCol.id,
             fromColumnName: sourceCol?.name || "",
             toColumnName: targetCol.name,
-            fromPosition: ticket.position,
-            toPosition: nextIndex,
+            source,
           },
         },
         tx
@@ -641,26 +780,40 @@ export async function moveTicket(
   }
 }
 
-export async function archiveTicket(actorId: string, ticketId: string) {
+export async function archiveTicket(
+  actorId: string,
+  ticketId: string,
+  source: ActivitySource = "api"
+) {
   const { ticket } = await requireTicketRole(actorId, ticketId, "member");
   if (ticket.archivedAt) {
     return ticket;
   }
 
-  const now = new Date();
   const { updated, domainEvent } = await db.transaction(async (tx) => {
     const [row] = await tx
       .update(tickets)
-      .set({ archivedAt: now, updatedAt: now })
+      .set({ archivedAt: sql`now()`, updatedAt: sql`now()` })
       .where(eq(tickets.id, ticketId))
       .returning();
 
-    await recordActivity(
+    const [col] = await tx
+      .select({ name: columns.name })
+      .from(columns)
+      .where(eq(columns.id, row.columnId))
+      .limit(1);
+
+    await recordTicketActivity(
       {
         ticketId,
         actorId,
         action: "ticket.archived",
-        details: { archivedAt: now.toISOString() },
+        details: {
+          schemaVersion: 1,
+          columnId: row.columnId,
+          columnName: col?.name || "",
+          source,
+        },
       },
       tx
     );
@@ -688,6 +841,60 @@ export async function archiveTicket(actorId: string, ticketId: string) {
     ticketId: ticket.id,
     actorId,
     payload: { ticketId: ticket.id, archived: true },
+  });
+
+  return updated;
+}
+
+export async function restoreTicket(
+  actorId: string,
+  ticketId: string,
+  source: ActivitySource = "api"
+) {
+  const { ticket } = await requireTicketRole(actorId, ticketId, "member");
+  if (!ticket.archivedAt) {
+    return ticket;
+  }
+
+  const updated = await db.transaction(async (tx) => {
+    const [row] = await tx
+      .update(tickets)
+      .set({ archivedAt: null, updatedAt: sql`now()` })
+      .where(eq(tickets.id, ticketId))
+      .returning();
+
+    const [col] = await tx
+      .select({ name: columns.name })
+      .from(columns)
+      .where(eq(columns.id, row.columnId))
+      .limit(1);
+
+    await recordTicketActivity(
+      {
+        ticketId,
+        actorId,
+        action: "ticket.restored",
+        details: {
+          schemaVersion: 1,
+          columnId: row.columnId,
+          columnName: col?.name || "",
+          source,
+        },
+      },
+      tx
+    );
+
+    return row;
+  });
+
+  await realtimeHub.publish({
+    type: "ticket.created",
+    orgId: ticket.orgId,
+    teamId: ticket.teamId,
+    boardId: ticket.boardId,
+    ticketId: ticket.id,
+    actorId,
+    payload: { ticket: updated, restored: true },
   });
 
   return updated;

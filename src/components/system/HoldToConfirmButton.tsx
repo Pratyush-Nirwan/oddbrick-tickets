@@ -143,9 +143,7 @@ export function HoldToConfirmButton({
           }
         }}
         onClick={handleClick}
-        className={`relative overflow-hidden select-none transition disabled:opacity-50 disabled:cursor-not-allowed ${baseTheme} ${
-          holding ? "animate-hold-vibrate" : ""
-        } ${className}`}
+        className={`relative overflow-hidden select-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${baseTheme} ${className}`}
         style={{
           boxShadow:
             holding && variant === "danger"
@@ -155,14 +153,17 @@ export function HoldToConfirmButton({
       >
         {/* Fill progress layer */}
         <span
-          className={`absolute inset-y-0 left-0 pointer-events-none transition-[width] ease-linear border-r-2 border-white/95 ${
+          aria-hidden="true"
+          className={`absolute inset-0 origin-left pointer-events-none ${
+            holding || progress > 0 ? "opacity-100" : "opacity-0"
+          } ${
             variant === "danger"
               ? "bg-red-950/50 dark:bg-black/50"
               : "bg-amber-950/50 dark:bg-black/50"
           }`}
           style={{
-            width: `${progress}%`,
-            transitionDuration: holding ? "40ms" : "150ms",
+            transform: `scaleX(${Math.max(0, Math.min(1, progress / 100))})`,
+            transition: holding ? "none" : "transform 150ms ease-out, opacity 150ms ease-out",
           }}
         />
 

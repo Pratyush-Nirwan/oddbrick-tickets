@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { SystemSectionSkeleton } from "@/components/skeletons/SystemConfigSkeleton";
 import { SkeletonRegion } from "@/components/ui/skeleton";
+import { InboundAndIntakePanels } from "./InboundAndIntakePanels";
 
 export function IntegrationsSection({
   csrfToken,
@@ -135,6 +136,7 @@ export function IntegrationsSection({
           </label>
           <input
             type="text"
+            aria-label="Allowed Forge Hosts"
             data-testid="integrations-allowed-hosts"
             value={allowedHosts.join(", ")}
             onChange={(e) =>
@@ -220,6 +222,7 @@ export function IntegrationsSection({
           </label>
           <input
             type="number"
+            aria-label="Status Cache TTL (seconds)"
             min={10}
             max={86400}
             data-testid="integrations-cache-ttl"
@@ -238,6 +241,8 @@ export function IntegrationsSection({
           {pending ? "Saving..." : "Save Integrations"}
         </button>
       </form>
+
+      <InboundAndIntakePanels csrfToken={csrfToken} showToast={showToast} />
     </div>
   );
 }

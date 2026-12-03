@@ -175,6 +175,34 @@ export async function registerUser(input: {
   };
 }
 
+export async function issueUserSession(userId: string, ttlMs?: number): Promise<AuthContext> {
+  const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  if (!user) {
+    throw new UnauthorizedError("User not found");
+  }
+  if (user.isDeactivated) {
+    throw new UnauthorizedError("Account is deactivated. Contact your administrator.");
+  }
+
+  await db
+    .update(users)
+    .set({ lastLoginAt: new Date() })
+    .where(eq(users.id, user.id));
+
+  const session = await createSession(user.id, ttlMs);
+  return {
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      mustChangePassword: user.mustChangePassword,
+      isSetupAdmin: user.isSetupAdmin,
+      createdAt: user.createdAt,
+    },
+    session,
+  };
+}
+
 export async function loginUser(input: {
   email: string;
   password: string;
@@ -199,23 +227,7 @@ export async function loginUser(input: {
     throw new UnauthorizedError("Invalid email or password");
   }
 
-  await db
-    .update(users)
-    .set({ lastLoginAt: new Date() })
-    .where(eq(users.id, user.id));
-
-  const session = await createSession(user.id, input.ttlMs);
-  return {
-    user: {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      mustChangePassword: user.mustChangePassword,
-      isSetupAdmin: user.isSetupAdmin,
-      createdAt: user.createdAt,
-    },
-    session,
-  };
+  return issueUserSession(user.id, input.ttlMs);
 }
 
 export async function changeUserPassword(

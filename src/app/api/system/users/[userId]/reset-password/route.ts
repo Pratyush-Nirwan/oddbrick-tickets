@@ -7,13 +7,14 @@ import { requireAdminAuth } from "@/lib/system";
 import { hashPassword, validatePasswordAgainstPolicy } from "@/lib/auth";
 import { generateSystemPassword, generateCryptoPassword } from "@/lib/setup";
 import { NotFoundError } from "@/lib/errors";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ userId: string }> }
 ) {
   try {
-    await requireAdminAuth(req);
+    const { auth, orgId } = await requireAdminAuth(req);
     const { userId } = await params;
     const body = await req.json();
 
@@ -46,6 +47,17 @@ export async function POST(
     // Clear any old sessions so they must sign in again
     await db.delete(sessions).where(eq(sessions.userId, userId));
     await db.delete(setupCredentials).where(eq(setupCredentials.userId, userId));
+
+    await recordAuditLog({
+      orgId,
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "auth.password.reset",
+      targetType: "user",
+      targetId: userId,
+      req,
+      metadata: { targetEmail: user.email, passwordOption },
+    });
 
     return NextResponse.json({
       success: true,

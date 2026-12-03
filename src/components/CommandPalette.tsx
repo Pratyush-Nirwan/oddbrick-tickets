@@ -105,13 +105,15 @@ interface CommandPaletteProps {
   apiFetch: (url: string, init?: RequestInit) => Promise<Record<string, unknown>>;
   onSelectTicket: (boardId: string, ticketId: string) => void;
   onSelectBoard: (boardId: string) => void;
-  onSetViewMode: (mode: "kanban" | "calendar") => void;
+  onSetViewMode: (mode: "kanban" | "calendar" | "list" | "analytics") => void;
   onSetBoardFilter: (filter: BoardFilterState | null) => void;
   onToggleSidebar: () => void;
   onSetTheme: (mode: "dark" | "light" | "toggle") => void;
   onOpenMembers: () => void;
   onOpenSettings: () => void;
   onOpenSystem: () => void;
+  onOpenMyWork?: () => void;
+  onOpenOrgAnalytics?: () => void;
   onLogout: () => void;
   onRefreshBoard: () => Promise<void> | void;
   currentTheme?: "light" | "dark";
@@ -215,6 +217,8 @@ export function CommandPalette({
   onOpenMembers,
   onOpenSettings,
   onOpenSystem,
+  onOpenMyWork,
+  onOpenOrgAnalytics,
   onLogout,
   onRefreshBoard,
   currentTheme = "light",
@@ -706,7 +710,7 @@ export function CommandPalette({
             }));
 
         case "view":
-          return ["kanban", "calendar"]
+          return ["kanban", "list", "calendar", "analytics"]
             .filter((v) => !lower || v.includes(lower))
             .map((v) => ({ value: v, label: v, applyToken: v }));
 
@@ -1498,7 +1502,7 @@ export function CommandPalette({
         }
         case "view": {
           const mode = (parsed.positional[0] || "").toLowerCase();
-          if (mode === "kanban" || mode === "calendar") {
+          if (mode === "kanban" || mode === "calendar" || mode === "list" || mode === "analytics") {
             recordCommandHistory(user.id, rawInput, def);
             onSetViewMode(mode);
             onOpenChange(false);
@@ -1528,6 +1532,18 @@ export function CommandPalette({
         case "system": {
           recordCommandHistory(user.id, rawInput, def);
           onOpenSystem();
+          onOpenChange(false);
+          return;
+        }
+        case "my-work": {
+          recordCommandHistory(user.id, rawInput, def);
+          onOpenMyWork?.();
+          onOpenChange(false);
+          return;
+        }
+        case "analytics": {
+          recordCommandHistory(user.id, rawInput, def);
+          onOpenOrgAnalytics?.();
           onOpenChange(false);
           return;
         }

@@ -42,19 +42,26 @@ const PKG_VERSION = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "package.json"), "utf8")
 ).version as string;
 const PKG_DISPLAY_VERSION = `v${PKG_VERSION}`;
+const PKG_CHANNEL = PKG_VERSION.includes("-alpha")
+  ? "alpha"
+  : PKG_VERSION.includes("-beta")
+    ? "beta"
+    : PKG_VERSION.includes("-rc")
+      ? "rc"
+      : "stable";
 
 describe(`Single-Source Versioning (${PKG_DISPLAY_VERSION})`, () => {
   it("app and script helpers return package.json version, v-prefixed displayVersion, tag, and channel", () => {
     expect(version).toBe(PKG_VERSION);
     expect(displayVersion).toBe(PKG_DISPLAY_VERSION);
     expect(tag).toBe(PKG_DISPLAY_VERSION);
-    expect(channel).toBe("beta");
+    expect(channel).toBe(PKG_CHANNEL);
     expect(buildDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 
     expect(scriptVersion.version).toBe(PKG_VERSION);
     expect(scriptVersion.displayVersion).toBe(PKG_DISPLAY_VERSION);
     expect(scriptVersion.tag).toBe(PKG_DISPLAY_VERSION);
-    expect(scriptVersion.channel).toBe("beta");
+    expect(scriptVersion.channel).toBe(PKG_CHANNEL);
     expect(scriptVersion.isValidSemver(PKG_VERSION)).toBe(true);
     expect(scriptVersion.compareSemver("0.6.0", PKG_VERSION)).toBeLessThan(0);
     expect(scriptVersion.compareSemver(PKG_VERSION, "99.0.0")).toBeLessThan(0);
@@ -67,11 +74,11 @@ describe(`Single-Source Versioning (${PKG_DISPLAY_VERSION})`, () => {
     expect(body.status).toBe("ok");
     expect(body.version).toBe(PKG_VERSION);
     expect(body.displayVersion).toBe(PKG_DISPLAY_VERSION);
-    expect(body.channel).toBe("beta");
+    expect(body.channel).toBe(PKG_CHANNEL);
 
     const bundle = await generateDiagnosticsBundle();
     expect(bundle.appVersion).toBe(PKG_VERSION);
-    expect(bundle.channel).toBe("beta");
+    expect(bundle.channel).toBe(PKG_CHANNEL);
     const serialized = JSON.stringify(bundle);
     expect(serialized).not.toMatch(/SESSION_SECRET|CSRF_SECRET|TOKEN_ENCRYPTION_KEY|minioadmin/i);
   });

@@ -107,6 +107,12 @@ class BackgroundWorker {
     this.registerMaintenanceTask(async () => {
       presenceHub.sweepExpired();
     });
+    const { runScheduledBackupIfDue } = await import("./backups");
+    this.registerMaintenanceTask(runScheduledBackupIfDue);
+    const { runDueRecurringTickets } = await import("./templates-recurring");
+    this.registerMaintenanceTask(async () => {
+      await runDueRecurringTickets();
+    });
     await this.tryAcquireLeadership();
 
     this.leaderRetryTimer = setInterval(() => {

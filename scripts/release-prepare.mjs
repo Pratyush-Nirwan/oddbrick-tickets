@@ -104,7 +104,7 @@ export function prepareRelease({
   if (runChecks) {
     const npm = npmBin("npm");
     const useShell = npm.endsWith(".cmd");
-    for (const script of ["docs:generate", "changelog:check", "docs:check", "version:check"]) {
+    for (const script of ["readme:generate", "readme:check", "version:check"]) {
       execFileSync(npm, ["run", script], {
         cwd: repoRoot,
         stdio: "inherit",

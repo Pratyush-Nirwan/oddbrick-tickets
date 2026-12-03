@@ -19,6 +19,7 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_APP_VERSION: pkg.version || "",
       NEXT_PUBLIC_APP_BUILD_DATE: new Date().toISOString().slice(0, 10),
+      WT_SESSION: process.env.WT_SESSION || "1",
     },
   },
   resolve: {

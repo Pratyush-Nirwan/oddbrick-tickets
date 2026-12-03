@@ -59,9 +59,9 @@ export function validateActiveArgument(
         span: parsed.activeArgSpan,
       };
     }
-    if (spec.autocomplete === "view" && !["kanban", "calendar"].some((v) => v.startsWith(tok))) {
+    if (spec.autocomplete === "view" && !["kanban", "calendar", "list", "analytics"].some((v) => v.startsWith(tok))) {
       return {
-        message: `Invalid view '${parsed.activeArgToken}'. Use kanban or calendar.`,
+        message: `Invalid view '${parsed.activeArgToken}'. Use kanban, list, calendar, or analytics.`,
         span: parsed.activeArgSpan,
       };
     }
@@ -96,9 +96,9 @@ export function validatePillArguments(
         pillId: pill.id,
       };
     }
-    if (pill.autocomplete === "view" && !["kanban", "calendar"].some((v) => v.startsWith(lower))) {
+    if (pill.autocomplete === "view" && !["kanban", "calendar", "list", "analytics"].some((v) => v.startsWith(lower))) {
       return {
-        message: `Invalid view '${val}'. Use kanban or calendar.`,
+        message: `Invalid view '${val}'. Use kanban, list, calendar, or analytics.`,
         pillId: pill.id,
       };
     }

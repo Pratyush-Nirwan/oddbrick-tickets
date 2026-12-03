@@ -10,6 +10,7 @@ export type SystemConfigSection =
   | "notifications"
   | "appearance"
   | "health"
+  | "audit-logs"
   | "data-backup"
   | "danger-zone";
 

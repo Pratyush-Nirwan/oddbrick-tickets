@@ -5,6 +5,7 @@ import { tickets } from "@/db/schema";
 import { handleApiError } from "@/lib/http";
 import { requireAdminAuth } from "@/lib/system";
 import { AppError } from "@/lib/errors";
+import { recordAuditLog } from "@/lib/audit-log";
 
 export async function GET(req: NextRequest) {
   try {
@@ -29,7 +30,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { orgId } = await requireAdminAuth(req);
+    const { auth, orgId } = await requireAdminAuth(req);
     const body = await req.json();
 
     const days = Math.max(1, parseInt(String(body.days || "30"), 10));
@@ -57,6 +58,17 @@ export async function POST(req: NextRequest) {
         .delete(tickets)
         .where(and(eq(tickets.orgId, orgId), lt(tickets.createdAt, cutoffDate)));
     }
+
+    await recordAuditLog({
+      orgId,
+      actorId: auth.user.id,
+      actorEmail: auth.user.email,
+      action: "danger.action.executed",
+      targetType: "org",
+      targetId: orgId,
+      req,
+      metadata: { operation: "archive_tickets", days, affectedCount },
+    });
 
     return NextResponse.json({
       success: true,

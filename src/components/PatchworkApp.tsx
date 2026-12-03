@@ -18,6 +18,10 @@ import { checkSubRoleTransition, getColumnStage } from "@/lib/workflow-stages";
 import { apiFetchJson } from "@/lib/api-client";
 import { displayVersion } from "@/lib/version";
 import {
+  authenticatePasskeyInBrowser,
+  isPasskeySupported,
+} from "@/lib/webauthn-client";
+import {
   DndContext,
   PointerSensor,
   KeyboardSensor,
@@ -60,10 +64,21 @@ import {
   GripVertical,
   Settings,
   Calendar as CalendarIcon,
+  List as ListIcon,
+  BarChart3,
+  CheckSquare,
+  ChevronDown,
   BookOpen,
 } from "lucide-react";
 import { MarkdownView } from "./MarkdownView";
 import { TicketWatcherControls } from "./TicketWatcherControls";
+import { TicketDependenciesSubtasks } from "./TicketDependenciesSubtasks";
+import { BoardSprintsModal, type SprintItem } from "./BoardSprintsPanel";
+import {
+  BoardTemplatesRecurringModal,
+  type TicketTemplateItem,
+} from "./BoardTemplatesRecurringModal";
+import { BulkActionBar } from "./BulkActionBar";
 import { NotificationBell } from "./NotificationBell";
 import { MentionTextarea } from "./MentionTextarea";
 import {
@@ -90,6 +105,11 @@ import {
   type ShortcutMap,
 } from "@/lib/shortcuts";
 import { BoardCalendarView } from "./BoardCalendarView";
+import { BoardListView } from "./BoardListView";
+import { BoardAnalyticsView } from "./BoardAnalyticsView";
+import { MyWorkView } from "./MyWorkView";
+import { OrgAnalyticsView } from "./OrgAnalyticsView";
+import type { ColumnCategory } from "@/lib/analytics/definitions";
 
 import {
   getDefaultNewTicketColumnId,
@@ -102,8 +122,13 @@ import {
 } from "./workspace/types";
 import { WorkspaceSortableColumnItem } from "./workspace/WorkspaceSortableColumnItem";
 
-export function PatchworkApp() {
+export function PatchworkApp({
+  initialSection = "board",
+}: {
+  initialSection?: "board" | "my-work" | "org-analytics";
+} = {}) {
   useDocumentHidden();
+  const [workspaceSection, setWorkspaceSection] = useState<"board" | "my-work" | "org-analytics">(initialSection);
   const [loading, setLoading] = useState(true);
   const [boardLoading, setBoardLoading] = useState(false);
   const [ticketLoading, setTicketLoading] = useState(false);
@@ -116,18 +141,138 @@ export function PatchworkApp() {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [activeBoardId, setActiveBoardId] = useState<string | null>(null);
   const [boardData, setBoardData] = useState<BoardData | null>(null);
-  const [boardViewMode, setBoardViewMode] = useState<"kanban" | "calendar">("kanban");
+  const [boardViewMode, setBoardViewMode] = useState<"kanban" | "calendar" | "list" | "analytics">("kanban");
+  const [boardRefreshTick, setBoardRefreshTick] = useState(0);
+  const [myWorkOverdueCount, setMyWorkOverdueCount] = useState(0);
+
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qBoardId = sp.get("boardId");
+      const qTicketId = sp.get("ticketId");
+      if (qBoardId) setActiveBoardId(qBoardId);
+      if (qTicketId) setSelectedTicketId(qTicketId);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    fetch("/api/my-work?limit=1", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.counts && typeof d.counts.overdue === "number") {
+          setMyWorkOverdueCount(d.counts.overdue);
+        }
+      })
+      .catch(() => {
+        // ignore
+      });
+  }, [user, boardRefreshTick]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("patchwork_board_view_mode");
+      if (saved === "kanban" || saved === "calendar" || saved === "list" || saved === "analytics") {
+        setBoardViewMode(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const updateBoardViewMode = useCallback((mode: "kanban" | "calendar" | "list" | "analytics") => {
+    setBoardViewMode(mode);
+    try {
+      localStorage.setItem("patchwork_board_view_mode", mode);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
   const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
   const [ticketDetails, setTicketDetails] = useState<TicketDetailsData | null>(null);
 
   const [darkMode, setDarkMode] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [orgDropdownOpen, setOrgDropdownOpen] = useState(false);
+  const [boardSprints, setBoardSprints] = useState<SprintItem[]>([]);
+  const [boardTemplates, setBoardTemplates] = useState<TicketTemplateItem[]>([]);
+  const [savedViews, setSavedViews] = useState<
+    Array<{ id: string; name: string; boardId: string | null; query: Record<string, unknown> }>
+  >([]);
+  const [selectedTicketIds, setSelectedTicketIds] = useState<string[]>([]);
+  const [activeSprintFilter, setActiveSprintFilter] = useState<string>("");
+  const [showSprintsModal, setShowSprintsModal] = useState(false);
+  const [showTemplatesModal, setShowTemplatesModal] = useState(false);
+  const [newSavedViewName, setNewSavedViewName] = useState("");
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       setSidebarOpen(false);
     }
   }, []);
+
+  const refreshBoardMeta = useCallback(async (boardId: string) => {
+    try {
+      const [sRes, tRes] = await Promise.all([
+        fetch(`/api/boards/${boardId}/sprints`),
+        fetch(`/api/boards/${boardId}/templates`),
+      ]);
+      if (sRes.ok) {
+        const sData = await sRes.json();
+        setBoardSprints(Array.isArray(sData.sprints) ? sData.sprints : []);
+      }
+      if (tRes.ok) {
+        const tData = await tRes.json();
+        setBoardTemplates(Array.isArray(tData.templates) ? tData.templates : []);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    setSelectedTicketIds([]);
+    setActiveSprintFilter("");
+    if (activeBoardId) {
+      void refreshBoardMeta(activeBoardId);
+    } else {
+      setBoardSprints([]);
+      setBoardTemplates([]);
+    }
+  }, [activeBoardId, refreshBoardMeta]);
+
+  useEffect(() => {
+    if (!activeOrgId) {
+      setSavedViews([]);
+      return;
+    }
+    fetch(`/api/saved-views?orgId=${encodeURIComponent(activeOrgId)}`)
+      .then((r) => (r.ok ? r.json() : { views: [] }))
+      .then((d) => setSavedViews(Array.isArray(d.views) ? d.views : []))
+      .catch(() => undefined);
+  }, [activeOrgId]);
+
+  const handleToggleSelectTicket = useCallback(
+    (ticketId: string, shiftKey: boolean) => {
+      setSelectedTicketIds((prev) => {
+        if (shiftKey && prev.length > 0 && boardData) {
+          const allIds = boardData.tickets.map((t) => t.id);
+          const lastIdx = allIds.indexOf(prev[prev.length - 1]);
+          const curIdx = allIds.indexOf(ticketId);
+          if (lastIdx >= 0 && curIdx >= 0) {
+            const [lo, hi] = lastIdx <= curIdx ? [lastIdx, curIdx] : [curIdx, lastIdx];
+            return Array.from(new Set([...prev, ...allIds.slice(lo, hi + 1)]));
+          }
+        }
+        return prev.includes(ticketId)
+          ? prev.filter((id) => id !== ticketId)
+          : [...prev, ticketId];
+      });
+    },
+    [boardData]
+  );
   const [snackbar, setSnackbar] = useState<SnackbarState | null>(null);
   const showSnackbar = useCallback(
     (opts: Omit<SnackbarState, "id">) => {
@@ -470,6 +615,7 @@ export function PatchworkApp() {
       if (!res.ok) return;
       const data: BoardData = await res.json();
       setBoardData(data);
+      setBoardRefreshTick((t) => t + 1);
       setActiveOrgId(data.org.id);
       setActiveTeamId(data.team.id);
       setActiveProjectId(data.project.id);
@@ -809,6 +955,28 @@ export function PatchworkApp() {
     }
   };
 
+  const handlePasskeySignIn = async () => {
+    setErrorBanner(null);
+    setAuthPending(true);
+    try {
+      const data = await authenticatePasskeyInBrowser(authEmail || undefined);
+      setUser(data.user);
+      setCsrfToken(data.csrfToken);
+      idleNoticeShownRef.current = false;
+      const returnTo = returnToRef.current;
+      if (returnTo && returnTo !== "/") {
+        returnToRef.current = null;
+        window.location.assign(returnTo);
+        return;
+      }
+      await loadWorkspace();
+    } catch (err) {
+      setErrorBanner(err instanceof Error ? err.message : "Passkey sign-in failed");
+    } finally {
+      setAuthPending(false);
+    }
+  };
+
   const handleLogout = async () => {
     try {
       const currentUserId = user?.id;
@@ -934,6 +1102,23 @@ export function PatchworkApp() {
     } catch (err) {
       setErrorBanner(
         err instanceof Error ? err.message : "Failed to rename column"
+      );
+    }
+  };
+
+  const handleUpdateColumnCategory = async (
+    columnId: string,
+    category: ColumnCategory
+  ) => {
+    try {
+      await apiFetch(`/api/columns/${columnId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ category }),
+      });
+      if (activeBoardId) await loadBoard(activeBoardId);
+    } catch (err) {
+      setErrorBanner(
+        err instanceof Error ? err.message : "Failed to update column category"
       );
     }
   };
@@ -1519,6 +1704,18 @@ export function PatchworkApp() {
                 {authPending ? "Authenticating..." : "Sign In to Workspace"}
               </button>
 
+              {isPasskeySupported() && (
+                <button
+                  type="button"
+                  data-testid="auth-passkey-btn"
+                  disabled={authPending}
+                  onClick={handlePasskeySignIn}
+                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-4 py-2.5 text-sm font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)] disabled:opacity-50 transition"
+                >
+                  Sign in with Passkey
+                </button>
+              )}
+
               <p className="text-center text-xs text-[var(--pw-ink-tertiary)] mt-4">
                 Contact your administrator for an account.{" "}
                 <a
@@ -1666,82 +1863,159 @@ export function PatchworkApp() {
               </span>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3 space-y-5">
-              {/* Organizations */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
-                    <Building2 className="h-3.5 w-3.5" />
-                    Organization
+            <div className="flex-1 overflow-y-auto p-2.5 space-y-4">
+              {/* Compact Org Switcher */}
+              <div className="relative">
+                <button
+                  type="button"
+                  data-testid="org-switcher-trigger"
+                  onClick={() => setOrgDropdownOpen((p) => !p)}
+                  className="flex w-full items-center justify-between gap-2 rounded-md border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2.5 py-1.5 text-left text-xs font-medium text-white hover:border-[var(--pw-rail-muted)] transition"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <Building2 className="h-3.5 w-3.5 shrink-0 text-[var(--pw-rail-muted)]" />
+                    <span className="truncate">
+                      {activeOrg ? activeOrg.name : "Select Organization"}
+                    </span>
                   </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 text-[var(--pw-rail-muted)] transition-transform ${
+                      orgDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {orgDropdownOpen && (
+                  <div className="mt-1 rounded-md border border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] p-1 shadow-lg space-y-0.5">
+                    {orgs.map((org) => (
+                      <button
+                        key={org.id}
+                        type="button"
+                        data-testid={`org-item-${org.slug}`}
+                        onClick={() => {
+                          setActiveOrgId(org.id);
+                          const firstTeam = org.teams[0];
+                          setActiveTeamId(firstTeam?.id || null);
+                          const firstProj = firstTeam?.projects[0];
+                          setActiveProjectId(firstProj?.id || null);
+                          setActiveBoardId(firstProj?.boards[0]?.id || null);
+                          setOrgDropdownOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs transition ${
+                          activeOrg?.id === org.id
+                            ? "bg-white/10 font-medium text-white"
+                            : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                        }`}
+                      >
+                        <span className="truncate">{org.name}</span>
+                        {org.orgRole !== "admin" && (
+                          <span className="font-mono text-[10px] opacity-60">{org.orgRole}</span>
+                        )}
+                      </button>
+                    ))}
+                    <div className="border-t border-[var(--pw-rail-border)] pt-1 mt-1">
+                      <button
+                        type="button"
+                        data-testid="new-org-btn"
+                        onClick={() => setShowNewOrg((p) => !p)}
+                        className="flex w-full items-center gap-1.5 rounded px-2 py-1 text-xs text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        <span>New Organization</span>
+                      </button>
+                      {showNewOrg && (
+                        <form onSubmit={handleCreateOrg} className="mt-1 flex gap-1 px-1 pb-1">
+                          <input
+                            data-testid="new-org-input"
+                            type="text"
+                            value={newOrgName}
+                            onChange={(e) => setNewOrgName(e.target.value)}
+                            placeholder="Org name..."
+                            className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2 py-1 text-xs text-white"
+                          />
+                          <button
+                            type="submit"
+                            data-testid="create-org-submit"
+                            className="rounded bg-[var(--pw-accent)] px-2 py-1 text-xs font-medium text-white"
+                          >
+                            Add
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Primary Workspace Nav */}
+              <div className="space-y-0.5">
+                <button
+                  type="button"
+                  data-testid="nav-my-work"
+                  onClick={() => {
+                    setWorkspaceSection("my-work");
+                    if (typeof window !== "undefined" && window.location.pathname !== "/my-work") {
+                      window.history.pushState(null, "", "/my-work");
+                    }
+                  }}
+                  className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+                    workspaceSection === "my-work"
+                      ? "bg-white/10 text-white"
+                      : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <CheckSquare
+                      className={`h-3.5 w-3.5 ${
+                        workspaceSection === "my-work" ? "text-[var(--pw-accent)]" : ""
+                      }`}
+                    />
+                    <span>My Work</span>
+                  </span>
+                  {myWorkOverdueCount > 0 && (
+                    <span
+                      data-testid="nav-my-work-overdue-badge"
+                      className="rounded bg-red-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-300"
+                    >
+                      {myWorkOverdueCount} overdue
+                    </span>
+                  )}
+                </button>
+
+                {activeOrg?.orgRole === "admin" && (
                   <button
                     type="button"
-                    data-testid="new-org-btn"
-                    onClick={() => setShowNewOrg((p) => !p)}
-                    className="rounded p-0.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
-                    title="New Organization"
+                    data-testid="nav-org-analytics"
+                    onClick={() => {
+                      setWorkspaceSection("org-analytics");
+                      if (typeof window !== "undefined" && window.location.pathname !== "/analytics") {
+                        window.history.pushState(null, "", "/analytics");
+                      }
+                    }}
+                    className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+                      workspaceSection === "org-analytics"
+                        ? "bg-white/10 text-white"
+                        : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                    }`}
                   >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                {showNewOrg && (
-                  <form onSubmit={handleCreateOrg} className="mb-2 flex gap-1">
-                    <input
-                      data-testid="new-org-input"
-                      type="text"
-                      value={newOrgName}
-                      onChange={(e) => setNewOrgName(e.target.value)}
-                      placeholder="Org name..."
-                      className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2 py-1 text-xs text-white"
+                    <BarChart3
+                      className={`h-3.5 w-3.5 ${
+                        workspaceSection === "org-analytics" ? "text-[var(--pw-accent)]" : ""
+                      }`}
                     />
-                    <button
-                      type="submit"
-                      data-testid="create-org-submit"
-                      className="rounded bg-[var(--pw-accent)] px-2 py-1 text-xs font-medium text-white"
-                    >
-                      Add
-                    </button>
-                  </form>
+                    <span>Org Analytics</span>
+                  </button>
                 )}
-
-                <div className="space-y-0.5">
-                  {orgs.map((org) => (
-                    <button
-                      key={org.id}
-                      type="button"
-                      data-testid={`org-item-${org.slug}`}
-                      onClick={() => {
-                        setActiveOrgId(org.id);
-                        const firstTeam = org.teams[0];
-                        setActiveTeamId(firstTeam?.id || null);
-                        const firstProj = firstTeam?.projects[0];
-                        setActiveProjectId(firstProj?.id || null);
-                        setActiveBoardId(firstProj?.boards[0]?.id || null);
-                      }}
-                      className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs font-medium transition ${activeOrg?.id === org.id
-                        ? "bg-[var(--pw-rail-surface)] text-white"
-                        : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)]/50 hover:text-white"
-                        }`}
-                    >
-                      <span className="truncate">{org.name}</span>
-                      <span className="font-mono text-[10px] opacity-75">
-                        {org.orgRole}
-                      </span>
-                    </button>
-                  ))}
-                </div>
               </div>
 
               {/* Teams */}
               {activeOrg && (
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
-                      <Users className="h-3.5 w-3.5" />
+                <div className="group/teams">
+                  <div className="flex items-center justify-between px-1 mb-1">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
                       Teams
                     </span>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 opacity-70 group-hover/teams:opacity-100 focus-within:opacity-100 transition-opacity">
                       {activeTeam && (
                         <button
                           type="button"
@@ -1799,15 +2073,18 @@ export function PatchworkApp() {
                           setActiveProjectId(firstProj?.id || null);
                           setActiveBoardId(firstProj?.boards[0]?.id || null);
                         }}
-                        className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs transition ${activeTeam?.id === team.id
-                          ? "bg-[var(--pw-rail-surface)] font-medium text-white"
-                          : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)]/50 hover:text-white"
-                          }`}
+                        className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition ${
+                          activeTeam?.id === team.id
+                            ? "bg-white/10 font-medium text-white"
+                            : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                        }`}
                       >
                         <span className="truncate">{team.name}</span>
-                        <span className="font-mono text-[10px] opacity-75">
-                          {team.effectiveRole}
-                        </span>
+                        {team.effectiveRole !== activeOrg.orgRole && (
+                          <span className="font-mono text-[10px] opacity-60">
+                            {team.effectiveRole}
+                          </span>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1816,24 +2093,23 @@ export function PatchworkApp() {
 
               {/* Projects & Boards */}
               {activeTeam && (
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
-                      <Layers className="h-3.5 w-3.5" />
-                      Projects & Boards
+                <div className="group/projects">
+                  <div className="flex items-center justify-between px-1 mb-1">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
+                      Projects &amp; Boards
                     </span>
                     {(activeTeam.effectiveRole === "admin" ||
                       activeTeam.effectiveRole === "lead") && (
-                        <button
-                          type="button"
-                          data-testid="new-project-btn"
-                          onClick={() => setShowNewProject((p) => !p)}
-                          className="rounded p-0.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
-                          title="New Project"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        data-testid="new-project-btn"
+                        onClick={() => setShowNewProject((p) => !p)}
+                        className="rounded p-0.5 text-[var(--pw-rail-muted)] opacity-70 group-hover/projects:opacity-100 focus-within:opacity-100 hover:bg-[var(--pw-rail-surface)] hover:text-white transition-opacity"
+                        title="New Project"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
 
                   {showNewProject && (
@@ -1854,9 +2130,7 @@ export function PatchworkApp() {
                           data-testid="new-project-key-input"
                           type="text"
                           value={newProjectKey}
-                          onChange={(e) =>
-                            setNewProjectKey(e.target.value.toUpperCase())
-                          }
+                          onChange={(e) => setNewProjectKey(e.target.value.toUpperCase())}
                           placeholder="KEY (e.g. CORE)"
                           maxLength={8}
                           className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] px-2 py-1 font-mono text-xs text-white"
@@ -1874,10 +2148,7 @@ export function PatchworkApp() {
 
                   <div className="space-y-2">
                     {activeTeam.projects.map((proj) => (
-                      <div
-                        key={proj.id}
-                        className="rounded border border-[var(--pw-rail-border)]/60 bg-[var(--pw-rail-surface)]/40 p-1.5"
-                      >
+                      <div key={proj.id} className="group/proj space-y-0.5">
                         <div className="flex items-center justify-between px-1.5 py-1">
                           <button
                             type="button"
@@ -1887,35 +2158,32 @@ export function PatchworkApp() {
                                 setActiveBoardId(proj.boards[0].id);
                               }
                             }}
-                            className="flex items-center gap-1.5 text-left text-xs font-semibold text-white"
+                            className="flex items-center gap-1.5 min-w-0 text-left text-xs font-medium text-white/90 hover:text-white"
                           >
-                            <span className="rounded bg-[var(--pw-rail-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-accent)]">
+                            <span className="font-mono text-[10px] font-semibold text-[#F07042]">
                               {proj.key}
                             </span>
                             <span className="truncate">{proj.name}</span>
                           </button>
                           {(activeTeam.effectiveRole === "admin" ||
                             activeTeam.effectiveRole === "lead") && (
-                              <button
-                                type="button"
-                                data-testid={`new-board-btn-${proj.key}`}
-                                onClick={() => {
-                                  setActiveProjectId(proj.id);
-                                  setShowNewBoard((p) => !p);
-                                }}
-                                className="rounded p-0.5 text-[var(--pw-rail-muted)] hover:text-white"
-                                title="New Board"
-                              >
-                                <Plus className="h-3 w-3" />
-                              </button>
-                            )}
+                            <button
+                              type="button"
+                              data-testid={`new-board-btn-${proj.key}`}
+                              onClick={() => {
+                                setActiveProjectId(proj.id);
+                                setShowNewBoard((p) => !p);
+                              }}
+                              className="rounded p-0.5 text-[var(--pw-rail-muted)] opacity-0 group-hover/proj:opacity-100 focus:opacity-100 hover:text-white transition-opacity"
+                              title="New Board"
+                            >
+                              <Plus className="h-3 w-3" />
+                            </button>
+                          )}
                         </div>
 
                         {showNewBoard && activeProjectId === proj.id && (
-                          <form
-                            onSubmit={handleCreateBoard}
-                            className="mt-1 mb-1.5 flex gap-1 px-1"
-                          >
+                          <form onSubmit={handleCreateBoard} className="mt-1 mb-1.5 flex gap-1 px-1">
                             <input
                               data-testid="new-board-input"
                               type="text"
@@ -1934,7 +2202,7 @@ export function PatchworkApp() {
                           </form>
                         )}
 
-                        <div className="mt-1 space-y-0.5 pl-2">
+                        <div className="space-y-0.5 pl-2.5">
                           {proj.boards.map((b) => (
                             <button
                               key={b.id}
@@ -1943,13 +2211,28 @@ export function PatchworkApp() {
                               onClick={() => {
                                 setActiveProjectId(proj.id);
                                 setActiveBoardId(b.id);
+                                setWorkspaceSection("board");
+                                if (
+                                  typeof window !== "undefined" &&
+                                  (window.location.pathname === "/my-work" ||
+                                    window.location.pathname === "/analytics")
+                                ) {
+                                  window.history.pushState(null, "", "/");
+                                }
                               }}
-                              className={`flex w-full items-center gap-1.5 rounded px-2 py-1 text-left text-xs transition ${activeBoardId === b.id
-                                ? "bg-[var(--pw-accent)] font-medium text-white"
-                                : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
-                                }`}
+                              className={`flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-xs transition ${
+                                workspaceSection === "board" && activeBoardId === b.id
+                                  ? "bg-white/10 font-medium text-white"
+                                  : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                              }`}
                             >
-                              <FolderKanban className="h-3 w-3 shrink-0" />
+                              <FolderKanban
+                                className={`h-3 w-3 shrink-0 ${
+                                  workspaceSection === "board" && activeBoardId === b.id
+                                    ? "text-[var(--pw-accent)]"
+                                    : ""
+                                }`}
+                              />
                               <span className="truncate">{b.name}</span>
                             </button>
                           ))}
@@ -1959,17 +2242,125 @@ export function PatchworkApp() {
                   </div>
                 </div>
               )}
+              {/* Saved Views */}
+              {activeOrg && (
+                <div className="mt-4 pt-3 border-t border-[var(--pw-rail-border)]/60">
+                  <div className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
+                    Saved Views
+                  </div>
+                  {(boardFilters || activeSprintFilter) && (
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        if (!newSavedViewName.trim() || !activeOrgId) return;
+                        const res = await fetch("/api/saved-views", {
+                          method: "POST",
+                          headers: {
+                            "Content-Type": "application/json",
+                            ...(csrfToken ? { "x-csrf-token": csrfToken } : {}),
+                          },
+                          body: JSON.stringify({
+                            orgId: activeOrgId,
+                            boardId: activeBoardId || null,
+                            name: newSavedViewName.trim(),
+                            query: {
+                              ...(boardFilters || {}),
+                              ...(activeSprintFilter ? { sprintId: activeSprintFilter } : {}),
+                            },
+                          }),
+                        });
+                        if (res.ok) {
+                          const data = await res.json();
+                          setSavedViews((prev) => [...prev, data.view]);
+                          setNewSavedViewName("");
+                        }
+                      }}
+                      className="flex items-center gap-1 px-1.5 pb-2"
+                    >
+                      <input
+                        type="text"
+                        value={newSavedViewName}
+                        onChange={(e) => setNewSavedViewName(e.target.value)}
+                        placeholder="Save filter as..."
+                        className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2 py-1 text-[11px] text-white placeholder:text-[var(--pw-rail-muted)]"
+                      />
+                      <button
+                        type="submit"
+                        className="shrink-0 rounded bg-[var(--pw-accent)] px-2 py-1 text-[10px] font-semibold text-white"
+                      >
+                        Pin
+                      </button>
+                    </form>
+                  )}
+                  {savedViews.length === 0 ? (
+                    <div className="px-2 py-1 text-[11px] text-[var(--pw-rail-muted)]">
+                      Filter a board to pin a view.
+                    </div>
+                  ) : (
+                    <div className="space-y-0.5">
+                      {savedViews.map((sv) => (
+                        <div key={sv.id} className="group flex items-center justify-between gap-1 rounded-md px-2 py-1 hover:bg-[var(--pw-rail-surface)]">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (sv.boardId) setActiveBoardId(sv.boardId);
+                              const q = sv.query || {};
+                              setBoardFilters({
+                                priority: typeof q.priority === "string" ? q.priority : undefined,
+                                assignee: typeof q.assignee === "string" ? q.assignee : undefined,
+                                label: typeof q.label === "string" ? q.label : undefined,
+                              });
+                              setActiveSprintFilter(
+                                typeof q.sprintId === "string" ? q.sprintId : ""
+                              );
+                            }}
+                            className="truncate text-left text-xs text-[var(--pw-rail-muted)] group-hover:text-white flex-1"
+                          >
+                            {sv.name}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await fetch(`/api/saved-views/${sv.id}`, {
+                                method: "DELETE",
+                                headers: csrfToken ? { "x-csrf-token": csrfToken } : {},
+                              });
+                              if (res.ok) {
+                                setSavedViews((prev) => prev.filter((item) => item.id !== sv.id));
+                              }
+                            }}
+                            aria-label={`Delete ${sv.name}`}
+                            className="opacity-0 group-hover:opacity-100 text-[var(--pw-rail-muted)] hover:text-red-400 p-0.5"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
-            {/* Rail Footer */}
-            <div className="border-t border-[var(--pw-rail-border)] p-3 space-y-2">
+            {/* Quiet Rail Footer */}
+            <div className="border-t border-[var(--pw-rail-border)] p-2.5 space-y-1.5">
+              {activeOrg?.orgRole === "admin" && (
+                <Link
+                  href="/dashboard/system"
+                  data-testid="nav-system-config"
+                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white transition w-full"
+                >
+                  <Settings className="h-3.5 w-3.5 shrink-0" />
+                  <span>System Configuration</span>
+                </Link>
+              )}
               <div className="flex items-center justify-between gap-2">
                 <a
                   href="https://getpatchwork.in/documentation/"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="nav-documentation"
-                  className="flex items-center gap-2 rounded px-2 py-1.5 text-xs font-medium text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white transition min-w-0 flex-1"
+                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white transition min-w-0 flex-1"
                 >
                   <BookOpen className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">Documentation</span>
@@ -1981,23 +2372,18 @@ export function PatchworkApp() {
                   {displayVersion}
                 </span>
               </div>
-              {activeOrg?.orgRole === "admin" && (
-                <Link
-                  href="/dashboard/system"
-                  data-testid="nav-system-config"
-                  className="flex items-center gap-2 rounded px-2 py-1.5 text-xs font-medium text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white transition w-full"
-                >
-                  <Settings className="h-3.5 w-3.5 shrink-0" />
-                  <span>System Configuration</span>
-                </Link>
-              )}
-              <div className="flex items-center justify-between text-xs">
-                <div className="truncate">
-                  <div className="font-medium text-white truncate">
-                    {user.name}
+              <div className="flex items-center justify-between gap-2 border-t border-[var(--pw-rail-border)]/60 pt-2 text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--pw-rail-surface)] font-mono text-[10px] font-semibold text-white">
+                    {user.name
+                      .split(" ")
+                      .map((p) => p[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()}
                   </div>
-                  <div className="font-mono text-[11px] text-[var(--pw-rail-muted)] truncate">
-                    {user.email}
+                  <div className="truncate font-medium text-white" title={user.email}>
+                    {user.name}
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -2078,7 +2464,7 @@ export function PatchworkApp() {
 
           {/* Right Header Controls */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
-            {boardData && (
+            {boardData && workspaceSection === "board" && (
               <div
                 data-testid="board-view-switcher"
                 className="flex items-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-0.5"
@@ -2086,7 +2472,7 @@ export function PatchworkApp() {
                 <button
                   type="button"
                   data-testid="view-switcher-kanban"
-                  onClick={() => setBoardViewMode("kanban")}
+                  onClick={() => updateBoardViewMode("kanban")}
                   className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "kanban"
                     ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
                     : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
@@ -2097,8 +2483,20 @@ export function PatchworkApp() {
                 </button>
                 <button
                   type="button"
+                  data-testid="view-switcher-list"
+                  onClick={() => updateBoardViewMode("list")}
+                  className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "list"
+                    ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
+                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    }`}
+                >
+                  <ListIcon className="h-3.5 w-3.5" />
+                  <span>List</span>
+                </button>
+                <button
+                  type="button"
                   data-testid="view-switcher-calendar"
-                  onClick={() => setBoardViewMode("calendar")}
+                  onClick={() => updateBoardViewMode("calendar")}
                   className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "calendar"
                     ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
                     : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
@@ -2106,6 +2504,55 @@ export function PatchworkApp() {
                 >
                   <CalendarIcon className="h-3.5 w-3.5" />
                   <span>Calendar</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="view-switcher-analytics"
+                  onClick={() => updateBoardViewMode("analytics")}
+                  className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "analytics"
+                    ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
+                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    }`}
+                >
+                  <BarChart3 className="h-3.5 w-3.5" />
+                  <span>Analytics</span>
+                </button>
+              </div>
+            )}
+
+            {boardData && (
+              <div className="hidden md:flex items-center gap-1.5">
+                {boardSprints.length > 0 && (
+                  <select
+                    aria-label="Filter by sprint"
+                    value={activeSprintFilter}
+                    onChange={(e) => setActiveSprintFilter(e.target.value)}
+                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                  >
+                    <option value="">All Sprints</option>
+                    <option value="backlog">Backlog</option>
+                    {boardSprints.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name} ({s.status})
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowSprintsModal(true)}
+                  data-testid="open-sprints-btn"
+                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                >
+                  Sprints
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowTemplatesModal(true)}
+                  data-testid="open-templates-btn"
+                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                >
+                  Templates
                 </button>
               </div>
             )}
@@ -2206,7 +2653,50 @@ export function PatchworkApp() {
 
         {/* Workspace / Board Canvas */}
         <div className="relative flex flex-1 overflow-hidden">
-          {!boardData && (boardLoading || activeBoardId) ? (
+          {workspaceSection === "my-work" ? (
+            <main className="flex-1 overflow-y-auto">
+              <MyWorkView
+                csrfToken={csrfToken}
+                onSelectTicket={(targetBoardId, targetTicketId) => {
+                  setActiveBoardId(targetBoardId);
+                  setSelectedTicketId(targetTicketId);
+                  setWorkspaceSection("board");
+                  if (typeof window !== "undefined" && window.location.pathname !== "/") {
+                    window.history.pushState(null, "", "/");
+                  }
+                }}
+              />
+            </main>
+          ) : workspaceSection === "org-analytics" ? (
+            <main className="flex-1 overflow-y-auto">
+              {activeOrg?.orgRole === "admin" ? (
+                <OrgAnalyticsView
+                  orgId={activeOrg.id}
+                  orgName={activeOrg.name}
+                  onOpenBoardAnalytics={(targetBoardId) => {
+                    setActiveBoardId(targetBoardId);
+                    updateBoardViewMode("analytics");
+                    setWorkspaceSection("board");
+                    if (typeof window !== "undefined" && window.location.pathname !== "/") {
+                      window.history.pushState(null, "", "/");
+                    }
+                  }}
+                  onSelectTicket={(targetBoardId, targetTicketId) => {
+                    setActiveBoardId(targetBoardId);
+                    setSelectedTicketId(targetTicketId);
+                    setWorkspaceSection("board");
+                    if (typeof window !== "undefined" && window.location.pathname !== "/") {
+                      window.history.pushState(null, "", "/");
+                    }
+                  }}
+                />
+              ) : (
+                <div className="p-8 text-center text-sm text-[var(--pw-ink-secondary)]">
+                  Organization admin role is required to view organization-wide analytics.
+                </div>
+              )}
+            </main>
+          ) : !boardData && (boardLoading || activeBoardId) ? (
             <BoardSkeleton />
           ) : !boardData ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
@@ -2290,7 +2780,7 @@ export function PatchworkApp() {
                   </div>
                 )}
                 {(() => {
-                  const filteredTickets = !boardFilters
+                  const baseTickets = !boardFilters
                     ? boardData.tickets
                     : boardData.tickets.filter((t) => {
                       if (boardFilters.priority && t.priority !== boardFilters.priority) {
@@ -2315,6 +2805,11 @@ export function PatchworkApp() {
                       }
                       return true;
                     });
+                  const filteredTickets = !activeSprintFilter
+                    ? baseTickets
+                    : activeSprintFilter === "backlog"
+                    ? baseTickets.filter((t) => !t.sprintId)
+                    : baseTickets.filter((t) => t.sprintId === activeSprintFilter);
 
                   return boardViewMode === "calendar" ? (
                     <main className="flex-1 overflow-hidden flex flex-col">
@@ -2325,6 +2820,30 @@ export function PatchworkApp() {
                         canMutateTickets={canMutateTickets}
                         onSelectTicket={setSelectedTicketId}
                         onUpdateTicketDueDate={handleUpdateTicketDueDate}
+                      />
+                    </main>
+                  ) : boardViewMode === "list" ? (
+                    <main className="flex-1 overflow-hidden flex flex-col">
+                      <BoardListView
+                        boardId={boardData.board.id}
+                        columns={boardData.columns}
+                        members={boardData.members}
+                        boardFilters={boardFilters}
+                        canMutateTickets={canMutateTickets}
+                        csrfToken={csrfToken}
+                        refreshTrigger={boardRefreshTick}
+                        onSelectTicket={setSelectedTicketId}
+                        onClearFilters={() => setBoardFilters(null)}
+                        onTicketMutated={() => void loadBoard(boardData.board.id)}
+                        selectedTicketIds={selectedTicketIds}
+                        onToggleSelectTicket={canMutateTickets ? handleToggleSelectTicket : undefined}
+                      />
+                    </main>
+                  ) : boardViewMode === "analytics" ? (
+                    <main className="flex-1 overflow-hidden flex flex-col">
+                      <BoardAnalyticsView
+                        boardId={boardData.board.id}
+                        refreshTrigger={boardRefreshTick}
                       />
                     </main>
                   ) : (
@@ -2362,12 +2881,15 @@ export function PatchworkApp() {
                                 setDraggedTicketId={setDraggedTicketId}
                                 handleMoveTicket={handleMoveTicket}
                                 handleRenameColumn={handleRenameColumn}
+                                handleUpdateColumnCategory={handleUpdateColumnCategory}
                                 handleDeleteColumn={handleDeleteColumn}
                                 handleMoveColumnOrder={handleMoveColumnOrder}
                                 setNewTicketColumnId={setNewTicketColumnId}
                                 setShowNewTicket={setShowNewTicket}
                                 selectedTicketId={selectedTicketId}
                                 setSelectedTicketId={setSelectedTicketId}
+                                selectedTicketIds={selectedTicketIds}
+                                onToggleSelectTicket={canMutateTickets ? handleToggleSelectTicket : undefined}
                                 boardMembers={boardData.members}
                                 allColumns={boardData.columns}
                                 allTickets={boardData.tickets}
@@ -2531,6 +3053,7 @@ export function PatchworkApp() {
                                         Assignee:
                                       </span>
                                       <select
+                                        aria-label="Assignee"
                                         disabled={!canMutateTickets}
                                         value={ticketDetails.ticket.assigneeId || ""}
                                         onChange={(e) =>
@@ -2555,6 +3078,7 @@ export function PatchworkApp() {
                                       </span>
                                       <input
                                         type="date"
+                                        aria-label="Due date"
                                         data-testid="detail-ticket-due-date"
                                         disabled={!canMutateTickets}
                                         value={
@@ -2580,6 +3104,7 @@ export function PatchworkApp() {
                                         Status:
                                       </span>
                                       <select
+                                        aria-label="Status"
                                         data-testid="detail-column-select"
                                         disabled={!canMutateTickets}
                                         value={ticketDetails.ticket.columnId}
@@ -2621,6 +3146,7 @@ export function PatchworkApp() {
                                         Priority:
                                       </span>
                                       <select
+                                        aria-label="Priority"
                                         data-testid="detail-priority-select"
                                         disabled={!canMutateTickets}
                                         value={ticketDetails.ticket.priority}
@@ -2659,6 +3185,15 @@ export function PatchworkApp() {
                                 </div>
                               )}
                             </div>
+
+                            <TicketDependenciesSubtasks
+                              ticketId={ticketDetails.ticket.id}
+                              canMutate={canMutateTickets}
+                              csrfToken={csrfToken}
+                              onChanged={() => {
+                                if (activeBoardId) void loadBoard(activeBoardId);
+                              }}
+                            />
 
                             {/* GitHub / GitLab Links Section */}
                             <section
@@ -2975,6 +3510,32 @@ export function PatchworkApp() {
             </div>
 
             <form onSubmit={handleCreateTicket} className="space-y-3">
+              {boardTemplates.length > 0 && (
+                <div>
+                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                    Apply Template (optional)
+                  </label>
+                  <select
+                    defaultValue=""
+                    onChange={(e) => {
+                      const tpl = boardTemplates.find((t) => t.id === e.target.value);
+                      if (!tpl) return;
+                      if (tpl.titleTemplate) setNewTicketTitle(tpl.titleTemplate);
+                      if (tpl.descriptionTemplate) setNewTicketDesc(tpl.descriptionTemplate);
+                      setNewTicketPriority(tpl.priority);
+                      if (tpl.labels.length > 0) setNewTicketLabels(tpl.labels.join(", "));
+                    }}
+                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                  >
+                    <option value="">Blank ticket</option>
+                    {boardTemplates.map((tpl) => (
+                      <option key={tpl.id} value={tpl.id}>
+                        {tpl.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div>
                 <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
                   Title
@@ -3466,7 +4027,7 @@ export function PatchworkApp() {
             onSelectBoard={(targetBoardId) => {
               setActiveBoardId(targetBoardId);
             }}
-            onSetViewMode={(mode) => setBoardViewMode(mode)}
+            onSetViewMode={(mode) => updateBoardViewMode(mode)}
             onSetBoardFilter={(f) => setBoardFilters(f)}
             onToggleSidebar={() => setSidebarOpen((p) => !p)}
             onSetTheme={(mode) => {
@@ -3492,6 +4053,20 @@ export function PatchworkApp() {
             }}
             onOpenSettings={() => setShowUserSettings(true)}
             onOpenSystem={() => router.push("/dashboard/system")}
+            onOpenMyWork={() => {
+              setWorkspaceSection("my-work");
+              if (typeof window !== "undefined" && window.location.pathname !== "/my-work") {
+                window.history.pushState(null, "", "/my-work");
+              }
+            }}
+            onOpenOrgAnalytics={() => {
+              if (activeOrg?.orgRole === "admin") {
+                setWorkspaceSection("org-analytics");
+                if (typeof window !== "undefined" && window.location.pathname !== "/analytics") {
+                  window.history.pushState(null, "", "/analytics");
+                }
+              }
+            }}
             onLogout={() => void handleLogout()}
             onRefreshBoard={async () => {
               if (activeBoardId) {
@@ -3514,6 +4089,40 @@ export function PatchworkApp() {
             onUpdateShortcut={handleUpdateShortcut}
             onResetShortcuts={handleResetShortcuts}
           />
+
+          {boardData && (
+            <>
+              <BulkActionBar
+                boardId={boardData.board.id}
+                selectedIds={selectedTicketIds}
+                columns={boardData.columns}
+                members={boardData.members}
+                sprints={boardSprints}
+                csrfToken={csrfToken}
+                onClear={() => setSelectedTicketIds([])}
+                onCompleted={() => void loadBoard(boardData.board.id)}
+              />
+              <BoardSprintsModal
+                open={showSprintsModal}
+                boardId={boardData.board.id}
+                canMutate={canMutateTickets}
+                csrfToken={csrfToken}
+                onClose={() => setShowSprintsModal(false)}
+                onSprintsChanged={() => {
+                  void refreshBoardMeta(boardData.board.id);
+                  void loadBoard(boardData.board.id);
+                }}
+              />
+              <BoardTemplatesRecurringModal
+                open={showTemplatesModal}
+                boardId={boardData.board.id}
+                canMutate={canMutateTickets}
+                csrfToken={csrfToken}
+                onClose={() => setShowTemplatesModal(false)}
+                onTemplatesChanged={() => void refreshBoardMeta(boardData.board.id)}
+              />
+            </>
+          )}
         </>
       )}
     </div>

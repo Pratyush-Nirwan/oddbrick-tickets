@@ -3,6 +3,7 @@ import {
   uuid,
   text,
   integer,
+  bigint,
   doublePrecision,
   boolean,
   timestamp,
@@ -252,6 +253,8 @@ export const boards = pgTable(
   (table) => [index("boards_project_id_idx").on(table.projectId)]
 );
 
+export type ColumnCategory = "todo" | "active" | "done";
+
 export const columns = pgTable(
   "columns",
   {
@@ -260,6 +263,7 @@ export const columns = pgTable(
       .notNull()
       .references(() => boards.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
+    category: text("category").$type<ColumnCategory>().notNull().default("active"),
     position: doublePrecision("position").notNull().default(0),
     wipLimit: integer("wip_limit"),
     color: text("color").notNull().default("#64748B"),
@@ -300,6 +304,7 @@ export const tickets = pgTable(
     assigneeId: uuid("assignee_id").references(() => users.id, { onDelete: "set null" }),
     reporterId: uuid("reporter_id").references(() => users.id, { onDelete: "set null" }),
     dueDate: timestamp("due_date", { withTimezone: true }),
+    sprintId: uuid("sprint_id"),
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     position: integer("position").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -310,6 +315,8 @@ export const tickets = pgTable(
   },
   (table) => [
     index("tickets_board_col_pos_idx").on(table.boardId, table.columnId, table.position),
+    index("tickets_board_archived_idx").on(table.boardId, table.archivedAt, table.columnId),
+    index("tickets_assignee_due_idx").on(table.assigneeId, table.archivedAt, table.dueDate),
     index("tickets_team_id_idx").on(table.teamId),
     index("tickets_search_idx").using("gin", table.searchVector),
   ]
@@ -356,7 +363,10 @@ export const ticketActivities = pgTable(
     details: jsonb("details").$type<Record<string, unknown>>().notNull().default({}),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [index("ticket_activities_ticket_idx").on(table.ticketId, table.createdAt)]
+  (table) => [
+    index("ticket_activities_ticket_idx").on(table.ticketId, table.createdAt),
+    index("ticket_activities_action_created_idx").on(table.action, table.createdAt),
+  ]
 );
 
 export const ticketAttachments = pgTable(
@@ -641,6 +651,304 @@ export const workerHealth = pgTable("worker_health", {
   lastError: text("last_error"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const auditLogs = pgTable(
+  "audit_logs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    orgId: uuid("org_id").references(() => orgs.id, { onDelete: "set null" }),
+    actorId: uuid("actor_id").references(() => users.id, { onDelete: "set null" }),
+    actorEmail: text("actor_email"),
+    action: text("action").notNull(),
+    targetType: text("target_type"),
+    targetId: text("target_id"),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("audit_logs_org_created_idx").on(table.orgId, table.createdAt),
+    index("audit_logs_actor_created_idx").on(table.actorId, table.createdAt),
+    index("audit_logs_action_created_idx").on(table.action, table.createdAt),
+  ]
+);
+
+export const userPasskeys = pgTable(
+  "user_passkeys",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    credentialId: text("credential_id").notNull().unique(),
+    publicKeySpki: text("public_key_spki").notNull(),
+    coseAlg: integer("cose_alg").notNull(),
+    counter: integer("counter").notNull().default(0),
+    transports: jsonb("transports").$type<string[]>().notNull().default([]),
+    name: text("name").notNull().default("Passkey"),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("user_passkeys_user_idx").on(table.userId)]
+);
+
+export const authChallenges = pgTable(
+  "auth_challenges",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    kind: text("kind").$type<"webauthn_register" | "webauthn_auth">().notNull(),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+    challengeHash: text("challenge_hash").notNull().unique(),
+    payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("auth_challenges_expires_idx").on(table.expiresAt)]
+);
+
+export const backupJobs = pgTable(
+  "backup_jobs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    orgId: uuid("org_id").references(() => orgs.id, { onDelete: "set null" }),
+    kind: text("kind").$type<"manual" | "scheduled">().notNull().default("manual"),
+    status: text("status")
+      .$type<"pending" | "running" | "completed" | "failed" | "verified">()
+      .notNull()
+      .default("pending"),
+    sizeBytes: bigint("size_bytes", { mode: "number" }),
+    checksumSha256: text("checksum_sha256"),
+    storagePath: text("storage_path"),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    errorMessage: text("error_message"),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("backup_jobs_created_idx").on(table.createdAt)]
+);
+
+export const ticketDependencies = pgTable(
+  "ticket_dependencies",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    blockerTicketId: uuid("blocker_ticket_id")
+      .notNull()
+      .references(() => tickets.id, { onDelete: "cascade" }),
+    blockedTicketId: uuid("blocked_ticket_id")
+      .notNull()
+      .references(() => tickets.id, { onDelete: "cascade" }),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("ticket_dependencies_pair_uidx").on(table.blockerTicketId, table.blockedTicketId),
+    index("ticket_dependencies_blocker_idx").on(table.blockerTicketId),
+    index("ticket_dependencies_blocked_idx").on(table.blockedTicketId),
+  ]
+);
+
+export const ticketSubtasks = pgTable(
+  "ticket_subtasks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    ticketId: uuid("ticket_id")
+      .notNull()
+      .references(() => tickets.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    completed: boolean("completed").notNull().default(false),
+    position: integer("position").notNull().default(0),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("ticket_subtasks_ticket_pos_idx").on(table.ticketId, table.position)]
+);
+
+export type SprintStatus = "upcoming" | "active" | "completed";
+
+export const sprints = pgTable(
+  "sprints",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    boardId: uuid("board_id")
+      .notNull()
+      .references(() => boards.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    goal: text("goal").notNull().default(""),
+    status: text("status").$type<SprintStatus>().notNull().default("upcoming"),
+    startDate: timestamp("start_date", { withTimezone: true }),
+    endDate: timestamp("end_date", { withTimezone: true }),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("sprints_board_status_idx").on(table.boardId, table.status)]
+);
+
+export const ticketTemplates = pgTable(
+  "ticket_templates",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    boardId: uuid("board_id")
+      .notNull()
+      .references(() => boards.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    titleTemplate: text("title_template").notNull().default(""),
+    descriptionTemplate: text("description_template").notNull().default(""),
+    priority: text("priority").$type<TicketPriority>().notNull().default("medium"),
+    labels: text("labels")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    subtasks: jsonb("subtasks").$type<Array<{ title: string }>>().notNull().default([]),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("ticket_templates_board_idx").on(table.boardId)]
+);
+
+export type RecurringCadence = "daily" | "weekly" | "monthly";
+
+export const recurringTickets = pgTable(
+  "recurring_tickets",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    boardId: uuid("board_id")
+      .notNull()
+      .references(() => boards.id, { onDelete: "cascade" }),
+    columnId: uuid("column_id")
+      .notNull()
+      .references(() => columns.id, { onDelete: "cascade" }),
+    templateId: uuid("template_id").references(() => ticketTemplates.id, {
+      onDelete: "set null",
+    }),
+    name: text("name").notNull(),
+    title: text("title").notNull(),
+    description: text("description").notNull().default(""),
+    priority: text("priority").$type<TicketPriority>().notNull().default("medium"),
+    labels: text("labels")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    assigneeId: uuid("assignee_id").references(() => users.id, { onDelete: "set null" }),
+    cadence: text("cadence").$type<RecurringCadence>().notNull(),
+    intervalValue: integer("interval_value").notNull().default(1),
+    enabled: boolean("enabled").notNull().default(true),
+    nextRunAt: timestamp("next_run_at", { withTimezone: true }).notNull(),
+    lastRunAt: timestamp("last_run_at", { withTimezone: true }),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("recurring_tickets_due_idx").on(table.enabled, table.nextRunAt)]
+);
+
+export const savedViews = pgTable(
+  "saved_views",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    orgId: uuid("org_id")
+      .notNull()
+      .references(() => orgs.id, { onDelete: "cascade" }),
+    boardId: uuid("board_id").references(() => boards.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    query: jsonb("query").$type<Record<string, unknown>>().notNull().default({}),
+    pinned: boolean("pinned").notNull().default(true),
+    position: integer("position").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("saved_views_user_org_idx").on(table.userId, table.orgId, table.position)]
+);
+
+export const inboundGitWebhooks = pgTable(
+  "inbound_git_webhooks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    orgId: uuid("org_id")
+      .notNull()
+      .references(() => orgs.id, { onDelete: "cascade" }),
+    boardId: uuid("board_id")
+      .notNull()
+      .references(() => boards.id, { onDelete: "cascade" }),
+    provider: text("provider").$type<"github" | "gitlab">().notNull(),
+    name: text("name").notNull(),
+    secretCiphertext: text("secret_ciphertext").notNull(),
+    secretIv: text("secret_iv").notNull(),
+    secretAuthTag: text("secret_auth_tag").notNull(),
+    secretKeyVersion: integer("secret_key_version").notNull().default(1),
+    autoTransition: boolean("auto_transition").notNull().default(false),
+    reviewColumnId: uuid("review_column_id").references(() => columns.id, {
+      onDelete: "set null",
+    }),
+    doneColumnId: uuid("done_column_id").references(() => columns.id, {
+      onDelete: "set null",
+    }),
+    enabled: boolean("enabled").notNull().default(true),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("inbound_git_webhooks_org_provider_idx").on(table.orgId, table.provider, table.enabled),
+  ]
+);
+
+export const intakeForms = pgTable(
+  "intake_forms",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    orgId: uuid("org_id")
+      .notNull()
+      .references(() => orgs.id, { onDelete: "cascade" }),
+    boardId: uuid("board_id")
+      .notNull()
+      .references(() => boards.id, { onDelete: "cascade" }),
+    columnId: uuid("column_id")
+      .notNull()
+      .references(() => columns.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    description: text("description").notNull().default(""),
+    defaultPriority: text("default_priority").$type<TicketPriority>().notNull().default("medium"),
+    labels: text("labels")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    tokenHash: text("token_hash").notNull(),
+    enabled: boolean("enabled").notNull().default(true),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("intake_forms_org_idx").on(table.orgId, table.enabled)]
+);
+
+export type ApiTokenScope = "read" | "write";
+
+export const personalAccessTokens = pgTable(
+  "personal_access_tokens",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    tokenPrefix: text("token_prefix").notNull(),
+    tokenHash: text("token_hash").notNull().unique(),
+    scopes: text("scopes")
+      .$type<ApiTokenScope[]>()
+      .array()
+      .notNull()
+      .default(sql`'{read}'::text[]`),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("personal_access_tokens_user_idx").on(table.userId)]
+);
 
 export const usersRelations = relations(users, ({ many }) => ({
   sessions: many(sessions),
