@@ -6,9 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [v0.9.0] - 2026-12-03
+## [v0.9.0-beta] - 2026-12-03
 
 ### Highlights
+- **Feature-complete for v1.0.0:** `v0.9.0-beta` includes every feature planned for `v1.0.0`; the only remaining step before `v1.0.0` is real-world testing across live systems and organizations. Try it on your own system and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
 - Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
 - Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.
 - External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.
@@ -124,8 +125,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Documentation:** Added the Astro Starlight documentation site with generated references, coverage checks, and automated screenshots ([docs](/introduction/overview/)).
 - **Performance:** Added shared UI motion primitives, geometry-matched skeleton loaders, error boundaries, and a Reduce motion toggle ([docs](/user-guide/shortcuts-and-themes/)).
 
-[Unreleased]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.9.0...HEAD
-[v0.9.0]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.1-beta...v0.9.0
+[Unreleased]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.9.0-beta...HEAD
+[v0.9.0-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.1-beta...v0.9.0-beta
 [v0.8.1-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.0-beta...v0.8.1-beta
 [v0.8.0-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.7.1-beta...v0.8.0-beta
 [v0.7.1-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.7.0-beta...v0.7.1-beta

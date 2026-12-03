@@ -5,13 +5,14 @@ import { DEFAULT_REPO_ROOT, getVersionInfo } from "../lib/version.mjs";
 
 function renderReadmeRoadmapSection(versionInfo, docsSiteUrl) {
   const lines = [
-    `Planned for **v1.0.0** (not yet available in ${versionInfo.displayVersion}). This roadmap describes planned work. Scope and timing may change.`,
+    `**${versionInfo.displayVersion} is feature-complete for v1.0.0.** Every capability intended for **v1.0.0** is now implemented; the only remaining step before v1.0.0 is real-world testing across live systems and organizations.`,
     "",
     "- **Ticketing and Workflow**: Ticket dependencies and subtasks, Sprints and cycles, Ticket templates and recurring tickets, Bulk actions and multi-select, Saved views and custom filters",
     "- **Views and Analytics**: List and table view, My Work, Cycle time and WIP metrics",
     "- **Git and Developer Integrations**: Inbound GitHub and GitLab webhooks, Email-to-ticket and public intake form, Personal API tokens",
     "- **Security, Audit, and Operations**: Audit log viewer, Passkeys (WebAuthn), Backup and restore UI",
     "",
+    "- **Try it & share feedback**: Install Patchwork on your own server or team workspace and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).",
     "- **Out of scope**: Docker / container images, native desktop and mobile apps.",
     `- **Full details**: [Patchwork v1.0.0 Roadmap](${docsSiteUrl}documentation/project/roadmap/)`,
   ];
