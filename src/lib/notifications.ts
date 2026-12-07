@@ -64,7 +64,7 @@ export function setDomainEventWebhookHook(fn: WebhookHook): void {
 
 async function notifyUserRealtime(recipientId: string, notificationId: string): Promise<void> {
   try {
-    await pool.query("SELECT pg_notify('patchwork_user_notifications', $1)", [
+    await pool.query("SELECT pg_notify('oddbrick_user_notifications', $1)", [
       JSON.stringify({ recipientId, notificationId }),
     ]);
   } catch {

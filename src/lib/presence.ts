@@ -45,7 +45,7 @@ class PresenceHub {
 
     this.connecting = (async () => {
       const connectionString =
-        process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+        process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
       const client = new Client({ connectionString });
       client.on("error", () => {
         this.pgClient = null;
@@ -56,7 +56,7 @@ class PresenceHub {
         this.connecting = null;
       });
       client.on("notification", (msg) => {
-        if (msg.channel === "patchwork_presence" && msg.payload) {
+        if (msg.channel === "oddbrick_presence" && msg.payload) {
           try {
             const ev = JSON.parse(msg.payload) as {
               ticketId: string;
@@ -72,7 +72,7 @@ class PresenceHub {
         }
       });
       await client.connect();
-      await client.query("LISTEN patchwork_presence");
+      await client.query("LISTEN oddbrick_presence");
       this.pgClient = client;
       this.connecting = null;
     })().catch((err) => {
@@ -195,7 +195,7 @@ class PresenceHub {
     this.applyLocalEvent(payload);
 
     await pool
-      .query("SELECT pg_notify('patchwork_presence', $1)", [JSON.stringify(payload)])
+      .query("SELECT pg_notify('oddbrick_presence', $1)", [JSON.stringify(payload)])
       .catch(() => undefined);
 
     return this.getSnapshot(input.ticketId);

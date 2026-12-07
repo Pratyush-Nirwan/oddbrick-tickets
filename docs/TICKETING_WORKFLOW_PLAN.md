@@ -1,6 +1,6 @@
 # Ticketing and Workflow Plan (`v1.0.0`)
 
-This plan covers the five **Ticketing and Workflow** `v1.0.0` features in `patchwork`:
+This plan covers the five **Ticketing and Workflow** `v1.0.0` features in `oddbrick-tickets`:
 1. **Ticket dependencies and subtasks**
 2. **Sprints and cycles**
 3. **Ticket templates and recurring tickets**

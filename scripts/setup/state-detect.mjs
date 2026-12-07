@@ -16,7 +16,7 @@ function checkLinuxServices() {
   if (!sys.isLinux) {
     return {
       supported: false,
-      patchworkActive: false,
+      ticketsActive: false,
       minioActive: false,
       summary: `Skipped (${sys.platform} — systemd is Linux-only)`,
     };
@@ -34,13 +34,13 @@ function checkLinuxServices() {
       return false;
     }
   };
-  const patchworkActive = isServiceActive("patchwork.service");
+  const ticketsActive = isServiceActive("oddbrick-tickets.service");
   const minioActive = isServiceActive("minio.service");
   return {
     supported: true,
-    patchworkActive,
+    ticketsActive,
     minioActive,
-    summary: `patchwork: ${patchworkActive ? "running" : "stopped"}, minio: ${minioActive ? "running" : "stopped"}`,
+    summary: `oddbrick-tickets: ${ticketsActive ? "running" : "stopped"}, minio: ${minioActive ? "running" : "stopped"}`,
   };
 }
 
@@ -76,7 +76,7 @@ export async function detectInstallState(options = {}) {
   const s3SecretKey =
     options.s3SecretKey || envParsed.values.S3_SECRET_KEY || "minioadmin";
   const s3Bucket =
-    options.s3Bucket || envParsed.values.S3_BUCKET || "patchwork";
+    options.s3Bucket || envParsed.values.S3_BUCKET || "oddbrick-tickets";
   const encryptionKey =
     options.tokenEncryptionKey !== undefined
       ? options.tokenEncryptionKey
@@ -229,7 +229,7 @@ export async function detectInstallState(options = {}) {
     ? projectDir
     : DEFAULT_REPO_ROOT;
   const diskVersionInfo = getVersionInfo(diskPkgDir);
-  const installedVersionPath = path.join(projectDir, ".patchwork-version.json");
+  const installedVersionPath = path.join(projectDir, ".oddbrick-tickets-version.json");
   let installedVersion = options.installedVersion || null;
   if (!installedVersion && fs.existsSync(installedVersionPath)) {
     try {
@@ -274,7 +274,7 @@ export async function detectInstallState(options = {}) {
   const pgMajorVersion = fs.existsSync(pgVersionFile)
     ? fs.readFileSync(pgVersionFile, "utf8").trim()
     : null;
-  const supPidPath = path.join(projectDir, ".patchwork-supervisor.pid");
+  const supPidPath = path.join(projectDir, ".oddbrick-tickets-supervisor.pid");
   let supervisorAlive = false;
   let supervisorPid = null;
   if (fs.existsSync(supPidPath)) {
@@ -364,7 +364,7 @@ export async function detectInstallState(options = {}) {
 export function formatStateTable(state) {
   const sym = (ok) => (ok ? "✔" : "✖");
   const versionSummary = state.upgradeAvailable
-    ? `⚠ ${state.diskDisplayVersion || ""} (installed ${state.installedDisplayVersion}) — Upgrade available: run migrations (https://getpatchwork.in/documentation/operations/backups-and-upgrades/)`
+    ? `⚠ ${state.diskDisplayVersion || ""} (installed ${state.installedDisplayVersion}) — Upgrade available: run migrations (https://tickets.oddbrick.in/documentation/operations/backups-and-upgrades/)`
     : state.installedDisplayVersion
       ? `✔ ${state.diskDisplayVersion} (installed ${state.installedDisplayVersion})`
       : `${state.diskDisplayVersion || "unknown"}`;

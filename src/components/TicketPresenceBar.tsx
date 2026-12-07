@@ -15,7 +15,7 @@ export interface RoomPresenceState {
 
 function getCsrfFromCookie(): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const match = document.cookie.match(/(?:^|;\s*)patchwork_csrf=([^;]+)/);
+  const match = document.cookie.match(/(?:^|;\s*)oddbrick_csrf=([^;]+)/);
   return match ? decodeURIComponent(match[1]) : undefined;
 }
 
@@ -182,7 +182,7 @@ export function TicketViewerAvatars({
         <span
           key={v.userId}
           title={v.name}
-          className={`inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--pw-surface)] bg-[var(--pw-accent-soft)] font-mono text-[10px] font-semibold text-[var(--pw-accent)] ${
+          className={`inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--ob-surface)] bg-[var(--ob-accent-soft)] font-mono text-[10px] font-semibold text-[var(--ob-accent)] ${
             motionAllowed ? "transition-opacity duration-150" : ""
           }`}
         >
@@ -190,7 +190,7 @@ export function TicketViewerAvatars({
         </span>
       ))}
       {extra > 0 && (
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--pw-surface)] bg-[var(--pw-surface-muted)] font-mono text-[10px] font-semibold text-[var(--pw-ink-secondary)]">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--ob-surface)] bg-[var(--ob-surface-muted)] font-mono text-[10px] font-semibold text-[var(--ob-ink-secondary)]">
           +{extra}
         </span>
       )}
@@ -221,7 +221,7 @@ export function TicketTypingIndicator({
     <div
       data-testid="typing-indicator"
       aria-live="polite"
-      className="h-4 text-[11px] italic text-[var(--pw-ink-muted)]"
+      className="h-4 text-[11px] italic text-[var(--ob-ink-muted)]"
     >
       {text}
     </div>

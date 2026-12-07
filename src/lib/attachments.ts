@@ -54,7 +54,7 @@ export function getMaxAttachmentBytes(): number {
 }
 
 export function getS3Bucket(): string {
-  return process.env.S3_BUCKET || "patchwork-test";
+  return process.env.S3_BUCKET || "oddbrick-tickets-test";
 }
 
 export function getS3Client(): S3Client {

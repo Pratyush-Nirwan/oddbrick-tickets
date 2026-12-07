@@ -19,7 +19,7 @@ import { GET } from "@/app/api/my-work/route";
 function makeReq(url: string, sessionId?: string) {
   const headers = new Headers();
   if (sessionId) {
-    headers.set("cookie", `patchwork_session=${sessionId}`);
+    headers.set("cookie", `oddbrick_session=${sessionId}`);
   }
   return new NextRequest(url, { method: "GET", headers });
 }

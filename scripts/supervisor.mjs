@@ -16,17 +16,17 @@ import {
 } from "./setup/minio.mjs";
 import { CreateBucketCommand, HeadBucketCommand } from "@aws-sdk/client-s3";
 
-export const SUPERVISOR_PID_FILE = ".patchwork-supervisor.pid";
-export const MINIO_PID_FILE = ".patchwork-minio.pid";
-export const APP_PID_FILE = ".patchwork.pid";
+export const SUPERVISOR_PID_FILE = ".oddbrick-tickets-supervisor.pid";
+export const MINIO_PID_FILE = ".oddbrick-tickets-minio.pid";
+export const APP_PID_FILE = ".oddbrick-tickets.pid";
 
 export function parseDatabaseCredentials(databaseUrl) {
   const u = new URL(databaseUrl);
   return {
     host: u.hostname || "127.0.0.1",
     port: Number(u.port || 5432),
-    dbName: u.pathname.replace(/^\//, "") || "patchwork",
-    dbUser: decodeURIComponent(u.username || "patchwork"),
+    dbName: u.pathname.replace(/^\//, "") || "oddbrick-tickets",
+    dbUser: decodeURIComponent(u.username || "oddbrick"),
     dbPassword: decodeURIComponent(u.password || ""),
   };
 }
@@ -87,8 +87,8 @@ export async function stopSupervisorFromPidFile(projectDir = process.cwd()) {
     stopped: stoppedAny,
     pid: sup?.pid || null,
     reason: stoppedAny
-      ? `Stopped Patchwork supervisor${sup?.pid ? ` (PID ${sup.pid})` : ""}`
-      : "No running Patchwork supervisor or server found.",
+      ? `Stopped Tickets by Oddbrick supervisor${sup?.pid ? ` (PID ${sup.pid})` : ""}`
+      : "No running Tickets by Oddbrick supervisor or server found.",
   };
 }
 
@@ -277,7 +277,7 @@ export async function startSupervisedStack({
           runtimeEnv.S3_REGION || "us-east-1",
           runtimeEnv.S3_ACCESS_KEY || "minioadmin",
           runtimeEnv.S3_SECRET_KEY || "minioadmin",
-          runtimeEnv.S3_BUCKET || "patchwork"
+          runtimeEnv.S3_BUCKET || "oddbrick-tickets"
         );
         return;
       }
@@ -315,7 +315,7 @@ export async function startSupervisedStack({
   }, 5000);
 
   // 3. Start Next.js
-  console.log(`[supervisor] Starting Patchwork on http://localhost:${port}...`);
+  console.log(`[supervisor] Starting Tickets by Oddbrick on http://localhost:${port}...`);
   appProc = spawn(
     process.execPath,
     [nextBin, dev ? "dev" : "start", "-p", port],
@@ -328,7 +328,7 @@ export async function startSupervisedStack({
     shuttingDown = true;
     if (pgMonitorTimer) clearInterval(pgMonitorTimer);
 
-    console.log("[supervisor] Stopping Patchwork stack (Next.js -> MinIO -> PostgreSQL)...");
+    console.log("[supervisor] Stopping Tickets by Oddbrick stack (Next.js -> MinIO -> PostgreSQL)...");
     if (appProc?.pid) {
       killProcessTree(appProc.pid);
     }

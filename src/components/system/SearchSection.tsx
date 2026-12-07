@@ -50,12 +50,12 @@ export function SearchSection({
 
   return (
     <div className="space-y-4">
-      <div className="border-b border-[var(--pw-border)] pb-4 flex items-center justify-between">
+      <div className="border-b border-[var(--ob-border)] pb-4 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Search Index Management
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             PostgreSQL full-text search tsvector GIN indexes for tickets, comments, and attachments.
           </p>
         </div>
@@ -70,14 +70,14 @@ export function SearchSection({
           <div className="space-y-4" aria-hidden="true" data-testid="search-status-skeleton">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[0, 1, 2].map((i) => (
-                <Surface key={i} variant="surface" className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5 space-y-2">
+                <Surface key={i} variant="surface" className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5 space-y-2">
                   <Skeleton className="h-3 w-24" />
                   <Skeleton className="h-5 w-14" />
                   <Skeleton className="h-3 w-36" />
                 </Surface>
               ))}
             </div>
-            <Surface variant="surface" className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 flex items-center justify-between gap-4">
+            <Surface variant="surface" className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 flex items-center justify-between gap-4">
               <div className="space-y-1.5 flex-1">
                 <Skeleton className="h-3.5 w-40" />
                 <Skeleton className="h-3 w-72" />
@@ -89,43 +89,43 @@ export function SearchSection({
       >
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5">
-              <div className="text-[11px] text-[var(--pw-ink-secondary)]">Indexed Tickets</div>
-              <div className="mt-1 font-mono font-bold text-sm text-[var(--pw-ink)]">
+            <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)]">Indexed Tickets</div>
+              <div className="mt-1 font-mono font-bold text-sm text-[var(--ob-ink)]">
                 {status?.indexedTickets || 0}
               </div>
-              <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+              <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                 GIN search vector active
               </div>
             </div>
 
-            <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5">
-              <div className="text-[11px] text-[var(--pw-ink-secondary)]">Indexed Comments</div>
-              <div className="mt-1 font-mono font-bold text-sm text-[var(--pw-ink)]">
+            <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)]">Indexed Comments</div>
+              <div className="mt-1 font-mono font-bold text-sm text-[var(--ob-ink)]">
                 {status?.indexedComments || 0}
               </div>
-              <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+              <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                 Discussion text vectors
               </div>
             </div>
 
-            <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5">
-              <div className="text-[11px] text-[var(--pw-ink-secondary)]">Indexed Attachments</div>
-              <div className="mt-1 font-mono font-bold text-sm text-[var(--pw-ink)]">
+            <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)]">Indexed Attachments</div>
+              <div className="mt-1 font-mono font-bold text-sm text-[var(--ob-ink)]">
                 {status?.indexedAttachments || 0}
               </div>
-              <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+              <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                 Filename & text extractions
               </div>
             </div>
           </div>
 
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 flex items-center justify-between">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 flex items-center justify-between">
             <div>
-              <div className="font-semibold text-xs text-[var(--pw-ink)]">
+              <div className="font-semibold text-xs text-[var(--ob-ink)]">
                 Rebuild GIN Search Index
               </div>
-              <div className="text-[11px] text-[var(--pw-ink-secondary)]">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)]">
                 Regenerates search index trees using PostgreSQL REINDEX with a mutual exclusion lock.
               </div>
             </div>
@@ -135,7 +135,7 @@ export function SearchSection({
               disabled={rebuilding || status?.isRebuilding}
               data-testid="rebuild-search-index-btn"
               onClick={handleRebuild}
-              className="flex items-center gap-2 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+              className="flex items-center gap-2 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${rebuilding ? "animate-spin" : ""}`} />
               <span>{rebuilding ? "Rebuilding..." : "Rebuild Index"}</span>

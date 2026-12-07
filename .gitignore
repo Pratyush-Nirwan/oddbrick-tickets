@@ -18,11 +18,11 @@ next-env.d.ts
 documentation-dist/
 documentation-dist.tmp-*/
 documentation-dist.bak-*/
-.patchwork-version.json
+.oddbrick-tickets-version.json
 .impeccable/
 /data/
-.patchwork-supervisor.pid
-.patchwork-minio.pid
+.oddbrick-tickets-supervisor.pid
+.oddbrick-tickets-minio.pid
 dist/
 build/
 .turbo/

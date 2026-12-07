@@ -1,7 +1,7 @@
 # Organization-wide Admin Analytics Plan (`/analytics`)
 
 ## 1. Scope & Access Control
-- **Route**: `/analytics` (`src/app/analytics/page.tsx` + `src/app/analytics/loading.tsx`), rendered inside `PatchworkApp` (`initialSection="org-analytics"`) so the left sidebar, search/command palette, theme toggle, and notifications remain present.
+- **Route**: `/analytics` (`src/app/analytics/page.tsx` + `src/app/analytics/loading.tsx`), rendered inside `TicketsApp` (`initialSection="org-analytics"`) so the left sidebar, search/command palette, theme toggle, and notifications remain present.
 - **Left Rail**: **Org Analytics** nav item placed in the left rail footer directly above **System Configuration**, rendered only when `activeOrg?.orgRole === "admin"`.
 - **Slash Command**: `/analytics` (`minRole: "admin"`) in `src/lib/commands/registry.ts` and `src/components/CommandPalette.tsx`.
 - **API**: `GET /api/orgs/[orgId]/analytics?range=7d|30d|90d&teamId=&projectId=&format=csv`.
@@ -40,4 +40,4 @@
 
 ## 5. Verification Plan
 - `tests/org-analytics.test.ts`: RBAC (`401`/`403`/`200`), cross-org isolation, prior-period deltas, team/project filters, incomplete history exclusion, CSV export, ETag `304`.
-- `npm run typecheck`, `npm run lint` (`eslint` + `loading:check`), `npm run readme:check`, `npm run version:check`, Vitest suites, `patchwork-website` `npm run verify`, and light/dark desktop (`1440px`) + mobile (`375px`) inspection.
+- `npm run typecheck`, `npm run lint` (`eslint` + `loading:check`), `npm run readme:check`, `npm run version:check`, Vitest suites, `oddbrick-tickets-website` `npm run verify`, and light/dark desktop (`1440px`) + mobile (`375px`) inspection.

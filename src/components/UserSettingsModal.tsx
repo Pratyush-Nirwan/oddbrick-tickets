@@ -157,7 +157,7 @@ export function UserSettingsModal({
 
   const getCookieCsrf = () => {
     if (typeof document === "undefined") return "";
-    const match = document.cookie.match(/(?:^|;\s*)patchwork_csrf=([^;]+)/);
+    const match = document.cookie.match(/(?:^|;\s*)oddbrick_csrf=([^;]+)/);
     return match ? decodeURIComponent(match[1]) : "";
   };
 
@@ -251,7 +251,7 @@ export function UserSettingsModal({
     try {
       const match =
         typeof document !== "undefined"
-          ? document.cookie.match(/(?:^|;\s*)patchwork_csrf=([^;]+)/)
+          ? document.cookie.match(/(?:^|;\s*)oddbrick_csrf=([^;]+)/)
           : null;
       const csrfToken = match ? decodeURIComponent(match[1]) : undefined;
       const res = (await apiFetchJson(
@@ -291,16 +291,16 @@ export function UserSettingsModal({
               aria-modal="true"
               aria-label="User Preferences & Keyboard Shortcuts"
               data-testid="user-settings-modal"
-              className="w-full rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5 shadow-[var(--pw-shadow)]"
+              className="w-full rounded-xl border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 shadow-[var(--ob-shadow)]"
             >
-        <div className="mb-4 flex items-center justify-between border-b border-[var(--pw-border)] pb-3">
+        <div className="mb-4 flex items-center justify-between border-b border-[var(--ob-border)] pb-3">
           <div className="flex items-center gap-2">
             {activeTab === "notifications" ? (
-              <Bell className="h-4 w-4 text-[var(--pw-accent)]" />
+              <Bell className="h-4 w-4 text-[var(--ob-accent)]" />
             ) : (
-              <Keyboard className="h-4 w-4 text-[var(--pw-accent)]" />
+              <Keyboard className="h-4 w-4 text-[var(--ob-accent)]" />
             )}
-            <h2 className="text-sm font-semibold text-[var(--pw-ink)]">
+            <h2 className="text-sm font-semibold text-[var(--ob-ink)]">
               Account Settings
             </h2>
           </div>
@@ -308,13 +308,13 @@ export function UserSettingsModal({
             type="button"
             onClick={onClose}
             aria-label="Close preferences"
-            className="rounded p-1 text-[var(--pw-ink-muted)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+            className="rounded p-1 text-[var(--ob-ink-muted)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div role="tablist" aria-label="Account settings sections" className="mb-4 flex gap-1 border-b border-[var(--pw-border)] pb-2">
+        <div role="tablist" aria-label="Account settings sections" className="mb-4 flex gap-1 border-b border-[var(--ob-border)] pb-2">
           <button
             type="button"
             role="tab"
@@ -322,8 +322,8 @@ export function UserSettingsModal({
             onClick={() => setActiveTab("general")}
             className={`rounded px-3 py-1.5 text-xs font-medium transition ${
               activeTab === "general"
-                ? "bg-[var(--pw-accent)] text-white"
-                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)]"
+                ? "bg-[var(--ob-accent)] text-white"
+                : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-hover)]"
             }`}
           >
             Preferences & Shortcuts
@@ -336,8 +336,8 @@ export function UserSettingsModal({
             onClick={() => setActiveTab("notifications")}
             className={`rounded px-3 py-1.5 text-xs font-medium transition ${
               activeTab === "notifications"
-                ? "bg-[var(--pw-accent)] text-white"
-                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)]"
+                ? "bg-[var(--ob-accent)] text-white"
+                : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-hover)]"
             }`}
           >
             Notifications
@@ -350,8 +350,8 @@ export function UserSettingsModal({
             onClick={() => setActiveTab("security")}
             className={`rounded px-3 py-1.5 text-xs font-medium transition ${
               activeTab === "security"
-                ? "bg-[var(--pw-accent)] text-white"
-                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)]"
+                ? "bg-[var(--ob-accent)] text-white"
+                : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-hover)]"
             }`}
           >
             Security & Passkeys
@@ -364,8 +364,8 @@ export function UserSettingsModal({
             onClick={() => setActiveTab("tokens")}
             className={`rounded px-3 py-1.5 text-xs font-medium transition ${
               activeTab === "tokens"
-                ? "bg-[var(--pw-accent)] text-white"
-                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)]"
+                ? "bg-[var(--ob-accent)] text-white"
+                : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-hover)]"
             }`}
           >
             API Tokens
@@ -382,7 +382,7 @@ export function UserSettingsModal({
               skeleton={
                 <div className="space-y-4" aria-hidden="true">
                   <Skeleton className="h-3 w-36" />
-                  <Surface variant="card" className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  <Surface variant="card" className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                     {[0, 1, 2].map((i) => (
                       <div key={i} className="flex items-center justify-between gap-2 px-3 py-2.5">
                         <Skeleton className="h-3.5 w-28" />
@@ -394,7 +394,7 @@ export function UserSettingsModal({
                     ))}
                   </Surface>
                   <Skeleton className="h-3 w-32" />
-                  <Surface variant="card" className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-2.5">
+                  <Surface variant="card" className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-2.5">
                     {[0, 1, 2, 3].map((i) => (
                       <div key={i} className="flex items-center justify-between">
                         <Skeleton className="h-3 w-44" />
@@ -409,17 +409,17 @@ export function UserSettingsModal({
               <>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
                       Notification Channels
                     </span>
                     {notifMsg && (
-                      <span className="text-[11px] text-[var(--pw-ink-muted)]">
+                      <span className="text-[11px] text-[var(--ob-ink-muted)]">
                         {notifSaving ? "Saving..." : notifMsg}
                       </span>
                     )}
                   </div>
 
-                  <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  <div className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                     {(
                       [
                         {
@@ -443,9 +443,9 @@ export function UserSettingsModal({
                       ]
                     ).map((row) => (
                       <div key={row.label} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
-                        <span className="font-medium text-[var(--pw-ink)]">{row.label}</span>
+                        <span className="font-medium text-[var(--ob-ink)]">{row.label}</span>
                         <div className="flex items-center gap-3">
-                          <label className="inline-flex items-center gap-1.5 text-[11px] text-[var(--pw-ink-secondary)]">
+                          <label className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ob-ink-secondary)]">
                             <input
                               type="checkbox"
                               checked={notifPrefs[row.inAppKey]}
@@ -462,7 +462,7 @@ export function UserSettingsModal({
                               onChange={(e) =>
                                 updateNotifPref({ [row.emailKey]: e.target.value })
                               }
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-[11px]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-[11px]"
                             >
                               <option value="off">Email: Off</option>
                               {row.allowImmediate && (
@@ -479,18 +479,18 @@ export function UserSettingsModal({
                   {!smtpConfigured ? (
                     <p
                       data-testid="email-disabled-note"
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-[11px] text-[var(--pw-ink-muted)]"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-[11px] text-[var(--ob-ink-muted)]"
                     >
                       Email notifications are disabled because SMTP is not configured by your administrator.
                     </p>
                   ) : (
-                    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2.5">
-                      <span className="text-[11px] font-medium text-[var(--pw-ink)]">Digest schedule ({defaultTimezone}):</span>
+                    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2.5">
+                      <span className="text-[11px] font-medium text-[var(--ob-ink)]">Digest schedule ({defaultTimezone}):</span>
                       <select
                         aria-label="Digest frequency"
                         value={notifPrefs.digestFrequency}
                         onChange={(e) => updateNotifPref({ digestFrequency: e.target.value })}
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-[11px]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-[11px]"
                       >
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
@@ -500,7 +500,7 @@ export function UserSettingsModal({
                           aria-label="Digest day of week"
                           value={notifPrefs.digestDay}
                           onChange={(e) => updateNotifPref({ digestDay: Number(e.target.value) })}
-                          className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-[11px]"
+                          className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-[11px]"
                         >
                           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d, idx) => (
                             <option key={d} value={idx}>{d}</option>
@@ -511,7 +511,7 @@ export function UserSettingsModal({
                         aria-label="Digest hour"
                         value={notifPrefs.digestHour}
                         onChange={(e) => updateNotifPref({ digestHour: Number(e.target.value) })}
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-[11px]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-[11px]"
                       >
                         {Array.from({ length: 24 }, (_, h) => (
                           <option key={h} value={h}>{String(h).padStart(2, "0")}:00</option>
@@ -522,10 +522,10 @@ export function UserSettingsModal({
                 </div>
 
                 <div className="space-y-2">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
                     Auto-watch rules
                   </span>
-                  <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  <div className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                     {(
                       [
                         ["autoWatchCreator", "When I create a ticket"],
@@ -536,7 +536,7 @@ export function UserSettingsModal({
                       ] as const
                     ).map(([key, label]) => (
                       <label key={key} className="flex items-center justify-between px-3 py-2 cursor-pointer">
-                        <span className="text-[var(--pw-ink)]">{label}</span>
+                        <span className="text-[var(--ob-ink)]">{label}</span>
                         <input
                           type="checkbox"
                           checked={notifPrefs[key]}
@@ -552,15 +552,15 @@ export function UserSettingsModal({
           </Surface>
         ) : activeTab === "security" ? (
           <Surface variant="dialog" className="max-h-[65vh] space-y-4 overflow-y-auto pr-1 text-xs" data-testid="account-security-panel">
-            <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-3">
+            <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <div className="font-semibold text-[var(--pw-ink)]">Passkeys (WebAuthn)</div>
-                  <div className="text-[11px] text-[var(--pw-ink-muted)]">
+                  <div className="font-semibold text-[var(--ob-ink)]">Passkeys (WebAuthn)</div>
+                  <div className="text-[11px] text-[var(--ob-ink-muted)]">
                     Sign in with Touch ID, Face ID, Windows Hello, or a hardware security key.
                   </div>
                 </div>
-                <KeyRound className="h-4 w-4 shrink-0 text-[var(--pw-ink-muted)]" />
+                <KeyRound className="h-4 w-4 shrink-0 text-[var(--ob-ink-muted)]" />
               </div>
 
               {passkeyError && (
@@ -576,19 +576,19 @@ export function UserSettingsModal({
                     value={newPasskeyName}
                     onChange={(e) => setNewPasskeyName(e.target.value)}
                     placeholder="Passkey label (e.g. Work Laptop)"
-                    className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                    className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                   />
                   <button
                     type="submit"
                     disabled={passkeyBusy}
                     data-testid="add-passkey-btn"
-                    className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                    className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                   >
                     {passkeyBusy ? "Working..." : "Add Passkey"}
                   </button>
                 </form>
               ) : (
-                <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-2 text-[11px] text-[var(--pw-ink-muted)]">
+                <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-2 text-[11px] text-[var(--ob-ink-muted)]">
                   This browser context does not support WebAuthn passkeys.
                 </div>
               )}
@@ -611,7 +611,7 @@ export function UserSettingsModal({
               isLoading={passkeysLoading && !passkeysLoaded}
               hasData={passkeysLoaded || Boolean(passkeyError)}
               skeleton={
-                <Surface variant="card" className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]" aria-hidden="true">
+                <Surface variant="card" className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]" aria-hidden="true">
                   {[0, 1].map((i) => (
                     <div key={i} className="flex items-center justify-between px-3 py-2.5">
                       <div className="space-y-1">
@@ -625,16 +625,16 @@ export function UserSettingsModal({
               }
             >
               {passkeys.length === 0 ? (
-                <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-muted)]">
+                <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] p-6 text-center text-[var(--ob-ink-muted)]">
                   No passkeys registered yet. Add one above for passwordless sign-in.
                 </div>
               ) : (
-                <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                <div className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                   {passkeys.map((pk) => (
                     <div key={pk.id} className="flex items-center justify-between gap-2 px-3 py-2.5">
                       <div className="min-w-0">
-                        <div className="font-medium text-[var(--pw-ink)] truncate">{pk.name}</div>
-                        <div className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                        <div className="font-medium text-[var(--ob-ink)] truncate">{pk.name}</div>
+                        <div className="font-mono text-[10px] text-[var(--ob-ink-muted)]">
                           Added {new Date(pk.createdAt).toISOString().slice(0, 10)}
                           {pk.lastUsedAt
                             ? ` · Last used ${new Date(pk.lastUsedAt).toISOString().slice(0, 10)}`
@@ -646,7 +646,7 @@ export function UserSettingsModal({
                         disabled={passkeyBusy}
                         onClick={() => handleDeletePasskey(pk.id)}
                         aria-label={`Remove ${pk.name}`}
-                        className="rounded p-1.5 text-[var(--pw-ink-muted)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+                        className="rounded p-1.5 text-[var(--ob-ink-muted)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -658,8 +658,8 @@ export function UserSettingsModal({
           </Surface>
         ) : activeTab === "tokens" ? (
           <Surface variant="dialog" className="max-h-[65vh] space-y-4 overflow-y-auto pr-1 text-xs" data-testid="account-tokens-panel">
-            <form onSubmit={handleCreateApiToken} className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-2.5">
-              <div className="font-semibold text-[var(--pw-ink)]">Create Personal API Token</div>
+            <form onSubmit={handleCreateApiToken} className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-2.5">
+              <div className="font-semibold text-[var(--ob-ink)]">Create Personal API Token</div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <input
                   type="text"
@@ -667,13 +667,13 @@ export function UserSettingsModal({
                   value={newTokenName}
                   onChange={(e) => setNewTokenName(e.target.value)}
                   placeholder="Token name (e.g. CI Script)"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                 />
                 <select
                   value={newTokenScope}
                   onChange={(e) => setNewTokenScope(e.target.value === "write" ? "write" : "read")}
                   aria-label="Token scope"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs text-[var(--ob-ink)]"
                 >
                   <option value="read">Read-only</option>
                   <option value="write">Read & Write</option>
@@ -684,7 +684,7 @@ export function UserSettingsModal({
                     setNewTokenDays(e.target.value === "never" ? null : Number(e.target.value))
                   }
                   aria-label="Token expiration"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs text-[var(--ob-ink)]"
                 >
                   <option value="30">30 days</option>
                   <option value="90">90 days</option>
@@ -695,7 +695,7 @@ export function UserSettingsModal({
               <button
                 type="submit"
                 disabled={tokenBusy || !newTokenName.trim()}
-                className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
               >
                 {tokenBusy ? "Working..." : "Generate Token"}
               </button>
@@ -706,7 +706,7 @@ export function UserSettingsModal({
                 <div className="font-semibold text-emerald-700 dark:text-emerald-300">
                   Copy your personal access token now (shown once):
                 </div>
-                <div className="flex items-center gap-2 font-mono break-all text-[var(--pw-ink)]">
+                <div className="flex items-center gap-2 font-mono break-all text-[var(--ob-ink)]">
                   <span className="flex-1">{revealedRawToken}</span>
                   <button
                     type="button"
@@ -737,7 +737,7 @@ export function UserSettingsModal({
               isLoading={tokensLoading && !tokensLoaded}
               hasData={tokensLoaded || Boolean(tokensError)}
               skeleton={
-                <Surface variant="card" className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]" aria-hidden="true">
+                <Surface variant="card" className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]" aria-hidden="true">
                   {[0, 1].map((i) => (
                     <div key={i} className="flex items-center justify-between px-3 py-2.5">
                       <Skeleton className="h-3.5 w-36" />
@@ -748,21 +748,21 @@ export function UserSettingsModal({
               }
             >
               {apiTokens.length === 0 ? (
-                <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-muted)]">
+                <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] p-6 text-center text-[var(--ob-ink-muted)]">
                   No personal API tokens created yet.
                 </div>
               ) : (
-                <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                <div className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                   {apiTokens.map((tok) => (
                     <div key={tok.id} className="flex items-center justify-between gap-2 px-3 py-2.5">
                       <div className="min-w-0">
-                        <div className="font-medium text-[var(--pw-ink)] truncate">
+                        <div className="font-medium text-[var(--ob-ink)] truncate">
                           {tok.name}{" "}
-                          <span className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                          <span className="font-mono text-[10px] text-[var(--ob-ink-muted)]">
                             ({tok.tokenPrefix}…)
                           </span>
                         </div>
-                        <div className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                        <div className="font-mono text-[10px] text-[var(--ob-ink-muted)]">
                           Scopes: {tok.scopes.join(", ")}
                           {tok.expiresAt
                             ? ` · Expires ${new Date(tok.expiresAt).toISOString().slice(0, 10)}`
@@ -774,7 +774,7 @@ export function UserSettingsModal({
                         disabled={tokenBusy}
                         onClick={() => handleRevokeApiToken(tok.id)}
                         aria-label={`Revoke ${tok.name}`}
-                        className="rounded p-1.5 text-[var(--pw-ink-muted)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+                        className="rounded p-1.5 text-[var(--ob-ink-muted)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -786,19 +786,19 @@ export function UserSettingsModal({
           </Surface>
         ) : (
         <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2.5">
+          <div className="flex items-center justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2.5">
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-[var(--pw-ink)] truncate">
+              <div className="text-xs font-semibold text-[var(--ob-ink)] truncate">
                 {user.name}
               </div>
-              <div className="font-mono text-[11px] text-[var(--pw-ink-muted)] truncate">
+              <div className="font-mono text-[11px] text-[var(--ob-ink-muted)] truncate">
                 {user.email}
               </div>
             </div>
             <button
               type="button"
               onClick={onToggleTheme}
-              className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+              className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
             >
               {darkMode ? (
                 <>
@@ -814,13 +814,13 @@ export function UserSettingsModal({
             </button>
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2.5">
+          <div className="flex items-center justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2.5">
             <div className="min-w-0 pr-3">
-              <div className="text-xs font-semibold text-[var(--pw-ink)]">
+              <div className="text-xs font-semibold text-[var(--ob-ink)]">
                 Reduce motion
               </div>
-              <div className="text-[11px] text-[var(--pw-ink-muted)]">
-                Disable sliding, scaling, and shimmer animations across Patchwork.
+              <div className="text-[11px] text-[var(--ob-ink-muted)]">
+                Disable sliding, scaling, and shimmer animations across Tickets by Oddbrick.
               </div>
             </div>
             <button
@@ -832,8 +832,8 @@ export function UserSettingsModal({
               onClick={handleToggleReduceMotion}
               className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border transition-colors ${
                 reduceMotionPref
-                  ? "border-[var(--pw-accent)] bg-[var(--pw-accent)]"
-                  : "border-[var(--pw-border)] bg-[var(--pw-surface-muted)]"
+                  ? "border-[var(--ob-accent)] bg-[var(--ob-accent)]"
+                  : "border-[var(--ob-border)] bg-[var(--ob-surface-muted)]"
               }`}
             >
               <span
@@ -856,7 +856,7 @@ export function UserSettingsModal({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
                 Global Shortcuts (click to rebind)
               </span>
               <button
@@ -867,14 +867,14 @@ export function UserSettingsModal({
                   setRecordingId(null);
                   onResetShortcuts();
                 }}
-                className="flex items-center gap-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                className="flex items-center gap-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset defaults</span>
               </button>
             </div>
 
-            <div className="divide-y divide-[var(--pw-border)] rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+            <div className="divide-y divide-[var(--ob-border)] rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)]">
               {SHORTCUT_DEFINITIONS.map((def) => {
                 const isRecording = recordingId === def.id;
                 const currentCombo = shortcuts[def.id];
@@ -884,10 +884,10 @@ export function UserSettingsModal({
                     className="flex items-center justify-between gap-3 px-3 py-2.5"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-medium text-[var(--pw-ink)]">
+                      <div className="text-xs font-medium text-[var(--ob-ink)]">
                         {def.label}
                       </div>
-                      <div className="text-[11px] text-[var(--pw-ink-muted)]">
+                      <div className="text-[11px] text-[var(--ob-ink-muted)]">
                         {def.description}
                       </div>
                     </div>
@@ -922,8 +922,8 @@ export function UserSettingsModal({
                       }}
                       className={`shrink-0 rounded border px-2.5 py-1 font-mono text-xs transition ${
                         isRecording
-                          ? "border-[var(--pw-accent)] bg-[var(--pw-accent-soft)] text-[var(--pw-accent)]"
-                          : "border-[var(--pw-border)] bg-[var(--pw-surface)] text-[var(--pw-ink)] hover:border-[var(--pw-accent)]"
+                          ? "border-[var(--ob-accent)] bg-[var(--ob-accent-soft)] text-[var(--ob-accent)]"
+                          : "border-[var(--ob-border)] bg-[var(--ob-surface)] text-[var(--ob-ink)] hover:border-[var(--ob-accent)]"
                       }`}
                     >
                       {isRecording ? "Press keys..." : formatShortcut(currentCombo)}
@@ -935,32 +935,32 @@ export function UserSettingsModal({
           </div>
 
           <div
-            data-testid="about-patchwork-section"
-            className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2.5 flex items-center justify-between gap-3 text-xs"
+            data-testid="about-oddbrick-tickets-section"
+            className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2.5 flex items-center justify-between gap-3 text-xs"
           >
             <div className="min-w-0">
-              <div className="font-semibold text-[var(--pw-ink)]">
-                About Patchwork
+              <div className="font-semibold text-[var(--ob-ink)]">
+                About Tickets by Oddbrick
               </div>
-              <div className="text-[11px] text-[var(--pw-ink-muted)] font-mono">
+              <div className="text-[11px] text-[var(--ob-ink-muted)] font-mono">
                 <span data-testid="about-version">{displayVersion}</span>
                 <span> · Built {buildDate}</span>
               </div>
             </div>
             <div className="flex items-center gap-3 shrink-0 text-[11px]">
               <a
-                href="https://getpatchwork.in/documentation/changelog/"
+                href="https://tickets.oddbrick.in/documentation/changelog/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[var(--pw-accent)] hover:underline"
+                className="font-medium text-[var(--ob-accent)] hover:underline"
               >
                 Changelog
               </a>
               <a
-                href="https://getpatchwork.in/documentation/"
+                href="https://tickets.oddbrick.in/documentation/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[var(--pw-accent)] hover:underline"
+                className="font-medium text-[var(--ob-accent)] hover:underline"
               >
                 Documentation
               </a>

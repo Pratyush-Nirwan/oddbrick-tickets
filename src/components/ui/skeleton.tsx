@@ -60,7 +60,7 @@ export function Skeleton({ className = "", style, ...rest }: SkeletonProps) {
   return (
     <div
       aria-hidden="true"
-      className={`pw-skeleton rounded ${className}`}
+      className={`ob-skeleton rounded ${className}`}
       style={style}
       {...rest}
     />

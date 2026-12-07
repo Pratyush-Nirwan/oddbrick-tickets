@@ -4,7 +4,7 @@ import argon2 from "argon2";
 
 const DB_URL =
   process.env.DATABASE_URL ||
-  "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 const VIEWPORTS = [
   { name: "1440x900", width: 1440, height: 900 },
@@ -75,7 +75,7 @@ test.describe("QA Accessibility, Security & Responsive Suite", () => {
     page,
   }) => {
     await page.addInitScript(() => {
-      localStorage.setItem("patchwork_theme", "dark");
+      localStorage.setItem("oddbrick_theme", "dark");
     });
 
     // Mobile login: sign-in form above the fold

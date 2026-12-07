@@ -52,7 +52,7 @@ function computeBackoffMs(attempts: number): number {
 }
 
 class BackgroundWorker {
-  public readonly workerId = `pw-worker-${process.pid}-${crypto.randomBytes(3).toString("hex")}`;
+  public readonly workerId = `ob-worker-${process.pid}-${crypto.randomBytes(3).toString("hex")}`;
   private mode: "embedded" | "separate" =
     process.env.WORKER_MODE === "separate" ? "separate" : "embedded";
   private started = false;
@@ -137,7 +137,7 @@ class BackgroundWorker {
   private async tryAcquireLeadership(): Promise<void> {
     if (this.stopped || this.isLeader) return;
     const connectionString =
-      process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+      process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
     const client = new Client({ connectionString });
     client.on("error", () => {
       this.releaseLeaderClient();
@@ -158,11 +158,11 @@ class BackgroundWorker {
       }
 
       client.on("notification", (msg) => {
-        if (msg.channel === "patchwork_domain_events" && !this.stopped) {
+        if (msg.channel === "oddbrick_domain_events" && !this.stopped) {
           this.triggerTick();
         }
       });
-      await client.query("LISTEN patchwork_domain_events");
+      await client.query("LISTEN oddbrick_domain_events");
       this.leaderClient = client;
       this.isLeader = true;
       await this.upsertHealth();
@@ -362,14 +362,14 @@ class BackgroundWorker {
 }
 
 const globalForWorker = globalThis as unknown as {
-  __patchworkWorker?: BackgroundWorker;
+  __oddbrickWorker?: BackgroundWorker;
 };
 
 export const backgroundWorker =
-  globalForWorker.__patchworkWorker ?? new BackgroundWorker();
+  globalForWorker.__oddbrickWorker ?? new BackgroundWorker();
 
 if (process.env.NODE_ENV !== "production") {
-  globalForWorker.__patchworkWorker = backgroundWorker;
+  globalForWorker.__oddbrickWorker = backgroundWorker;
 }
 
 export async function getWorkerHealthSnapshot(): Promise<WorkerHealthSnapshot> {

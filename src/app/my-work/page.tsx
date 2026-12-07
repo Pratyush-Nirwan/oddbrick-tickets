@@ -1,5 +1,5 @@
-import { PatchworkApp } from "@/components/PatchworkApp";
+import { TicketsApp } from "@/components/TicketsApp";
 
 export default function MyWorkPage() {
-  return <PatchworkApp initialSection="my-work" />;
+  return <TicketsApp initialSection="my-work" />;
 }

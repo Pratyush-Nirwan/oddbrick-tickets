@@ -152,7 +152,7 @@ test.describe("Skeleton color tokens, accessibility, and latency guard", () => {
     page,
   }) => {
     await page.addInitScript(() => {
-      localStorage.setItem("patchwork_theme", "dark");
+      localStorage.setItem("oddbrick_theme", "dark");
     });
     await page.goto("/dev/skeletons");
     const isDark = await page.evaluate(() => document.documentElement.classList.contains("dark"));

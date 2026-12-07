@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env.test" });
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 test.describe("Collaboration & Notifications E2E", () => {
   test.beforeAll(async () => {

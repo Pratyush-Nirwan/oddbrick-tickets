@@ -135,7 +135,7 @@ async function fetchForgeMetadata(
     if (info.provider === "github") {
       const headers: Record<string, string> = {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Patchwork-Tracker/1.0",
+        "User-Agent": "Tickets by Oddbrick-Tracker/1.0",
       };
       let githubToken = process.env.GITHUB_TOKEN;
       try {
@@ -183,7 +183,7 @@ async function fetchForgeMetadata(
     } else if (info.provider === "gitlab") {
       const encodedProject = encodeURIComponent(info.ownerRepo);
       const headers: Record<string, string> = {
-        "User-Agent": "Patchwork-Tracker/1.0",
+        "User-Agent": "Tickets by Oddbrick-Tracker/1.0",
       };
       let gitlabToken = process.env.GITLAB_TOKEN;
       try {
@@ -386,7 +386,7 @@ export async function testForgeConnection(
     if (provider === "github") {
       const headers: Record<string, string> = {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Patchwork-Tracker/1.0",
+        "User-Agent": "Tickets by Oddbrick-Tracker/1.0",
       };
       if (token) headers.Authorization = `Bearer ${token}`;
       const res = await fetch("https://api.github.com/user", {
@@ -407,7 +407,7 @@ export async function testForgeConnection(
       };
     } else {
       const headers: Record<string, string> = {
-        "User-Agent": "Patchwork-Tracker/1.0",
+        "User-Agent": "Tickets by Oddbrick-Tracker/1.0",
       };
       if (token) headers["PRIVATE-TOKEN"] = token;
       const res = await fetch("https://gitlab.com/api/v4/user", {

@@ -75,8 +75,8 @@ function formatShortDate(iso: string | null): string {
 function ListTableSkeleton({ rows = 8 }: { rows?: number }) {
   return (
     <div className="p-4" data-testid="board-list-skeleton">
-      <div className="overflow-hidden rounded-lg border border-[var(--pw-border)]">
-        <Surface variant="table-header" className="grid grid-cols-8 gap-3 border-b border-[var(--pw-border)] px-3 py-2.5">
+      <div className="overflow-hidden rounded-lg border border-[var(--ob-border)]">
+        <Surface variant="table-header" className="grid grid-cols-8 gap-3 border-b border-[var(--ob-border)] px-3 py-2.5">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-3 w-16" />
           ))}
@@ -85,7 +85,7 @@ function ListTableSkeleton({ rows = 8 }: { rows?: number }) {
           <Surface
             key={i}
             variant={i % 2 === 1 ? "table-stripe" : "table-row"}
-            className="grid grid-cols-8 items-center gap-3 border-b border-[var(--pw-border)] px-3 py-3 last:border-b-0"
+            className="grid grid-cols-8 items-center gap-3 border-b border-[var(--ob-border)] px-3 py-3 last:border-b-0"
           >
             <Skeleton className="h-3.5 w-16" />
             <Skeleton className="col-span-2 h-3.5 w-4/5" />
@@ -119,8 +119,8 @@ class BoardListErrorBoundary extends React.Component<
           data-testid="board-list-error"
           className="m-4 flex flex-col items-center justify-center rounded-lg border border-red-500/30 bg-red-500/5 p-8 text-center"
         >
-          <AlertCircle className="mb-2 h-6 w-6 text-[var(--pw-urgent)]" />
-          <p className="text-sm font-medium text-[var(--pw-ink)]">
+          <AlertCircle className="mb-2 h-6 w-6 text-[var(--ob-urgent)]" />
+          <p className="text-sm font-medium text-[var(--ob-ink)]">
             Something went wrong rendering the list view.
           </p>
           <button
@@ -129,7 +129,7 @@ class BoardListErrorBoundary extends React.Component<
               this.setState({ hasError: false });
               this.props.onRetry();
             }}
-            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -298,9 +298,9 @@ function BoardListViewInner({
   const renderSortIcon = (key: SortKey) => {
     if (sort !== key) return <ArrowUpDown className="h-3 w-3 opacity-45" />;
     return dir === "asc" ? (
-      <ArrowUp className="h-3 w-3 text-[var(--pw-accent)]" />
+      <ArrowUp className="h-3 w-3 text-[var(--ob-accent)]" />
     ) : (
-      <ArrowDown className="h-3 w-3 text-[var(--pw-accent)]" />
+      <ArrowDown className="h-3 w-3 text-[var(--ob-accent)]" />
     );
   };
 
@@ -330,12 +330,12 @@ function BoardListViewInner({
         data-testid="board-list-error"
         className="m-4 flex flex-col items-center justify-center rounded-lg border border-red-500/30 bg-red-500/5 p-8 text-center"
       >
-        <AlertCircle className="mb-2 h-6 w-6 text-[var(--pw-urgent)]" />
-        <p className="text-sm font-medium text-[var(--pw-ink)]">{errorMsg}</p>
+        <AlertCircle className="mb-2 h-6 w-6 text-[var(--ob-urgent)]" />
+        <p className="text-sm font-medium text-[var(--ob-ink)]">{errorMsg}</p>
         <button
           type="button"
           onClick={() => void fetchRows(0, false)}
-          className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+          className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Retry
@@ -358,13 +358,13 @@ function BoardListViewInner({
         {rows.length === 0 ? (
           <div
             data-testid="board-list-empty"
-            className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--pw-border)] bg-[var(--pw-surface)] p-10 text-center"
+            className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--ob-border)] bg-[var(--ob-surface)] p-10 text-center"
           >
-            <Inbox className="mb-2 h-7 w-7 text-[var(--pw-ink-tertiary)]" />
-            <p className="text-sm font-medium text-[var(--pw-ink)]">
+            <Inbox className="mb-2 h-7 w-7 text-[var(--ob-ink-tertiary)]" />
+            <p className="text-sm font-medium text-[var(--ob-ink)]">
               {hasFilters ? "No tickets match the active filters." : "No tickets on this board yet."}
             </p>
-            <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+            <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
               {hasFilters
                 ? "Clear or adjust your filters to see all tickets."
                 : "Create a ticket to start tracking work."}
@@ -373,7 +373,7 @@ function BoardListViewInner({
               <button
                 type="button"
                 onClick={onClearFilters}
-                className="mt-3 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                className="mt-3 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
               >
                 Clear filters
               </button>
@@ -382,7 +382,7 @@ function BoardListViewInner({
         ) : (
           <div className="space-y-3">
             {errorMsg && (
-              <div className="flex items-center justify-between rounded border border-red-500/30 bg-red-500/5 px-3 py-2 text-xs text-[var(--pw-urgent)]">
+              <div className="flex items-center justify-between rounded border border-red-500/30 bg-red-500/5 px-3 py-2 text-xs text-[var(--ob-urgent)]">
                 <span>{errorMsg}</span>
                 <button
                   type="button"
@@ -394,12 +394,12 @@ function BoardListViewInner({
               </div>
             )}
 
-            <div className="overflow-x-auto rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)]">
+            <div className="overflow-x-auto rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)]">
               <table
                 aria-label="Board tickets list"
                 className="w-full min-w-[820px] border-collapse text-left text-xs"
               >
-                <thead className="border-b border-[var(--pw-border)] bg-[var(--pw-surface-muted)] text-[11px] font-semibold uppercase tracking-wide text-[var(--pw-ink-secondary)]">
+                <thead className="border-b border-[var(--ob-border)] bg-[var(--ob-surface-muted)] text-[11px] font-semibold uppercase tracking-wide text-[var(--ob-ink-secondary)]">
                   <tr>
                     {onToggleSelectTicket && (
                       <th scope="col" className="w-8 px-3 py-2.5">
@@ -418,7 +418,7 @@ function BoardListViewInner({
                             type="button"
                             data-testid={`list-sort-${h.key}`}
                             onClick={() => toggleSort(h.key)}
-                            className="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+                            className="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
                           >
                             <span>{h.label}</span>
                             {renderSortIcon(h.key)}
@@ -430,7 +430,7 @@ function BoardListViewInner({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--pw-border)]">
+                <tbody className="divide-y divide-[var(--ob-border)]">
                   {rows.map((t) => {
                     const pStyle = PRIORITY_STYLES[t.priority] || PRIORITY_STYLES.none;
                     const rowBusy = mutatingId === t.id;
@@ -438,9 +438,9 @@ function BoardListViewInner({
                       <tr
                         key={t.id}
                         data-testid={`list-row-${t.key}`}
-                        className={`hover:bg-[var(--pw-surface-hover)] transition-colors ${
+                        className={`hover:bg-[var(--ob-surface-hover)] transition-colors ${
                           rowBusy ? "opacity-60" : ""
-                        } ${selectedTicketIds.includes(t.id) ? "bg-[var(--pw-accent-soft)]/25" : ""}`}
+                        } ${selectedTicketIds.includes(t.id) ? "bg-[var(--ob-accent-soft)]/25" : ""}`}
                       >
                         {onToggleSelectTicket && (
                           <td className="w-8 px-3 py-2">
@@ -461,7 +461,7 @@ function BoardListViewInner({
                           <button
                             type="button"
                             onClick={() => onSelectTicket(t.id)}
-                            className="font-semibold text-[var(--pw-accent)] hover:underline"
+                            className="font-semibold text-[var(--ob-accent)] hover:underline"
                           >
                             {t.key}
                           </button>
@@ -472,7 +472,7 @@ function BoardListViewInner({
                             <button
                               type="button"
                               onClick={() => onSelectTicket(t.id)}
-                              className="truncate text-left font-medium text-[var(--pw-ink)] hover:underline"
+                              className="truncate text-left font-medium text-[var(--ob-ink)] hover:underline"
                               title={t.title}
                             >
                               {t.title}
@@ -483,7 +483,7 @@ function BoardListViewInner({
                               </span>
                             )}
                             {(t.subtaskTotal ?? 0) > 0 && (
-                              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[var(--pw-ink-muted)]">
+                              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[var(--ob-ink-muted)]">
                                 {t.subtaskCompleted ?? 0}/{t.subtaskTotal}
                               </span>
                             )}
@@ -498,7 +498,7 @@ function BoardListViewInner({
                               value={t.columnId}
                               disabled={rowBusy}
                               onChange={(e) => void handleInlineMove(t.id, e.target.value)}
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
                             >
                               {columns.map((c) => (
                                 <option key={c.id} value={c.id}>
@@ -507,7 +507,7 @@ function BoardListViewInner({
                               ))}
                             </select>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 rounded bg-[var(--pw-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--pw-ink)]">
+                            <span className="inline-flex items-center gap-1.5 rounded bg-[var(--ob-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--ob-ink)]">
                               <span
                                 className="h-2 w-2 rounded-full"
                                 style={{ backgroundColor: t.columnColor }}
@@ -529,7 +529,7 @@ function BoardListViewInner({
                                   priority: e.target.value as TicketItem["priority"],
                                 })
                               }
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
                             >
                               <option value="urgent">Urgent</option>
                               <option value="high">High</option>
@@ -558,7 +558,7 @@ function BoardListViewInner({
                                   assigneeId: e.target.value || null,
                                 })
                               }
-                              className="max-w-[150px] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                              className="max-w-[150px] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
                             >
                               <option value="">Unassigned</option>
                               {members.map((m) => (
@@ -568,7 +568,7 @@ function BoardListViewInner({
                               ))}
                             </select>
                           ) : (
-                            <span className="text-[var(--pw-ink-secondary)]">
+                            <span className="text-[var(--ob-ink-secondary)]">
                               {t.assigneeName || "Unassigned"}
                             </span>
                           )}
@@ -579,13 +579,13 @@ function BoardListViewInner({
                             {(t.labels || []).slice(0, 3).map((lbl) => (
                               <span
                                 key={lbl}
-                                className="rounded bg-[var(--pw-surface-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--pw-ink-secondary)]"
+                                className="rounded bg-[var(--ob-surface-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ob-ink-secondary)]"
                               >
                                 {lbl}
                               </span>
                             ))}
                             {(t.labels || []).length > 3 && (
-                              <span className="text-[10px] text-[var(--pw-ink-tertiary)]">
+                              <span className="text-[10px] text-[var(--ob-ink-tertiary)]">
                                 +{t.labels.length - 3}
                               </span>
                             )}
@@ -605,16 +605,16 @@ function BoardListViewInner({
                                   dueDate: e.target.value || null,
                                 })
                               }
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 text-[11px] text-[var(--pw-ink)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 text-[11px] text-[var(--ob-ink)]"
                             />
                           ) : (
-                            <span className="text-[var(--pw-ink-secondary)]">
+                            <span className="text-[var(--ob-ink-secondary)]">
                               {formatShortDate(t.dueDate)}
                             </span>
                           )}
                         </td>
 
-                        <td className="px-3 py-2 whitespace-nowrap font-mono text-[11px] text-[var(--pw-ink-tertiary)]">
+                        <td className="px-3 py-2 whitespace-nowrap font-mono text-[11px] text-[var(--ob-ink-tertiary)]">
                           {formatShortDate(t.updatedAt)}
                         </td>
                       </tr>
@@ -630,7 +630,7 @@ function BoardListViewInner({
                   <Surface
                     key={idx}
                     variant="table-row"
-                    className="grid grid-cols-8 gap-3 rounded border border-[var(--pw-border)] px-3 py-2.5"
+                    className="grid grid-cols-8 gap-3 rounded border border-[var(--ob-border)] px-3 py-2.5"
                   >
                     <Skeleton className="h-3.5 w-14" />
                     <Skeleton className="col-span-2 h-3.5 w-3/4" />
@@ -644,7 +644,7 @@ function BoardListViewInner({
               </div>
             )}
 
-            <div className="flex items-center justify-between text-xs text-[var(--pw-ink-secondary)]">
+            <div className="flex items-center justify-between text-xs text-[var(--ob-ink-secondary)]">
               <span>
                 Showing {rows.length} of {total} ticket{total === 1 ? "" : "s"}
               </span>
@@ -654,7 +654,7 @@ function BoardListViewInner({
                   data-testid="list-load-more"
                   disabled={loadingMore}
                   onClick={() => void fetchRows(rows.length, true)}
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)] disabled:opacity-50"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)] disabled:opacity-50"
                 >
                   Load more
                 </button>

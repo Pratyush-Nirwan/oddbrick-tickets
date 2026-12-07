@@ -12,9 +12,9 @@ function renderReadmeRoadmapSection(versionInfo, docsSiteUrl) {
     "- **Git and Developer Integrations**: Inbound GitHub and GitLab webhooks, Email-to-ticket and public intake form, Personal API tokens",
     "- **Security, Audit, and Operations**: Audit log viewer, Passkeys (WebAuthn), Backup and restore UI",
     "",
-    "- **Try it & share feedback**: Install Patchwork on your own server or team workspace and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).",
+    "- **Try it & share feedback**: Install Tickets by Oddbrick on your own server or team workspace and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/oddbrick-tickets/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).",
     "- **Out of scope**: Docker / container images, native desktop and mobile apps.",
-    `- **Full details**: [Patchwork v1.0.0 Roadmap](${docsSiteUrl}documentation/project/roadmap/)`,
+    `- **Full details**: [Tickets by Oddbrick v1.0.0 Roadmap](${docsSiteUrl}documentation/project/roadmap/)`,
   ];
   return lines.join("\n");
 }
@@ -45,7 +45,7 @@ const TREE_EXCLUDES = new Set([
 ]);
 
 function buildProjectTree(repoRoot) {
-  const lines = ["patchwork/"];
+  const lines = ["oddbrick-tickets/"];
   const entries = fs
     .readdirSync(repoRoot, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !TREE_EXCLUDES.has(e.name) && !e.name.startsWith("."))
@@ -80,11 +80,11 @@ export function renderReadme(repoRoot = DEFAULT_REPO_ROOT) {
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8"));
   const { displayVersion, channel } = getVersionInfo(repoRoot);
 
-  const rawRepoUrl = pkg.repository?.url || "https://github.com/Pratyush-Nirwan/patchwork.git";
+  const rawRepoUrl = pkg.repository?.url || "https://github.com/Pratyush-Nirwan/oddbrick-tickets.git";
   const cloneUrl = rawRepoUrl.replace(/^git\+/, "");
   const nodeReq = pkg.engines?.node || ">=20";
   const license = (pkg.license || "AGPL-3.0-only").replace("-only", "");
-  const docsSiteUrl = "https://getpatchwork.in/";
+  const docsSiteUrl = "https://tickets.oddbrick.in/";
 
   const badgeVer = displayVersion.replace(/-/g, "--");
   const badgeLicense = encodeURIComponent(license.replace(/-/g, "--"));
@@ -95,7 +95,7 @@ export function renderReadme(repoRoot = DEFAULT_REPO_ROOT) {
     `![Node ${nodeReq}](https://img.shields.io/badge/node-${badgeNode}-339933?style=flat-square)`,
     `![Platforms Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2563EB?style=flat-square)`,
     `![Status ${channel}](https://img.shields.io/badge/status-${encodeURIComponent(channel)}-D97706?style=flat-square)`,
-    `[![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/patchwork.openrepos.org.json&style=flat-square)](https://patchwork.openrepos.org/)`,
+    `[![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/oddbrick-tickets.openrepos.org.json&style=flat-square)](https://oddbrick-tickets.openrepos.org/)`,
   ].join(" ");
 
   const quickLinks = [

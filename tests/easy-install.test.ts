@@ -80,7 +80,7 @@ describe("Platform helper & CLI args for Easy Mode", () => {
 describe("Verified download, checksum, cache, and offline route", () => {
   let server: http.Server;
   let baseUrl = "";
-  const goodPayload = Buffer.from("patchwork-minio-test-binary-payload-v1");
+  const goodPayload = Buffer.from("oddbrick-tickets-minio-test-binary-payload-v1");
   const goodSha = crypto.createHash("sha256").update(goodPayload).digest("hex");
   let mode: "good" | "bad-sha" | "truncated" = "good";
 
@@ -122,7 +122,7 @@ describe("Verified download, checksum, cache, and offline route", () => {
   });
 
   it("parses .sha256sum, verifies download, caches it, and reuses cache", async () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pw-dl-good-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ob-dl-good-"));
     try {
       mode = "good";
       const override = {
@@ -163,7 +163,7 @@ describe("Verified download, checksum, cache, and offline route", () => {
   });
 
   it("aborts and deletes file on checksum mismatch or truncated download, and prints offline instructions", async () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pw-dl-bad-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ob-dl-bad-"));
     try {
       mode = "bad-sha";
       await expect(
@@ -210,7 +210,7 @@ describe("Verified download, checksum, cache, and offline route", () => {
 
 describe("Embedded PG guards & Easy-mode lifecycle", () => {
   it("refuses cross-major PostgreSQL data directory upgrade and cleans stale postmaster.pid", () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pw-pg-guard-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ob-pg-guard-"));
     try {
       fs.writeFileSync(path.join(tmp, "PG_VERSION"), "16\n", "utf8");
       expect(() => checkEmbeddedPgMajorVersion(tmp)).toThrow(/Refusing automatic cross-major upgrade/);
@@ -228,7 +228,7 @@ describe("Embedded PG guards & Easy-mode lifecycle", () => {
   });
 
   it("installs Easy mode in a clean temp directory, verifies presigned URLs, repairs, checks, and resets with backup", async () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pw-easy-e2e-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ob-easy-e2e-"));
     try {
       // Pre-seed cache from repo ./bin/minio[.exe] if already present locally to avoid 100MB re-download in repeated test runs
       const plat = createPlatformHelper();
@@ -257,7 +257,7 @@ describe("Embedded PG guards & Easy-mode lifecycle", () => {
 
       const envVals = parseEnvFile(path.join(tmp, ".env")).values;
       expect(detectInstallMode(tmp, envVals)).toBe("easy");
-      expect(envVals.PATCHWORK_INSTALL_MODE).toBe("easy");
+      expect(envVals.ODDBRICK_INSTALL_MODE).toBe("easy");
       expect(envVals.MINIO_PUBLIC_URL).toMatch(/^http:\/\/localhost:\d+$/);
       expect(envVals.MINIO_BIND_HOST).toBe("127.0.0.1");
 
@@ -292,7 +292,7 @@ describe("Embedded PG guards & Easy-mode lifecycle", () => {
         projectDir: tmp,
         envPath: path.join(tmp, ".env"),
         backupsDir: path.join(tmp, "backups"),
-        typedConfirmation: "patchwork",
+        typedConfirmation: "oddbrick",
         secondConfirmation: true,
         backupDb: true,
         backupMinio: true,

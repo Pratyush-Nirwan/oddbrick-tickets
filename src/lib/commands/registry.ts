@@ -721,7 +721,7 @@ const RAW_COMMANDS: Array<Omit<CommandDefinition, "usage">> = [
     name: "docs",
     aliases: ["doc", "manual"],
     category: "Appearance & Help",
-    description: "Open Patchwork documentation",
+    description: "Open Tickets by Oddbrick documentation",
     examples: ["/docs", "/docs topic: command-palette", "/docs topic: troubleshooting"],
     args: [
       {
@@ -742,7 +742,7 @@ const RAW_COMMANDS: Array<Omit<CommandDefinition, "usage">> = [
     name: "logout",
     aliases: ["signout"],
     category: "Appearance & Help",
-    description: "Sign out of Patchwork",
+    description: "Sign out of Tickets by Oddbrick",
     examples: ["/logout"],
     args: [],
     minRole: "viewer",

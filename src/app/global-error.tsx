@@ -21,7 +21,7 @@ export default function GlobalErrorPage({
         <ErrorPageShell
           code="500"
           title="Application error"
-          description="Patchwork encountered a critical error while rendering this page. Retry or return to the workspace."
+          description="Tickets by Oddbrick encountered a critical error while rendering this page. Retry or return to the workspace."
           variant="error"
           digest={error.digest}
           onRetry={reset}

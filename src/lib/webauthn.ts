@@ -28,7 +28,7 @@ export function resolveWebAuthnRp(req?: NextRequest | Request | null): {
 } {
   const envRpId = process.env.WEBAUTHN_RP_ID?.trim();
   const envOrigin = process.env.WEBAUTHN_ORIGIN?.trim();
-  const rpName = process.env.WEBAUTHN_RP_NAME?.trim() || "Patchwork";
+  const rpName = process.env.WEBAUTHN_RP_NAME?.trim() || "Tickets by Oddbrick";
 
   if (envRpId && envOrigin) {
     return { rpId: envRpId, rpName, expectedOrigins: [envOrigin] };

@@ -8,10 +8,10 @@ export async function GET(req: NextRequest) {
   try {
     await requireAdminAuth(req);
 
-    const dbUrl = process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork";
+    const dbUrl = process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick";
     let dbHost = "localhost";
     let dbUser = "postgres";
-    let dbName = "patchwork";
+    let dbName = "oddbrick";
     try {
       const u = new URL(dbUrl);
       dbHost = u.hostname || dbHost;
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       // fallback
     }
 
-    const pgDumpCommand = `pg_dump -h ${dbHost} -U ${dbUser} -d ${dbName} -F c -b -v -f patchwork-backup.dump`;
+    const pgDumpCommand = `pg_dump -h ${dbHost} -U ${dbUser} -d ${dbName} -F c -b -v -f oddbrick-tickets-backup.dump`;
     const minioBucket = getS3Bucket();
     const minioDataPath = process.env.MINIO_DATA_DIR || defaultMinioDataDir(minioBucket);
 

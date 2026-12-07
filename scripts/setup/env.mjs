@@ -83,7 +83,7 @@ export function backupEnvFileIfExists(envPath, timestamp = Date.now()) {
 }
 
 export function detectInstallMode(projectDir = process.cwd(), values = {}) {
-  const explicit = String(values.PATCHWORK_INSTALL_MODE || "").trim().toLowerCase();
+  const explicit = String(values.ODDBRICK_INSTALL_MODE || "").trim().toLowerCase();
   if (explicit === "easy" || explicit === "advanced") return explicit;
   if (fs.existsSync(path.join(projectDir, "data", "postgres", "PG_VERSION"))) {
     return "easy";
@@ -93,7 +93,7 @@ export function detectInstallMode(projectDir = process.cwd(), values = {}) {
 
 export function formatEnvContent(values) {
   const orderedKeys = [
-    "PATCHWORK_INSTALL_MODE",
+    "ODDBRICK_INSTALL_MODE",
     "DATABASE_URL",
     "PORT",
     "APP_URL",
@@ -174,7 +174,7 @@ export function buildFreshEnvValues(options = {}) {
   return {
     DATABASE_URL:
       options.databaseUrl ||
-      "postgres://patchwork:patchwork@localhost:5432/patchwork",
+      "postgres://oddbrick-tickets:oddbrick-tickets@localhost:5432/oddbrick",
     PORT: appPort,
     APP_URL: appUrl,
     SESSION_SECRET: options.sessionSecret || generateRandomSecret(32),
@@ -185,7 +185,7 @@ export function buildFreshEnvValues(options = {}) {
     S3_REGION: options.s3Region || "us-east-1",
     S3_ACCESS_KEY: options.s3AccessKey || "minioadmin",
     S3_SECRET_KEY: options.s3SecretKey || generateStrongPassword(24),
-    S3_BUCKET: options.s3Bucket || "patchwork",
+    S3_BUCKET: options.s3Bucket || "oddbrick-tickets",
     MAX_ATTACHMENT_BYTES: String(options.maxAttachmentBytes || 10485760),
     ...(options.minioPublicUrl
       ? { MINIO_PUBLIC_URL: options.minioPublicUrl }

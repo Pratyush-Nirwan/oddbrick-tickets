@@ -95,7 +95,7 @@ import { addTicketLink, removeTicketLink } from "@/lib/links";
 import { searchWorkspace } from "@/lib/search";
 import { realtimeHub, type RealtimeEvent } from "@/lib/realtime";
 
-describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () => {
+describe("Tickets by Oddbrick Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () => {
   beforeAll(async () => {
     await ensureMigrated();
     await pool.query(
@@ -212,7 +212,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       runSetupStep1Admin(null, {
         name: "Setup Admin",
-        email: "setup-admin@patchwork.dev",
+        email: "setup-admin@oddbrick.dev",
         password: "AdminSetupPassword123!",
         setupToken: "",
         clientIp: "10.0.0.50",
@@ -222,7 +222,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       runSetupStep1Admin(null, {
         name: "Setup Admin",
-        email: "setup-admin@patchwork.dev",
+        email: "setup-admin@oddbrick.dev",
         password: "AdminSetupPassword123!",
         setupToken: "WrongToken23456789ABCDEFGHJKLMNP",
         clientIp: "10.0.0.50",
@@ -234,7 +234,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       runSetupStep1Admin(null, {
         name: "Setup Admin",
-        email: "setup-admin@patchwork.dev",
+        email: "setup-admin@oddbrick.dev",
         password: "AdminSetupPassword123!",
         setupToken: activeToken,
         clientIp: "10.0.0.50",
@@ -248,7 +248,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
       await expect(
         runSetupStep1Admin(null, {
           name: "Brute Force",
-          email: "brute@patchwork.dev",
+          email: "brute@oddbrick.dev",
           password: "AdminSetupPassword123!",
           setupToken: `BadAttemptTokenNumber${attempt}ABCDEFGH`,
           clientIp: rateLimitedIp,
@@ -260,7 +260,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       runSetupStep1Admin(null, {
         name: "Brute Force",
-        email: "brute@patchwork.dev",
+        email: "brute@oddbrick.dev",
         password: "AdminSetupPassword123!",
         setupToken: activeToken,
         clientIp: rateLimitedIp,
@@ -283,7 +283,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     // 2. Step 1: First registered user becomes setup admin and consumes the single-use setup token
     const step1 = await runSetupStep1Admin(null, {
       name: "Setup Admin",
-      email: "setup-admin@patchwork.dev",
+      email: "setup-admin@oddbrick.dev",
       password: "AdminSetupPassword123!",
       setupToken: validSetupToken,
     });
@@ -306,7 +306,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       runSetupStep1Admin(null, {
         name: "Second Attempt",
-        email: "second@patchwork.dev",
+        email: "second@oddbrick.dev",
         password: "AdminSetupPassword123!",
         setupToken: validSetupToken,
       })
@@ -315,7 +315,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     // 3. Public registration is closed to everyone else during setup
     await expect(
       registerUser({
-        email: "intruder@patchwork.dev",
+        email: "intruder@oddbrick.dev",
         password: "IntruderPassword123!",
         name: "Intruder",
       })
@@ -325,7 +325,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       runSetupStep1Admin(null, {
         name: "Intruder",
-        email: "intruder@patchwork.dev",
+        email: "intruder@oddbrick.dev",
         password: "IntruderPassword123!",
       })
     ).rejects.toThrow(/Registration is closed/i);
@@ -333,7 +333,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     // Re-running Step 1 authenticated as admin updates admin in-place without duplicating
     await runSetupStep1Admin(adminId, {
       name: "Setup Admin Updated",
-      email: "setup-admin@patchwork.dev",
+      email: "setup-admin@oddbrick.dev",
     });
     const userCountAfterStep1Rerun = await pool.query("SELECT count(*)::int AS cnt FROM users");
     expect(userCountAfterStep1Rerun.rows[0].cnt).toBe(1);
@@ -384,7 +384,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
           name: "Propulsion",
           slug: "propulsion",
           description: "Rocket engines",
-          leadEmail: "csv-lead@patchwork.dev",
+          leadEmail: "csv-lead@oddbrick.dev",
         },
         {
           name: "Avionics",
@@ -400,7 +400,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
           name: "Propulsion Systems",
           slug: "propulsion",
           description: "Liquid rocket engines",
-          leadEmail: "csv-lead@patchwork.dev",
+          leadEmail: "csv-lead@oddbrick.dev",
         },
         {
           name: "Avionics",
@@ -416,8 +416,8 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     // 7. Step 4: CSV Import validation reports invalid rows without dropping them silently
     const badCsv = [
       "name,email,role,team,password",
-      "Valid User,valid@patchwork.dev,member,propulsion,TempPass123!",
-      ",missing-name@patchwork.dev,invalid_role,propulsion,short",
+      "Valid User,valid@oddbrick.dev,member,propulsion,TempPass123!",
+      ",missing-name@oddbrick.dev,invalid_role,propulsion,short",
     ].join("\n");
     const parsedBad = parseEmployeeCsv(badCsv);
     expect(parsedBad.parseErrors.length).toBeGreaterThanOrEqual(3);
@@ -430,8 +430,8 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     // Valid CSV import creates employees with forced password change (mustChangePassword = true)
     const validCsv = [
       "name,email,role,team,password",
-      "CSV Lead,csv-lead@patchwork.dev,team lead,propulsion,TempLead123!",
-      "CSV Member,csv-member@patchwork.dev,member,avionics,",
+      "CSV Lead,csv-lead@oddbrick.dev,team lead,propulsion,TempLead123!",
+      "CSV Member,csv-member@oddbrick.dev,member,avionics,",
     ].join("\n");
     const parsedValid = parseEmployeeCsv(validCsv);
     expect(parsedValid.parseErrors.length).toBe(0);
@@ -472,7 +472,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
 
     // Non-admin employee cannot access /setup (RBAC check)
     const csvLeadLogin = await loginUser({
-      email: "csv-lead@patchwork.dev",
+      email: "csv-lead@oddbrick.dev",
       password: "TempLead123!",
     });
     expect(csvLeadLogin.user.mustChangePassword).toBe(true);
@@ -520,7 +520,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     const csvRes = await getSetupMembersCsv(csvReq);
     expect(csvRes.status).toBe(200);
     expect(csvRes.headers.get("Content-Type")).toContain("text/csv");
-    expect(csvRes.headers.get("Content-Disposition")).toContain("patchwork-members-");
+    expect(csvRes.headers.get("Content-Disposition")).toContain("oddbrick-tickets-members-");
     expect(csvRes.headers.get("Cache-Control")).toBe("no-store");
 
     const csvBuffer = Buffer.from(await csvRes.arrayBuffer());
@@ -535,10 +535,10 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     expect(csvText).not.toContain("Teams");
     expect(csvText).not.toContain("Role Notes");
     // CSV Lead changed password -> "Changed by user"
-    expect(csvText).toContain("CSV Lead,csv-lead@patchwork.dev,member,,Changed by user");
+    expect(csvText).toContain("CSV Lead,csv-lead@oddbrick.dev,member,,Changed by user");
     // CSV Member still has their temporary system password
-    expect(csvText).toContain("CSV Member,csv-member@patchwork.dev,member,");
-    expect(csvText).not.toContain("CSV Member,csv-member@patchwork.dev,member,,Changed by user");
+    expect(csvText).toContain("CSV Member,csv-member@oddbrick.dev,member,");
+    expect(csvText).not.toContain("CSV Member,csv-member@oddbrick.dev,member,,Changed by user");
 
     // Non-admin request to CSV download is forbidden
     const nonAdminCsvReq = new NextRequest("http://localhost:3000/api/setup/csv", {
@@ -634,24 +634,24 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
 
   it("handles auth lifecycle: register, login, wrong password rejection, CSRF, session expiry, and logout", async () => {
     const reg = await registerUser({
-      email: "auth-admin@patchwork.dev",
+      email: "auth-admin@oddbrick.dev",
       password: "CorrectHorseBatteryStaple!",
       name: "Auth Admin",
     });
-    expect(reg.user.email).toBe("auth-admin@patchwork.dev");
+    expect(reg.user.email).toBe("auth-admin@oddbrick.dev");
     expect(reg.session.id).toBeTruthy();
 
     // Wrong password rejected
     await expect(
       loginUser({
-        email: "auth-admin@patchwork.dev",
+        email: "auth-admin@oddbrick.dev",
         password: "WrongPassword123!",
       })
     ).rejects.toThrow(/Invalid email or password/);
 
     // Valid login succeeds
     const loggedIn = await loginUser({
-      email: "auth-admin@patchwork.dev",
+      email: "auth-admin@oddbrick.dev",
       password: "CorrectHorseBatteryStaple!",
     });
     expect(loggedIn.user.id).toBe(reg.user.id);
@@ -666,7 +666,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
 
     // Session expiry enforcement
     const shortSession = await loginUser({
-      email: "auth-admin@patchwork.dev",
+      email: "auth-admin@oddbrick.dev",
       password: "CorrectHorseBatteryStaple!",
       ttlMs: -5000, // already expired
     });
@@ -682,35 +682,35 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
   it("enforces RBAC for admin, team lead, member, viewer, and outsiders across hierarchy & tickets", async () => {
     const admin = (
       await registerUser({
-        email: "org-admin@patchwork.dev",
+        email: "org-admin@oddbrick.dev",
         password: "Password123!",
         name: "Org Admin",
       })
     ).user;
     const lead = (
       await registerUser({
-        email: "team-lead@patchwork.dev",
+        email: "team-lead@oddbrick.dev",
         password: "Password123!",
         name: "Team Lead",
       })
     ).user;
     const member = (
       await registerUser({
-        email: "team-member@patchwork.dev",
+        email: "team-member@oddbrick.dev",
         password: "Password123!",
         name: "Team Member",
       })
     ).user;
     const viewer = (
       await registerUser({
-        email: "team-viewer@patchwork.dev",
+        email: "team-viewer@oddbrick.dev",
         password: "Password123!",
         name: "Team Viewer",
       })
     ).user;
     const outsider = (
       await registerUser({
-        email: "outsider@patchwork.dev",
+        email: "outsider@oddbrick.dev",
         password: "Password123!",
         name: "Outsider",
       })
@@ -744,51 +744,51 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     // 1. Org Admin directly provisions an admin, lead, member, and viewer with Name, Email, Password, Role
     await addTeamMember(admin.id, team.id, {
       name: "Provisioned Co-Admin",
-      email: "provisioned-admin@patchwork.dev",
+      email: "provisioned-admin@oddbrick.dev",
       password: "Password123!",
       role: "admin",
     });
     const coAdminLogin = await loginUser({
-      email: "provisioned-admin@patchwork.dev",
+      email: "provisioned-admin@oddbrick.dev",
       password: "Password123!",
     });
     expect(coAdminLogin.user.name).toBe("Provisioned Co-Admin");
 
     await addOrgMember(admin.id, org.id, {
       name: "Direct Org Member",
-      email: "direct-org-member@patchwork.dev",
+      email: "direct-org-member@oddbrick.dev",
       password: "Password123!",
       role: "member",
     });
     const orgMemberRows = await listOrgMembers(admin.id, org.id);
     expect(
       orgMemberRows.some(
-        (m) => m.email === "provisioned-admin@patchwork.dev" && m.role === "admin"
+        (m) => m.email === "provisioned-admin@oddbrick.dev" && m.role === "admin"
       )
     ).toBe(true);
 
     // 2. Team Lead directly provisions lead, member, and viewer accounts in their team
     await addTeamMember(lead.id, team.id, {
       name: "Provisioned Lead",
-      email: "provisioned-lead@patchwork.dev",
+      email: "provisioned-lead@oddbrick.dev",
       password: "Password123!",
       role: "lead",
     });
     await addTeamMember(lead.id, team.id, {
       name: "Provisioned Member",
-      email: "provisioned-member@patchwork.dev",
+      email: "provisioned-member@oddbrick.dev",
       password: "Password123!",
       role: "member",
     });
     await addTeamMember(lead.id, team.id, {
       name: "Provisioned Viewer",
-      email: "provisioned-viewer@patchwork.dev",
+      email: "provisioned-viewer@oddbrick.dev",
       password: "Password123!",
       role: "viewer",
     });
 
     const provMemberLogin = await loginUser({
-      email: "provisioned-member@patchwork.dev",
+      email: "provisioned-member@oddbrick.dev",
       password: "Password123!",
     });
     expect(provMemberLogin.user.name).toBe("Provisioned Member");
@@ -797,7 +797,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       addTeamMember(lead.id, team.id, {
         name: "Unauthorized Admin",
-        email: "unauth-admin@patchwork.dev",
+        email: "unauth-admin@oddbrick.dev",
         password: "Password123!",
         role: "admin",
       })
@@ -807,7 +807,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
     await expect(
       addTeamMember(member.id, team.id, {
         name: "Illegal Account",
-        email: "illegal@patchwork.dev",
+        email: "illegal@oddbrick.dev",
         password: "Password123!",
         role: "viewer",
       })
@@ -821,16 +821,16 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
 
     const roster = await listTeamMembers(viewer.id, team.id);
     expect(
-      roster.find((r) => r.email === "provisioned-admin@patchwork.dev")?.role
+      roster.find((r) => r.email === "provisioned-admin@oddbrick.dev")?.role
     ).toBe("admin");
     expect(
-      roster.find((r) => r.email === "provisioned-lead@patchwork.dev")?.role
+      roster.find((r) => r.email === "provisioned-lead@oddbrick.dev")?.role
     ).toBe("lead");
     expect(
-      roster.find((r) => r.email === "provisioned-member@patchwork.dev")?.role
+      roster.find((r) => r.email === "provisioned-member@oddbrick.dev")?.role
     ).toBe("member");
     expect(
-      roster.find((r) => r.email === "provisioned-viewer@patchwork.dev")?.role
+      roster.find((r) => r.email === "provisioned-viewer@oddbrick.dev")?.role
     ).toBe("viewer");
 
     // Member and viewer cannot create project (requires lead or admin)
@@ -1009,7 +1009,7 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
   it("persists and reorders tickets across and within columns and records activity & comments", async () => {
     const admin = (
       await registerUser({
-        email: "kanban@patchwork.dev",
+        email: "kanban@oddbrick.dev",
         password: "Password123!",
         name: "Kanban Engineer",
       })
@@ -1119,14 +1119,14 @@ describe("Patchwork Integration Suite (PostgreSQL + MinIO + LISTEN/NOTIFY)", () 
   it("uploads attachments to MinIO, enforces size/type limits, downloads via presigned URL, attaches GitHub/GitLab links, and indexes FTS with RBAC scoping", async () => {
     const admin = (
       await registerUser({
-        email: "search-owner@patchwork.dev",
+        email: "search-owner@oddbrick.dev",
         password: "Password123!",
         name: "Search Owner",
       })
     ).user;
     const otherUser = (
       await registerUser({
-        email: "other-org@patchwork.dev",
+        email: "other-org@oddbrick.dev",
         password: "Password123!",
         name: "Other Org User",
       })
@@ -1211,18 +1211,18 @@ startxref
 
     // Attach GitHub PR and GitLab MR links
     const ghLink = await addTicketLink(admin.id, ticket.id, {
-      url: "https://github.com/acme/patchwork/pull/108",
+      url: "https://github.com/acme/oddbrick-tickets/pull/108",
     });
     expect(ghLink.provider).toBe("github");
     expect(ghLink.kind).toBe("pr");
-    expect(ghLink.externalRef).toBe("acme/patchwork#108");
+    expect(ghLink.externalRef).toBe("acme/oddbrick-tickets#108");
 
     const glLink = await addTicketLink(admin.id, ticket.id, {
-      url: "https://gitlab.com/acme/patchwork/-/merge_requests/55",
+      url: "https://gitlab.com/acme/oddbrick-tickets/-/merge_requests/55",
     });
     expect(glLink.provider).toBe("gitlab");
     expect(glLink.kind).toBe("mr");
-    expect(glLink.externalRef).toBe("acme/patchwork!55");
+    expect(glLink.externalRef).toBe("acme/oddbrick-tickets!55");
 
     const fullAfterLinks = await getTicketFullDetails(admin.id, ticket.id);
     expect(fullAfterLinks.links.length).toBe(2);
@@ -1275,7 +1275,7 @@ startxref
   it("delivers real-time ticket move events over PostgreSQL LISTEN/NOTIFY", async () => {
     const admin = (
       await registerUser({
-        email: "realtime@patchwork.dev",
+        email: "realtime@oddbrick.dev",
         password: "Password123!",
         name: "Realtime Tester",
       })
@@ -1358,7 +1358,7 @@ startxref
 
     // Change 2: Static verification of SSE status pill removal and inline notice
     const appSource = fs.readFileSync(
-      path.join(process.cwd(), "src/components/PatchworkApp.tsx"),
+      path.join(process.cwd(), "src/components/TicketsApp.tsx"),
       "utf8"
     );
     expect(appSource).not.toContain('data-testid="sse-status"');
@@ -1367,13 +1367,13 @@ startxref
   });
 
   it("executes CLI installer end-to-end: --check, --non-interactive fresh install, state detection (fresh/partial/complete), non-destructive repair, .env backup, and destructive reset", async () => {
-    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "patchwork-cli-test-"));
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oddbrick-cli-test-"));
     const tmpEnvPath = path.join(tmpRoot, ".env");
     const tmpMinioDataDir = path.join(tmpRoot, ".minio-data");
     const tmpLogsDir = path.join(tmpRoot, "logs");
     const tmpBackupsDir = path.join(tmpRoot, "backups");
-    const cliDbName = "patchwork_cli_test";
-    const cliBucket = `patchwork-cli-${Date.now()}`;
+    const cliDbName = "oddbrick_cli_test";
+    const cliBucket = `oddbrick-cli-${Date.now()}`;
 
     // Symlink/copy ./bin/minio(.exe) so checkMinioBinary(tmpRoot) finds it
     const { binPath } = await import("../scripts/lib/platform.mjs");
@@ -1439,7 +1439,7 @@ startxref
       expect(fs.existsSync(tmpLogsDir)).toBe(false);
 
       // 2. Fresh install prints NO status table, supports --no-start, writes encrypted token,
-      // and Fix 4: default install does NOT create patchwork_test, never shows the test DB prompt, and never writes .env.test or TEST_DATABASE_URL
+      // and Fix 4: default install does NOT create oddbrick_test, never shows the test DB prompt, and never writes .env.test or TEST_DATABASE_URL
       const installChunks: string[] = [];
       const installOutStream = new PassThrough();
       installOutStream.on("data", (c) => installChunks.push(c.toString("utf8")));
@@ -1457,14 +1457,14 @@ startxref
       const installStdout = installChunks.join("");
       // Fix 1 check: Fresh install never prints "Detected Install State" table
       expect(installStdout).not.toContain("Detected Install State:");
-      // Fix 4 check: Default install never mentions or prompts for patchwork_test
-      expect(installStdout).not.toContain("patchwork_test");
+      // Fix 4 check: Default install never mentions or prompts for oddbrick_test
+      expect(installStdout).not.toContain("oddbrick_test");
       expect(installStdout).not.toContain("Set up a development environment");
 
       const envContent1 = fs.readFileSync(tmpEnvPath, "utf8");
       expect(envContent1).toContain(`DATABASE_URL=postgres://postgres:postgres@localhost:5432/${cliDbName}`);
       expect(envContent1).not.toContain("TEST_DATABASE_URL");
-      expect(envContent1).not.toContain("patchwork_test");
+      expect(envContent1).not.toContain("oddbrick_test");
       expect(envContent1).toContain("TOKEN_ENCRYPTION_KEY=");
       const keyMatch1 = envContent1.match(/TOKEN_ENCRYPTION_KEY=([0-9a-fA-F]{64})/);
       expect(keyMatch1).toBeTruthy();
@@ -1866,7 +1866,7 @@ startxref
       // Reset on non-dev install must not create .env.test
       expect(fs.existsSync(path.join(tmpRoot, ".env.test"))).toBe(false);
 
-      // 6b. Fix 4: Running with --dev creates patchwork_test and writes .env.test, while keeping production .env clean
+      // 6b. Fix 4: Running with --dev creates oddbrick_test and writes .env.test, while keeping production .env clean
       fs.unlinkSync(tmpEnvPath);
       await pool.query(
         `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()`,
@@ -1880,15 +1880,15 @@ startxref
         { outputStream: devInstallOut }
       );
       expect(devInstallRes.testDbCreated).toBe(true);
-      expect(devInstallRes.testDatabaseUrl).toContain("/patchwork_test");
+      expect(devInstallRes.testDatabaseUrl).toContain("/oddbrick_test");
       const tmpEnvTestPath = path.join(tmpRoot, ".env.test");
       expect(fs.existsSync(tmpEnvTestPath)).toBe(true);
       expect(fs.readFileSync(tmpEnvTestPath, "utf8")).toContain(
-        "DATABASE_URL=postgres://postgres:postgres@localhost:5432/patchwork_test"
+        "DATABASE_URL=postgres://postgres:postgres@localhost:5432/oddbrick_test"
       );
       const prodEnvAfterDev = fs.readFileSync(tmpEnvPath, "utf8");
       expect(prodEnvAfterDev).not.toContain("TEST_DATABASE_URL");
-      expect(prodEnvAfterDev).not.toContain("patchwork_test");
+      expect(prodEnvAfterDev).not.toContain("oddbrick_test");
 
       // 7. Fix 3: Automatic server start, port-in-use fallback + .env update, health check, and clean stop via `npm run stop`
       const occupiedPort = 3145;
@@ -1923,7 +1923,7 @@ startxref
         const activePort = autoStartRes.server!.port;
         const startOutputText = startChunks.join("");
         expect(startOutputText).toContain(
-          `✔ Patchwork is running → http://localhost:${activePort}/setup`
+          `✔ Tickets by Oddbrick is running → http://localhost:${activePort}/setup`
         );
 
         // Verify .env was updated with the new free port
@@ -1937,7 +1937,7 @@ startxref
         );
         expect(healthCheck.status).toBe(200);
 
-        // Stop the background server via .patchwork.pid (`npm run stop` helper)
+        // Stop the background server via .oddbrick-tickets.pid (`npm run stop` helper)
         const stopRes = stopServerFromPidFile(tmpRoot);
         expect(stopRes.stopped).toBe(true);
       } finally {
@@ -2091,7 +2091,7 @@ startxref
       expect(idxCheck.rowCount).toBeGreaterThanOrEqual(1);
 
       // Attempting to insert duplicate lower(email) directly must fail with Postgres code 23505
-      const testEmail = `case-unique-${Date.now()}@patchwork.dev`;
+      const testEmail = `case-unique-${Date.now()}@oddbrick.dev`;
       await dbClient.query(
         `INSERT INTO users (email, name, password_hash) VALUES ($1, $2, $3)`,
         [testEmail, "User One", "hash1"]
@@ -2163,7 +2163,7 @@ startxref
     await pool.query(`DELETE FROM users`);
     await pool.query(`DELETE FROM setup_token`);
 
-    const adminUniqEmail = `lead-${Date.now()}@patchwork.dev`;
+    const adminUniqEmail = `lead-${Date.now()}@oddbrick.dev`;
     const adminSetupToken = await provisionSetupTokenInDb();
 
     const step1 = await runSetupStep1Admin(null, {
@@ -2207,7 +2207,7 @@ startxref
     expect(adminCollisionErr!.message).toContain("This email is already used by Founder Admin.");
 
     // Attempt Step 4 with intra-draft duplicate emails -> must be rejected
-    const workerEmail = `worker-${Date.now()}@patchwork.dev`;
+    const workerEmail = `worker-${Date.now()}@oddbrick.dev`;
     let intraDraftDupErr: (Error & { message: string }) | null = null;
     try {
       await runSetupStep4Employees(adminId, {
@@ -2242,7 +2242,7 @@ startxref
     expect(bodyAdminCheck.message).toContain("This email is already used by Founder Admin.");
 
     // Validation check endpoint for new unused email -> available: true
-    const freshEmail = `unused-${Date.now()}@patchwork.dev`;
+    const freshEmail = `unused-${Date.now()}@oddbrick.dev`;
     const reqFreshCheck = new NextRequest(
       `http://localhost/api/setup/validate-email?email=${encodeURIComponent(freshEmail)}`
     );
@@ -2295,8 +2295,8 @@ startxref
 
     // 5. CSV Import: detects intra-file duplicates & existing user duplicates, imports valid rows, returns skipped report
     const existingDbUserEmail = workerEmail;
-    const csvFreshEmail = `csv-ok-${Date.now()}@patchwork.dev`;
-    const csvIntraDup = `csv-dup-${Date.now()}@patchwork.dev`;
+    const csvFreshEmail = `csv-ok-${Date.now()}@oddbrick.dev`;
+    const csvIntraDup = `csv-dup-${Date.now()}@oddbrick.dev`;
 
     const csvData = [
       "name,email,role,team",

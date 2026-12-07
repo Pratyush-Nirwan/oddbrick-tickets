@@ -1,6 +1,6 @@
-# Contributing to Patchwork
+# Contributing to Tickets by Oddbrick
 
-Thank you for contributing to Patchwork.
+Thank you for contributing to Tickets by Oddbrick.
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ npm run build
 
 ## Documentation & Changelog Rules
 
-- The public website and documentation live in `website/` as a standalone package (`@patchwork/website`). Run `npm run docs:export` after changing commands, settings, env vars, permissions, schema, installer flags, or version.
+- The public website and documentation live in `website/` as a standalone package (`@oddbrick/tickets-website`). Run `npm run docs:export` after changing commands, settings, env vars, permissions, schema, installer flags, or version.
 - Every user-visible change must update the matching page in `website/src/content/docs/documentation/`, run `npm run docs:generate`, and add one entry under `## [Unreleased]` in `CHANGELOG.md` starting with a bold scope tag from `website/src/data/changelog-scopes.yaml` (plain language, under 140 characters, `[docs](/path/)` link when useful; `**Breaking:**` entries repeated in `### Upgrade notes`). Verify with `npm run changelog:check`. See [Writing Changelog Entries](website/src/content/docs/documentation/development/writing-changelog-entries.mdx).
 - Never hardcode version strings; read them from `src/lib/version.ts` or `scripts/lib/version.mjs` and display as `v` + SemVer (for example `v0.7.0-beta`).
 - To prepare a release bump, run `npm run release:prepare -- <version>` (updates `package.json`, `docs-site/package.json`, lockfiles, `README.md` badge, and `CHANGELOG.md`, runs `version:check`/`docs:check`, and prints the git commands without running git). Verify anytime with `npm run version:check`.

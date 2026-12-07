@@ -212,7 +212,7 @@ export function TicketDependenciesSubtasks({
   const completedCount = subtasks.filter((s) => s.completed).length;
 
   return (
-    <div className="space-y-4 border-t border-[var(--pw-border)] pt-4">
+    <div className="space-y-4 border-t border-[var(--ob-border)] pt-4">
       {error && (
         <div className="rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
           <span>{error}</span>
@@ -230,7 +230,7 @@ export function TicketDependenciesSubtasks({
         isLoading={loading}
         hasData={!loading || Boolean(error)}
         skeleton={
-          <Surface variant="card" className="space-y-2 rounded border border-[var(--pw-border)] p-3" aria-hidden="true">
+          <Surface variant="card" className="space-y-2 rounded border border-[var(--ob-border)] p-3" aria-hidden="true">
             <Skeleton className="h-3.5 w-32" />
             <Skeleton className="h-6 w-full" />
             <Skeleton className="h-6 w-full" />
@@ -240,17 +240,17 @@ export function TicketDependenciesSubtasks({
         {/* Checklist Subtasks */}
         <div className="space-y-2" data-testid="ticket-subtasks-section">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--pw-ink)]">
-              <CheckSquare className="h-3.5 w-3.5 text-[var(--pw-ink-secondary)]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ob-ink)]">
+              <CheckSquare className="h-3.5 w-3.5 text-[var(--ob-ink-secondary)]" />
               Subtasks
             </span>
-            <span className="font-mono text-[11px] tabular-nums text-[var(--pw-ink-secondary)]">
+            <span className="font-mono text-[11px] tabular-nums text-[var(--ob-ink-secondary)]">
               {completedCount}/{subtasks.length}
             </span>
           </div>
 
           {subtasks.length === 0 ? (
-            <p className="text-[11px] text-[var(--pw-ink-tertiary)]">
+            <p className="text-[11px] text-[var(--ob-ink-tertiary)]">
               No checklist subtasks yet.
             </p>
           ) : (
@@ -258,7 +258,7 @@ export function TicketDependenciesSubtasks({
               {subtasks.map((sub, idx) => (
                 <div
                   key={sub.id}
-                  className="flex items-center justify-between gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
                 >
                   <label className="flex flex-1 items-center gap-2 min-w-0 cursor-pointer">
                     <input
@@ -270,8 +270,8 @@ export function TicketDependenciesSubtasks({
                     <span
                       className={`truncate ${
                         sub.completed
-                          ? "line-through text-[var(--pw-ink-tertiary)]"
-                          : "text-[var(--pw-ink)]"
+                          ? "line-through text-[var(--ob-ink-tertiary)]"
+                          : "text-[var(--ob-ink)]"
                       }`}
                     >
                       {sub.title}
@@ -284,7 +284,7 @@ export function TicketDependenciesSubtasks({
                         disabled={idx === 0}
                         onClick={() => handleMoveSubtask(idx, -1)}
                         aria-label="Move subtask up"
-                        className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-[var(--pw-ink)] disabled:opacity-30"
+                        className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-[var(--ob-ink)] disabled:opacity-30"
                       >
                         <ArrowUp className="h-3 w-3" />
                       </button>
@@ -293,7 +293,7 @@ export function TicketDependenciesSubtasks({
                         disabled={idx === subtasks.length - 1}
                         onClick={() => handleMoveSubtask(idx, 1)}
                         aria-label="Move subtask down"
-                        className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-[var(--pw-ink)] disabled:opacity-30"
+                        className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-[var(--ob-ink)] disabled:opacity-30"
                       >
                         <ArrowDown className="h-3 w-3" />
                       </button>
@@ -302,7 +302,7 @@ export function TicketDependenciesSubtasks({
                         disabled={subtaskBusy}
                         onClick={() => handleDeleteSubtask(sub.id)}
                         aria-label="Delete subtask"
-                        className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                        className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
@@ -321,13 +321,13 @@ export function TicketDependenciesSubtasks({
                 onChange={(e) => setNewSubtaskTitle(e.target.value)}
                 placeholder="Add subtask..."
                 data-testid="add-subtask-input"
-                className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 text-xs text-[var(--pw-ink)]"
+                className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 text-xs text-[var(--ob-ink)]"
               />
               <button
                 type="submit"
                 disabled={subtaskBusy || !newSubtaskTitle.trim()}
                 data-testid="add-subtask-btn"
-                className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] disabled:opacity-40"
               >
                 <Plus className="h-3 w-3" />
                 Add
@@ -337,9 +337,9 @@ export function TicketDependenciesSubtasks({
         </div>
 
         {/* Dependencies */}
-        <div className="space-y-2 border-t border-[var(--pw-border)] pt-3" data-testid="ticket-dependencies-section">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--pw-ink)]">
-            <GitBranch className="h-3.5 w-3.5 text-[var(--pw-ink-secondary)]" />
+        <div className="space-y-2 border-t border-[var(--ob-border)] pt-3" data-testid="ticket-dependencies-section">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ob-ink)]">
+            <GitBranch className="h-3.5 w-3.5 text-[var(--ob-ink-secondary)]" />
             Dependencies
           </div>
 
@@ -350,20 +350,20 @@ export function TicketDependenciesSubtasks({
           )}
 
           {blockedBy.length === 0 && blocks.length === 0 ? (
-            <p className="text-[11px] text-[var(--pw-ink-tertiary)]">
+            <p className="text-[11px] text-[var(--ob-ink-tertiary)]">
               No blocking or blocked-by relations.
             </p>
           ) : (
             <div className="space-y-2">
               {blockedBy.length > 0 && (
                 <div className="space-y-1">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-tertiary)]">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-tertiary)]">
                     Blocked by
                   </div>
                   {blockedBy.map((d) => (
                     <div
                       key={d.dependencyId}
-                      className="flex items-center justify-between gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
@@ -372,17 +372,17 @@ export function TicketDependenciesSubtasks({
                           }`}
                           title={d.columnName}
                         />
-                        <span className="font-mono font-semibold text-[var(--pw-accent)] shrink-0">
+                        <span className="font-mono font-semibold text-[var(--ob-accent)] shrink-0">
                           {d.key}
                         </span>
-                        <span className="truncate text-[var(--pw-ink)]">{d.title}</span>
+                        <span className="truncate text-[var(--ob-ink)]">{d.title}</span>
                       </div>
                       {canMutate && (
                         <button
                           type="button"
                           onClick={() => handleRemoveDependency(d.dependencyId)}
                           aria-label={`Remove ${d.key}`}
-                          className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                          className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -394,26 +394,26 @@ export function TicketDependenciesSubtasks({
 
               {blocks.length > 0 && (
                 <div className="space-y-1">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-tertiary)]">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-tertiary)]">
                     Blocks
                   </div>
                   {blocks.map((d) => (
                     <div
                       key={d.dependencyId}
-                      className="flex items-center justify-between gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono font-semibold text-[var(--pw-accent)] shrink-0">
+                        <span className="font-mono font-semibold text-[var(--ob-accent)] shrink-0">
                           {d.key}
                         </span>
-                        <span className="truncate text-[var(--pw-ink)]">{d.title}</span>
+                        <span className="truncate text-[var(--ob-ink)]">{d.title}</span>
                       </div>
                       {canMutate && (
                         <button
                           type="button"
                           onClick={() => handleRemoveDependency(d.dependencyId)}
                           aria-label={`Remove ${d.key}`}
-                          className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                          className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -433,7 +433,7 @@ export function TicketDependenciesSubtasks({
                   setDepDirection(e.target.value === "blocks" ? "blocks" : "blocked_by")
                 }
                 aria-label="Dependency relation"
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
               >
                 <option value="blocked_by">Blocked by</option>
                 <option value="blocks">Blocks</option>
@@ -444,13 +444,13 @@ export function TicketDependenciesSubtasks({
                 onChange={(e) => setDepKey(e.target.value)}
                 placeholder="Ticket key (e.g. CORE-12)"
                 data-testid="add-dependency-input"
-                className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 text-xs text-[var(--pw-ink)]"
+                className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 text-xs text-[var(--ob-ink)]"
               />
               <button
                 type="submit"
                 disabled={depBusy || !depKey.trim()}
                 data-testid="add-dependency-btn"
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] disabled:opacity-40"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] disabled:opacity-40"
               >
                 Link
               </button>

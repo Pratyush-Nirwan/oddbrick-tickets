@@ -1,5 +1,5 @@
-import { PatchworkApp } from "@/components/PatchworkApp";
+import { TicketsApp } from "@/components/TicketsApp";
 
 export default function OrgAnalyticsPage() {
-  return <PatchworkApp initialSection="org-analytics" />;
+  return <TicketsApp initialSection="org-analytics" />;
 }

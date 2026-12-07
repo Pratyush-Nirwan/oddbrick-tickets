@@ -7,7 +7,7 @@ entries:
     justification: In-button RefreshCw animate-spin icon for user-initiated index rebuild action.
     review: Review before v1.0.0 release.
 
-  - file: src/components/PatchworkApp.tsx
+  - file: src/components/TicketsApp.tsx
     rule: loading-text
     justification: In-button user-initiated pending labels (Authenticating..., Updating..., Uploading...).
     review: Review before v1.0.0 release.

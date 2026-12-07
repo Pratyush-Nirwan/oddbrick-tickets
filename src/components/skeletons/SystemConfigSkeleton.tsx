@@ -19,11 +19,11 @@ export function SystemSectionSkeleton({
           <Skeleton className="h-5 w-44" />
           <Skeleton className="h-8 w-28" />
         </div>
-        <Surface variant="surface" className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] overflow-hidden">
+        <Surface variant="surface" className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] overflow-hidden">
           {[0, 1, 2, 3, 4].map((row) => (
             <div
               key={row}
-              className="flex items-center justify-between border-b border-[var(--pw-border)] px-4 py-3 last:border-b-0"
+              className="flex items-center justify-between border-b border-[var(--ob-border)] px-4 py-3 last:border-b-0"
             >
               <div className="flex items-center gap-3">
                 <SkeletonCircle size={28} />
@@ -49,7 +49,7 @@ export function SystemSectionSkeleton({
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-3 w-72" />
       </div>
-      <Surface variant="surface" className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+      <Surface variant="surface" className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
         <SkeletonText lines={3} lineHeightClass="h-3" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <Skeleton className="h-16 w-full" />
@@ -71,13 +71,13 @@ export function SystemConfigSkeleton({ variant = "full" }: SystemConfigSkeletonP
       data-testid="system-config-skeleton"
       aria-label="Loading system configuration"
       aria-busy="true"
-      className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--pw-bg)] text-[var(--pw-ink)]"
+      className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--ob-bg)] text-[var(--ob-ink)]"
     >
       <Surface
         as="header"
         variant="surface"
         aria-hidden="true"
-        className="flex h-12 shrink-0 items-center justify-between border-b border-[var(--pw-border)] bg-[var(--pw-surface)] px-4"
+        className="flex h-12 shrink-0 items-center justify-between border-b border-[var(--ob-border)] bg-[var(--ob-surface)] px-4"
       >
         <div className="flex items-center gap-2.5">
           <Skeleton className="h-7 w-7" />
@@ -91,7 +91,7 @@ export function SystemConfigSkeleton({ variant = "full" }: SystemConfigSkeletonP
           as="aside"
           variant="surface"
           aria-hidden="true"
-          className="hidden md:flex w-60 shrink-0 flex-col gap-1.5 border-r border-[var(--pw-border)] bg-[var(--pw-surface)] p-3"
+          className="hidden md:flex w-60 shrink-0 flex-col gap-1.5 border-r border-[var(--ob-border)] bg-[var(--ob-surface)] p-3"
         >
           {Array.from({ length: 9 }).map((_, idx) => (
             <Skeleton key={idx} className="h-8 w-full" />

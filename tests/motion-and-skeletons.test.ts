@@ -37,23 +37,23 @@ const ROOT = process.cwd();
 describe("Motion tokens & CSS constraints", () => {
   it("defines all required motion tokens in globals.css and src/lib/motion.ts", () => {
     const css = fs.readFileSync(path.join(ROOT, "src/app/globals.css"), "utf8");
-    expect(css).toContain("--pw-dur-instant: 0ms");
-    expect(css).toContain("--pw-dur-fast: 120ms");
-    expect(css).toContain("--pw-dur-base: 180ms");
-    expect(css).toContain("--pw-dur-slow: 260ms");
-    expect(css).toContain("--pw-dur-page: 320ms");
-    expect(css).toContain("--pw-ease-out:");
-    expect(css).toContain("--pw-ease-in:");
-    expect(css).toContain("--pw-ease-in-out:");
-    expect(css).toContain("--pw-dist-xs: 4px");
-    expect(css).toContain("--pw-dist-sm: 8px");
-    expect(css).toContain("--pw-dist-md: 16px");
-    expect(css).toContain("--pw-stagger-step: 24ms");
+    expect(css).toContain("--ob-dur-instant: 0ms");
+    expect(css).toContain("--ob-dur-fast: 120ms");
+    expect(css).toContain("--ob-dur-base: 180ms");
+    expect(css).toContain("--ob-dur-slow: 260ms");
+    expect(css).toContain("--ob-dur-page: 320ms");
+    expect(css).toContain("--ob-ease-out:");
+    expect(css).toContain("--ob-ease-in:");
+    expect(css).toContain("--ob-ease-in-out:");
+    expect(css).toContain("--ob-dist-xs: 4px");
+    expect(css).toContain("--ob-dist-sm: 8px");
+    expect(css).toContain("--ob-dist-md: 16px");
+    expect(css).toContain("--ob-stagger-step: 24ms");
     expect(css).toContain("scrollbar-gutter: stable");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain('[data-reduce-motion="true"]');
     expect(css).toContain('[data-test-animations="off"]');
-    expect(css).toContain(".pw-tab-hidden");
+    expect(css).toContain(".ob-tab-hidden");
 
     expect(MOTION_DURATIONS).toEqual({
       instant: 0,
@@ -78,8 +78,8 @@ describe("Motion tokens & CSS constraints", () => {
 
   it("includes pre-paint theme & reduce-motion script in layout.tsx wrapped in try/catch", () => {
     const layout = fs.readFileSync(path.join(ROOT, "src/app/layout.tsx"), "utf8");
-    expect(layout).toContain("patchwork_theme");
-    expect(layout).toContain("patchwork_reduce_motion");
+    expect(layout).toContain("oddbrick_theme");
+    expect(layout).toContain("oddbrick_reduce_motion");
     expect(layout).toContain("try{");
     expect(layout).toContain("catch(e)");
   });
@@ -133,7 +133,7 @@ describe("Skeleton & Motion Primitives", () => {
       )
     );
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain("pw-skeleton");
+    expect(html).toContain("ob-skeleton");
   });
 
   it("renders all domain skeletons cleanly", () => {
@@ -183,7 +183,7 @@ describe("Skeleton & Motion Primitives", () => {
     const collapseHtml = renderToStaticMarkup(
       React.createElement(Collapse, { open: true }, React.createElement("span", null, "Body"))
     );
-    expect(collapseHtml).toContain("pw-collapse");
+    expect(collapseHtml).toContain("ob-collapse");
     expect(collapseHtml).toContain('data-open="true"');
 
     expect(

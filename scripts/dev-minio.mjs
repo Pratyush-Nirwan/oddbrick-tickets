@@ -10,7 +10,7 @@ dotenv.config({ path: ".env.test" });
 const endpoint = process.env.S3_ENDPOINT || "http://127.0.0.1:9000";
 const accessKeyId = process.env.S3_ACCESS_KEY || "minioadmin";
 const secretAccessKey = process.env.S3_SECRET_KEY || "minioadmin";
-const bucket = process.env.S3_BUCKET || "patchwork-test";
+const bucket = process.env.S3_BUCKET || "oddbrick-tickets-test";
 
 async function isMinioRunning() {
   try {
@@ -83,7 +83,7 @@ async function main() {
   }
 
   await ensureBucket(bucket);
-  await ensureBucket("patchwork");
+  await ensureBucket("oddbrick-tickets");
   console.log(`MinIO ready at ${endpoint} with bucket '${bucket}'.`);
 }
 

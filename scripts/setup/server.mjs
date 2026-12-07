@@ -51,9 +51,9 @@ export async function waitForServerHealth(baseUrl, timeoutMs = 60000) {
 }
 
 export function stopServerFromPidFile(projectDir = process.cwd()) {
-  const pidPath = path.join(projectDir, ".patchwork.pid");
+  const pidPath = path.join(projectDir, ".oddbrick-tickets.pid");
   if (!fs.existsSync(pidPath)) {
-    return { stopped: false, reason: "No .patchwork.pid file found" };
+    return { stopped: false, reason: "No .oddbrick-tickets.pid file found" };
   }
   const rawPid = fs.readFileSync(pidPath, "utf8").trim();
   const pid = Number(rawPid);
@@ -126,11 +126,11 @@ export async function runBuildWithSpinner({
 
   const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
   let idx = 0;
-  outputStream.write(`${frames[0]} Building Patchwork production bundle...`);
+  outputStream.write(`${frames[0]} Building Tickets by Oddbrick production bundle...`);
   const timer = setInterval(() => {
     idx = (idx + 1) % frames.length;
     if (outputStream.isTTY) {
-      outputStream.write(`\r${frames[idx]} Building Patchwork production bundle...`);
+      outputStream.write(`\r${frames[idx]} Building Tickets by Oddbrick production bundle...`);
     }
   }, 120);
 
@@ -209,7 +209,7 @@ export async function startApplicationServer({
         skipIfAlreadyBuilt: skipBuildIfAlreadyBuilt,
         outputStream,
       });
-      const serviceSrc = path.join(appRootDir, "deploy", "patchwork.service");
+      const serviceSrc = path.join(appRootDir, "deploy", "oddbrick-tickets.service");
       const runSystemCmd = (cmd, args) => {
         if (sys.isRoot) {
           execFileSync(cmd, args, { stdio: "inherit", shell: false });
@@ -218,11 +218,11 @@ export async function startApplicationServer({
           execFileSync("sudo", [cmd, ...args], { stdio: "inherit", shell: false });
         }
       };
-      runSystemCmd("cp", [serviceSrc, "/etc/systemd/system/patchwork.service"]);
+      runSystemCmd("cp", [serviceSrc, "/etc/systemd/system/oddbrick-tickets.service"]);
       runSystemCmd("systemctl", ["daemon-reload"]);
-      runSystemCmd("systemctl", ["enable", "--now", "patchwork.service"]);
+      runSystemCmd("systemctl", ["enable", "--now", "oddbrick-tickets.service"]);
       const setupUrl = `http://localhost:${desiredPort}/setup`;
-      outputStream.write(`✔ Patchwork is running → ${setupUrl}\n`);
+      outputStream.write(`✔ Tickets by Oddbrick is running → ${setupUrl}\n`);
       return {
         started: true,
         mode: "systemd",
@@ -232,7 +232,7 @@ export async function startApplicationServer({
     }
   } else if (sys.isWindows && !devMode) {
     outputStream.write(
-      "ℹ Windows detected: systemd is Linux-only. Start Patchwork directly with `npm run start`.\n"
+      "ℹ Windows detected: systemd is Linux-only. Start Tickets by Oddbrick directly with `npm run start`.\n"
     );
   }
 
@@ -272,7 +272,7 @@ export async function startApplicationServer({
       ? [supervisorBin, ...(devMode ? ["--dev"] : [])]
       : [nextBin, subcommand, "-p", String(activePort)];
 
-  const serverLogPath = path.join(projectDir, ".patchwork-server.log");
+  const serverLogPath = path.join(projectDir, ".oddbrick-tickets-server.log");
   let logFd = null;
   if (nonInteractive) {
     logFd = fs.openSync(serverLogPath, "w");
@@ -328,7 +328,7 @@ export async function startApplicationServer({
     child.stderr.on("data", recordOutput);
   }
 
-  const pidPath = path.join(projectDir, ".patchwork.pid");
+  const pidPath = path.join(projectDir, ".oddbrick-tickets.pid");
   if (child.pid) {
     fs.writeFileSync(pidPath, `${child.pid}\n`, "utf8");
   }
@@ -361,7 +361,7 @@ export async function startApplicationServer({
     throw new Error(errMsg);
   }
 
-  outputStream.write(`✔ Patchwork is running → ${setupUrl}\n`);
+  outputStream.write(`✔ Tickets by Oddbrick is running → ${setupUrl}\n`);
 
   if (!noOpen && !nonInteractive) {
     openDefaultBrowser(setupUrl);
@@ -381,7 +381,7 @@ export async function startApplicationServer({
 
   // Foreground streaming mode: stream output below one-line status header until Ctrl+C
   outputStream.write(
-    `─── Patchwork server output (${subcommand} on port ${activePort}, press Ctrl+C to stop) ───\n`
+    `─── Tickets by Oddbrick server output (${subcommand} on port ${activePort}, press Ctrl+C to stop) ───\n`
   );
   streamingForeground = true;
 
@@ -396,7 +396,7 @@ export async function startApplicationServer({
           // Ignore
         }
       }
-      outputStream.write("\n✔ Patchwork server stopped.\n");
+      outputStream.write("\n✔ Tickets by Oddbrick server stopped.\n");
       resolve({
         started: true,
         stoppedCleanly: true,

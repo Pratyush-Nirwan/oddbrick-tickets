@@ -16,7 +16,7 @@ const Command = React.forwardRef<
   <CommandPrimitive
     ref={ref}
     className={cn(
-      "flex h-full w-full flex-col overflow-hidden rounded-lg bg-[var(--pw-surface)] text-[var(--pw-ink)]",
+      "flex h-full w-full flex-col overflow-hidden rounded-lg bg-[var(--ob-surface)] text-[var(--ob-ink)]",
       className
     )}
     {...props}
@@ -76,7 +76,7 @@ function CommandDialog({
               aria-modal="true"
               aria-label={ariaLabel}
               data-testid="command-palette"
-              className="w-full overflow-hidden rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)] shadow-[var(--pw-shadow)]"
+              className="w-full overflow-hidden rounded-xl border border-[var(--ob-border)] bg-[var(--ob-surface)] shadow-[var(--ob-shadow)]"
             >
               {children}
             </div>
@@ -271,10 +271,10 @@ const CommandInput = React.forwardRef<
 
   return (
     <div
-      className="flex items-center gap-2 border-b border-[var(--pw-border)] px-3.5 py-2.5"
+      className="flex items-center gap-2 border-b border-[var(--ob-border)] px-3.5 py-2.5"
       cmdk-input-wrapper=""
     >
-      <Search className="h-4 w-4 shrink-0 text-[var(--pw-ink-muted)]" />
+      <Search className="h-4 w-4 shrink-0 text-[var(--ob-ink-muted)]" />
       <div ref={boxRef} className="relative flex-1 min-w-0 overflow-hidden">
         {/* Hidden mirror elements for exact pixel width measurement */}
         <span
@@ -312,7 +312,7 @@ const CommandInput = React.forwardRef<
           onMouseUp={syncCaretState}
           onScroll={scheduleMeasure}
           className={cn(
-            "relative z-10 flex h-7 w-full bg-transparent text-sm text-[var(--pw-ink)] outline-none placeholder:text-[var(--pw-ink-muted)] disabled:cursor-not-allowed disabled:opacity-50",
+            "relative z-10 flex h-7 w-full bg-transparent text-sm text-[var(--ob-ink)] outline-none placeholder:text-[var(--ob-ink-muted)] disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
           {...props}
@@ -370,7 +370,7 @@ const CommandInput = React.forwardRef<
                 : undefined,
               maxWidth: availableGhostWidth !== undefined ? `${availableGhostWidth}px` : undefined,
             }}
-            className="pw-ghost-enter pointer-events-none absolute top-0 flex h-7 select-none items-center overflow-hidden whitespace-pre text-sm leading-7"
+            className="ob-ghost-enter pointer-events-none absolute top-0 flex h-7 select-none items-center overflow-hidden whitespace-pre text-sm leading-7"
           >
             <span className="inline-flex items-center gap-2 truncate">
               {ghost.needsLeadingSpace ? <span className="inline-block w-2" /> : null}
@@ -385,7 +385,7 @@ const CommandInput = React.forwardRef<
                             ? "border border-red-500/25 bg-red-500/15 text-red-700 dark:text-red-300"
                             : "border border-slate-500/25 bg-slate-500/15 text-slate-600 dark:text-slate-300"
                         )
-                      : "text-[var(--pw-ghost-active)]"
+                      : "text-[var(--ob-ghost-active)]"
                   }
                 >
                   {ghost.activeText}
@@ -413,7 +413,7 @@ const CommandInput = React.forwardRef<
               ) : ghost.remainingText ? (
                 <span
                   data-testid="command-ghost-rest"
-                  className="text-[var(--pw-ghost-rest)]"
+                  className="text-[var(--ob-ghost-rest)]"
                 >
                   {ghost.remainingText}
                 </span>
@@ -421,7 +421,7 @@ const CommandInput = React.forwardRef<
               {ghost.readyToRun && (
                 <span
                   data-testid="command-ghost-run"
-                  className="ml-0.5 inline-flex items-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1 py-0 font-mono text-[10px] leading-4 text-[var(--pw-ghost-rest)]"
+                  className="ml-0.5 inline-flex items-center rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1 py-0 font-mono text-[10px] leading-4 text-[var(--ob-ghost-rest)]"
                 >
                   ↵ Run
                 </span>
@@ -444,7 +444,7 @@ const CommandInput = React.forwardRef<
       {ghost?.showTabHint && (
         <kbd
           data-testid="command-tab-hint"
-          className="hidden sm:inline-flex shrink-0 items-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-ink-muted)]"
+          className="hidden sm:inline-flex shrink-0 items-center rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ob-ink-muted)]"
         >
           Tab
         </kbd>
@@ -455,7 +455,7 @@ const CommandInput = React.forwardRef<
           type="button"
           onClick={onClear}
           aria-label="Clear command input"
-          className="rounded p-1 text-[var(--pw-ink-muted)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+          className="rounded p-1 text-[var(--ob-ink-muted)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -487,7 +487,7 @@ const CommandEmpty = React.forwardRef<
   <CommandPrimitive.Empty
     ref={ref}
     className={cn(
-      "py-8 text-center text-xs text-[var(--pw-ink-secondary)]",
+      "py-8 text-center text-xs text-[var(--ob-ink-secondary)]",
       className
     )}
     {...props}
@@ -502,7 +502,7 @@ const CommandGroup = React.forwardRef<
   <CommandPrimitive.Group
     ref={ref}
     className={cn(
-      "overflow-hidden py-1 text-[var(--pw-ink)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-[var(--pw-ink-muted)]",
+      "overflow-hidden py-1 text-[var(--ob-ink)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-[var(--ob-ink-muted)]",
       className
     )}
     {...props}
@@ -516,7 +516,7 @@ const CommandSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-[var(--pw-border)]", className)}
+    className={cn("-mx-1 my-1 h-px bg-[var(--ob-border)]", className)}
     {...props}
   />
 ));
@@ -529,7 +529,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex min-h-[44px] sm:min-h-0 cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 py-2 text-xs outline-none transition-colors data-[disabled=true]:pointer-events-none data-[selected=true]:bg-[var(--pw-surface-hover)] data-[selected=true]:text-[var(--pw-ink)] data-[disabled=true]:opacity-50",
+      "relative flex min-h-[44px] sm:min-h-0 cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 py-2 text-xs outline-none transition-colors data-[disabled=true]:pointer-events-none data-[selected=true]:bg-[var(--ob-surface-hover)] data-[selected=true]:text-[var(--ob-ink)] data-[disabled=true]:opacity-50",
       className
     )}
     {...props}
@@ -544,7 +544,7 @@ function CommandShortcut({
   return (
     <span
       className={cn(
-        "ml-auto rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-ink-muted)]",
+        "ml-auto rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ob-ink-muted)]",
         className
       )}
       {...props}

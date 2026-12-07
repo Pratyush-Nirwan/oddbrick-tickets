@@ -114,7 +114,7 @@ export function DangerZoneSection({
           <AlertTriangle className="h-5 w-5" />
           <span>Danger Zone</span>
         </h2>
-        <p className="text-xs text-[var(--pw-ink-secondary)]">
+        <p className="text-xs text-[var(--ob-ink-secondary)]">
           Irreversible maintenance operations. Workspace setup wizard reset is explicitly prohibited.
         </p>
       </div>
@@ -122,28 +122,28 @@ export function DangerZoneSection({
       <div className="space-y-6 max-w-xl text-xs">
         {/* Operation 1: Archive old tickets */}
         <div className="rounded border border-red-500/30 bg-red-500/5 p-4 space-y-3">
-          <div className="font-semibold text-sm text-[var(--pw-ink)]">
+          <div className="font-semibold text-sm text-[var(--ob-ink)]">
             Archive all tickets older than N days
           </div>
-          <p className="text-[11px] text-[var(--pw-ink-secondary)]">
+          <p className="text-[11px] text-[var(--ob-ink-secondary)]">
             Permanently purges tickets created more than N days ago.
           </p>
 
           <div className="flex items-center gap-3">
-            <label className="text-[var(--pw-ink-secondary)]">Cutoff threshold (days):</label>
+            <label className="text-[var(--ob-ink-secondary)]">Cutoff threshold (days):</label>
             <input
               type="number"
               min={7}
               data-testid="archive-tickets-days-input"
               value={archiveDays}
               onChange={(e) => setArchiveDays(parseInt(e.target.value, 10))}
-              className="w-20 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1 text-xs"
+              className="w-20 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1 text-xs"
             />
             <button
               type="button"
               data-testid="preview-archive-tickets-btn"
               onClick={handlePreviewArchive}
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--pw-surface-muted)]"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--ob-surface-muted)]"
             >
               Preview Count
             </button>
@@ -162,7 +162,7 @@ export function DangerZoneSection({
                 Affected tickets: {archivePreview}
               </div>
               <div>
-                <label className="block text-[11px] text-[var(--pw-ink-secondary)] mb-1">
+                <label className="block text-[11px] text-[var(--ob-ink-secondary)] mb-1">
                   Type <code className="font-mono text-red-600">ARCHIVE TICKETS</code> to confirm:
                 </label>
                 <input
@@ -171,7 +171,7 @@ export function DangerZoneSection({
                   value={archiveConfirm}
                   onChange={(e) => setArchiveConfirm(e.target.value)}
                   placeholder="ARCHIVE TICKETS"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1.5 text-xs font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1.5 text-xs font-mono"
                 />
               </div>
               <HoldToConfirmButton
@@ -191,10 +191,10 @@ export function DangerZoneSection({
 
         {/* Operation 2: Delete all deactivated users */}
         <div className="rounded border border-red-500/30 bg-red-500/5 p-4 space-y-3">
-          <div className="font-semibold text-sm text-[var(--pw-ink)]">
+          <div className="font-semibold text-sm text-[var(--ob-ink)]">
             Delete all deactivated users
           </div>
-          <p className="text-[11px] text-[var(--pw-ink-secondary)]">
+          <p className="text-[11px] text-[var(--ob-ink-secondary)]">
             Permanently deletes all deactivated user accounts. Preserves ticket comments by attributing to &quot;Deleted User&quot;.
           </p>
 
@@ -202,7 +202,7 @@ export function DangerZoneSection({
             type="button"
             data-testid="preview-delete-deactivated-btn"
             onClick={handlePreviewDeactivated}
-            className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--pw-surface-muted)]"
+            className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--ob-surface-muted)]"
           >
             Preview Deactivated Users
           </button>
@@ -220,7 +220,7 @@ export function DangerZoneSection({
                 Deactivated users count: {deactivatedPreview.length}
               </div>
               {deactivatedPreview.length > 0 && (
-                <div className="max-h-24 overflow-y-auto font-mono text-[11px] rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2">
+                <div className="max-h-24 overflow-y-auto font-mono text-[11px] rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2">
                   {deactivatedPreview.map((u) => (
                     <div key={u.id}>
                       {u.name} ({u.email})
@@ -229,7 +229,7 @@ export function DangerZoneSection({
                 </div>
               )}
               <div>
-                <label className="block text-[11px] text-[var(--pw-ink-secondary)] mb-1">
+                <label className="block text-[11px] text-[var(--ob-ink-secondary)] mb-1">
                   Type <code className="font-mono text-red-600">DELETE DEACTIVATED</code> to confirm:
                 </label>
                 <input
@@ -238,7 +238,7 @@ export function DangerZoneSection({
                   value={deleteDeactivatedConfirm}
                   onChange={(e) => setDeleteDeactivatedConfirm(e.target.value)}
                   placeholder="DELETE DEACTIVATED"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1.5 text-xs font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1.5 text-xs font-mono"
                 />
               </div>
               <HoldToConfirmButton

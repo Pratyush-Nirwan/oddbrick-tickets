@@ -4,7 +4,7 @@
 
 1. **Trailing-space measurement gap (`3.84px`)**: In `src/components/ui/command.tsx`, `CommandInput` overlays `command-ghost-layer` at `left: textOffsetInView`. After typing `/new `, `mirrorEl` (`whitespace-pre`) measures `"/new "` where a single `14px` space is `~3.84px` wide, and `buildSlashGhostHint()` sets `needsLeadingSpace: false` when `hasTrailingSpace` is `true`. The first hint pill therefore starts `3.84px` after `/new`, below the `8px` minimum.
 2. **Disappearing hint pills**: `buildSlashGhostHint()` clears `activeSegment` as soon as the user starts typing an argument value, so typed text sits outside any pill while the hint disappears or floats separately.
-3. **Uncommitted format mismatch**: Old hint pills used red/slate colors distinct from `--pw-ghost-active` / `--pw-ghost-rest`, and `formatUsage()` used bare positional labels without the `label:` convention.
+3. **Uncommitted format mismatch**: Old hint pills used red/slate colors distinct from `--ob-ghost-active` / `--ob-ghost-rest`, and `formatUsage()` used bare positional labels without the `label:` convention.
 
 ## 2. Argument Types per Registered Command (`src/lib/commands/registry.ts`)
 
@@ -50,7 +50,7 @@ Rules:
 
 - **Native `<input>` per pill** inside a single field container (`role="group" aria-label="Command"`):
   - Keeps native IME composition, caret, selection, copy/paste, and spellcheck.
-  - Each pill renders non-editable `label:` text + single space + auto-sized `<input>` (via hidden `whitespace-pre` mirror `<span>`, `placeholder={spec.typeName}`), styled identically before, during, and after typing using the shared `--pw-ghost-*` / `--pw-surface-muted` / `--pw-border` tokens (adjusted in `src/app/globals.css` to meet WCAG AA `>= 4.5:1` in light and dark).
+  - Each pill renders non-editable `label:` text + single space + auto-sized `<input>` (via hidden `whitespace-pre` mirror `<span>`, `placeholder={spec.typeName}`), styled identically before, during, and after typing using the shared `--ob-ghost-*` / `--ob-surface-muted` / `--ob-border` tokens (adjusted in `src/app/globals.css` to meet WCAG AA `>= 4.5:1` in light and dark).
   - Horizontal padding `8px` (`px-2`), vertical padding keeping input row height unchanged, `8px` (`gap-2`) between command text and first pill and between pills, and `12px` (`ml-3`) before non-editable ghost optional pills.
 - **Navigation, Editing, Undo/Redo**:
   - `ArrowLeft`/`ArrowRight` at input boundary crosses to adjacent pill (skipping non-editable labels) or command text.

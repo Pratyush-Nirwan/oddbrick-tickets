@@ -175,7 +175,7 @@ export function detectShortcutConflict(
   return null;
 }
 
-const STORAGE_PREFIX = "patchwork_shortcuts_";
+const STORAGE_PREFIX = "oddbrick_shortcuts_";
 
 export function loadUserShortcuts(userId: string): ShortcutMap {
   const defaults = getDefaultShortcutMap();

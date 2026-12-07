@@ -7,8 +7,8 @@ import { AppError, UnauthorizedError, ForbiddenError } from "./errors";
 import { normalizeEmail, isValidEmailFormat, EmailTakenError } from "./email";
 import { getSystemSetting, getDefaultSetting } from "./settings";
 
-export const SESSION_COOKIE_NAME = "patchwork_session";
-export const CSRF_COOKIE_NAME = "patchwork_csrf";
+export const SESSION_COOKIE_NAME = "oddbrick_session";
+export const CSRF_COOKIE_NAME = "oddbrick_csrf";
 export const SESSION_DURATION_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 export interface AuthContext {

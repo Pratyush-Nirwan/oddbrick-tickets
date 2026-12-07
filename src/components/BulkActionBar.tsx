@@ -56,10 +56,10 @@ export function BulkActionBar({
   return (
     <div
       data-testid="bulk-action-bar"
-      className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 flex flex-wrap items-center gap-2 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3.5 py-2.5 shadow-xl text-xs max-w-[95vw]"
+      className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 flex flex-wrap items-center gap-2 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3.5 py-2.5 shadow-xl text-xs max-w-[95vw]"
     >
-      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--pw-ink)] tabular-nums">
-        <CheckSquare className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ob-ink)] tabular-nums">
+        <CheckSquare className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
         {selectedIds.length} selected
       </span>
 
@@ -70,7 +70,7 @@ export function BulkActionBar({
         onChange={(e) => {
           if (e.target.value) void runBulk("move", { columnId: e.target.value });
         }}
-        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
       >
         <option value="" disabled>
           Move to…
@@ -93,7 +93,7 @@ export function BulkActionBar({
             });
           }
         }}
-        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
       >
         <option value="" disabled>
           Assign…
@@ -113,7 +113,7 @@ export function BulkActionBar({
         onChange={(e) => {
           if (e.target.value) void runBulk("priority", { priority: e.target.value });
         }}
-        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
       >
         <option value="" disabled>
           Priority…
@@ -137,7 +137,7 @@ export function BulkActionBar({
               });
             }
           }}
-          className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+          className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
         >
           <option value="" disabled>
             Sprint…
@@ -163,7 +163,7 @@ export function BulkActionBar({
           value={labelInput}
           onChange={(e) => setLabelInput(e.target.value)}
           placeholder="+ Label"
-          className="w-20 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+          className="w-20 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
         />
       </form>
 
@@ -181,7 +181,7 @@ export function BulkActionBar({
         type="button"
         onClick={onClear}
         aria-label="Clear selection"
-        className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+        className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
       >
         <X className="h-3.5 w-3.5" />
       </button>

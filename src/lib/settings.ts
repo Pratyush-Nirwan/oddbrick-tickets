@@ -148,7 +148,7 @@ export const SmtpSettingsSchema = z.object({
   passwordIv: z.string().nullable().default(null),
   passwordAuthTag: z.string().nullable().default(null),
   passwordKeyVersion: z.number().int().min(1).default(1),
-  fromName: z.string().max(120).default("Patchwork"),
+  fromName: z.string().max(120).default("Tickets by Oddbrick"),
   fromAddress: z.string().max(254).default(""),
   replyTo: z.string().max(254).default(""),
 });

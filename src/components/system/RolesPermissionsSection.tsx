@@ -26,19 +26,19 @@ export function RolesPermissionsSection() {
 
   return (
     <div className="space-y-4">
-      <div className="border-b border-[var(--pw-border)] pb-4">
-        <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+      <div className="border-b border-[var(--ob-border)] pb-4">
+        <h2 className="text-base font-semibold text-[var(--ob-ink)]">
           Roles & Permissions Matrix
         </h2>
-        <p className="text-xs text-[var(--pw-ink-secondary)]">
+        <p className="text-xs text-[var(--ob-ink-secondary)]">
           Read-only authorization enforcement view. Live definitions synchronized directly with runtime RBAC rules.
         </p>
       </div>
 
-      <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] overflow-x-auto">
+      <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-[var(--pw-border)] bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]">
+            <tr className="border-b border-[var(--ob-border)] bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]">
               <th className="py-2.5 px-3 font-semibold w-1/3">Action / Capability</th>
               <th className="py-2.5 px-3 font-semibold text-center w-24">Admin</th>
               <th className="py-2.5 px-3 font-semibold text-center w-24">Team Lead</th>
@@ -46,7 +46,7 @@ export function RolesPermissionsSection() {
               <th className="py-2.5 px-3 font-semibold text-center w-24">Viewer</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--pw-border)]">
+          <tbody className="divide-y divide-[var(--ob-border)]">
             {loading ? (
               Array.from({ length: 5 }).map((_, rIdx) => (
                 <tr key={rIdx} data-sk-surface="table-row" aria-hidden="true">
@@ -63,10 +63,10 @@ export function RolesPermissionsSection() {
               ))
             ) : (
               matrix.map((p) => (
-                <tr key={p.id} className="hover:bg-[var(--pw-surface-muted)]">
+                <tr key={p.id} className="hover:bg-[var(--ob-surface-muted)]">
                   <td className="py-2 px-3">
-                    <div className="font-medium text-[var(--pw-ink)]">{p.action}</div>
-                    <div className="text-[11px] text-[var(--pw-ink-tertiary)]">{p.description}</div>
+                    <div className="font-medium text-[var(--ob-ink)]">{p.action}</div>
+                    <div className="text-[11px] text-[var(--ob-ink-tertiary)]">{p.description}</div>
                   </td>
                   {["admin", "lead", "member", "viewer"].map((role) => {
                     const allowed = p.allowedRoles.includes(role);
@@ -77,7 +77,7 @@ export function RolesPermissionsSection() {
                             <Check className="h-3.5 w-3.5" />
                           </span>
                         ) : (
-                          <span className="inline-flex items-center justify-center h-5 w-5 text-[var(--pw-ink-tertiary)]">
+                          <span className="inline-flex items-center justify-center h-5 w-5 text-[var(--ob-ink-tertiary)]">
                             —
                           </span>
                         )}

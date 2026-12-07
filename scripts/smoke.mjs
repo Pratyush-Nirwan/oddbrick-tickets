@@ -7,7 +7,7 @@ import argon2 from "argon2";
 dotenv.config({ path: ".env.test" });
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 const BASE_URL = process.env.APP_URL || "http://localhost:3000";
 
@@ -99,8 +99,8 @@ async function startTempServerIfNeeded() {
       S3_REGION: process.env.S3_REGION || "us-east-1",
       S3_ACCESS_KEY: process.env.S3_ACCESS_KEY || "minioadmin",
       S3_SECRET_KEY: process.env.S3_SECRET_KEY || "minioadmin",
-      S3_BUCKET: process.env.S3_BUCKET || "patchwork-test",
-      SESSION_SECRET: process.env.SESSION_SECRET || "patchwork-test-secret-key-32-bytes-minimum-len",
+      S3_BUCKET: process.env.S3_BUCKET || "oddbrick-tickets-test",
+      SESSION_SECRET: process.env.SESSION_SECRET || "oddbrick-tickets-test-secret-key-32-bytes-minimum-len",
       TOKEN_ENCRYPTION_KEY:
         process.env.TOKEN_ENCRYPTION_KEY ||
         "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -133,7 +133,7 @@ async function runSmoke() {
     // 2. Verify public registration is closed (Change 1), then provision admin user directly and log in
     const clientA = new SessionClient();
     const suffix = Date.now();
-    const email = `smoke-${suffix}@patchwork.dev`;
+    const email = `smoke-${suffix}@oddbrick.dev`;
     const password = "SmokeTestPassword123!";
 
     const regRes = await clientA.request("/api/auth/register", {

@@ -128,7 +128,7 @@ describe("Personal API Tokens", () => {
     );
     expect(readRes.status).toBe(201);
     const { token: readTokenMeta, rawToken: readRaw } = await readRes.json();
-    expect(readRaw).toMatch(/^pw_pat_/);
+    expect(readRaw).toMatch(/^ob_pat_/);
 
     // Read-only Bearer can GET board tickets
     const getOk = await getBoardTicketsRoute(

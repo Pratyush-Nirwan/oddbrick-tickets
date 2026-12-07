@@ -41,12 +41,12 @@ export function exportWebsiteData(
 ) {
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8"));
   const versionInfo = getVersionInfo(repoRoot);
-  const rawRepoUrl = pkg.repository?.url || "https://github.com/Pratyush-Nirwan/patchwork.git";
+  const rawRepoUrl = pkg.repository?.url || "https://github.com/Pratyush-Nirwan/oddbrick-tickets.git";
   const repoUrl = rawRepoUrl.replace(/^git\+/, "").replace(/\.git$/, "");
 
   const appMeta = {
-    name: "Patchwork",
-    packageName: pkg.name || "patchwork",
+    name: "Tickets by Oddbrick",
+    packageName: pkg.name || "oddbrick-tickets",
     version: versionInfo.version,
     displayVersion: versionInfo.displayVersion,
     channel: versionInfo.channel,
@@ -55,7 +55,7 @@ export function exportWebsiteData(
     supportedOs: ["Windows 10/11", "Linux (Ubuntu 22.04/24.04, Debian 12)"],
     repositoryUrl: repoUrl,
     cloneUrl: rawRepoUrl.replace(/^git\+/, ""),
-    docsSiteUrl: process.env.DOCS_SITE_URL || "https://getpatchwork.in/",
+    docsSiteUrl: process.env.DOCS_SITE_URL || "https://tickets.oddbrick.in/",
   };
 
   const snapshots = new Map([
@@ -92,7 +92,7 @@ export function exportWebsiteData(
 
 export function checkExportDrift(repoRoot = findRepoRoot()) {
   const committedDir = path.join(repoRoot, "website/src/data/generated");
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pw-export-check-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ob-export-check-"));
   const errors = [];
   try {
     const files = exportWebsiteData(repoRoot, tmpDir);

@@ -227,7 +227,7 @@ export async function GET(req: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="patchwork-members-${dateStr}.csv"`,
+        "Content-Disposition": `attachment; filename="oddbrick-tickets-members-${dateStr}.csv"`,
         "Cache-Control": "no-store",
       },
     });

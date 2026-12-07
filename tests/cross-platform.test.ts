@@ -134,17 +134,17 @@ describe("Cross-Platform Static & Runtime Suite", () => {
     expect(sanitizedLong.endsWith(".pdf")).toBe(true);
 
     expect(sanitizeScriptFilename("CON.csv")).toBe("_CON.csv");
-    expect(defaultMinioDataDir("patchwork")).toContain(
-      path.join(".minio-data", "patchwork")
+    expect(defaultMinioDataDir("oddbrick-tickets")).toContain(
+      path.join(".minio-data", "oddbrick-tickets")
     );
   });
 
   it("writes .env atomically with LF line endings and verifies OS permissions honestly", () => {
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "patchwork-xp-env-"));
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "oddbrick-tickets-xp-env-"));
     try {
       const envPath = path.join(tmpDir, ".env");
       const values = buildFreshEnvValues({
-        databaseUrl: "postgres://postgres:postgres@127.0.0.1:5432/patchwork_test",
+        databaseUrl: "postgres://postgres:postgres@127.0.0.1:5432/oddbrick_test",
         appPort: 3000,
       });
       const res = writeEnvFileAtomic(envPath, values, { backup: false });

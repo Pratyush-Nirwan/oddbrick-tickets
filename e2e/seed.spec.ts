@@ -5,11 +5,11 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env.test" });
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 test.describe("Seeded Workspace E2E Smoke Test", () => {
   test.beforeAll(async () => {
-    // Seed small volume to patchwork_test
+    // Seed small volume to oddbrick_test
     execSync(
       `node scripts/seed.mjs --reset --size small --seed 42 --yes --database-url "${DB_URL}"`,
       { stdio: "pipe" }

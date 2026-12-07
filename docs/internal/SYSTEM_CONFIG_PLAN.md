@@ -11,7 +11,7 @@ This document specifies the technical design, codebase audit findings, database 
 
 ### Change 1: Remove Public Registration
 - **UI Changes**:
-  - `src/components/PatchworkApp.tsx`:
+  - `src/components/TicketsApp.tsx`:
     - Remove `authMode` toggles (`"login" | "register"`), tabs, registration form fields (e.g. name), and "Register & Continue" buttons.
     - Update login modal copy: *"Contact your administrator for an account."*
     - Ensure zero links/buttons for public registration exist anywhere in workspace UI.

@@ -2,9 +2,9 @@ import { Surface, Skeleton } from "@/components/ui/skeleton";
 
 export default function OrgAnalyticsLoading() {
   return (
-    <main className="min-h-screen bg-[var(--pw-bg)] p-4 sm:p-6">
+    <main className="min-h-screen bg-[var(--ob-bg)] p-4 sm:p-6">
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="border-b border-[var(--pw-border)] pb-4 space-y-2">
+        <div className="border-b border-[var(--ob-border)] pb-4 space-y-2">
           <Skeleton className="h-6 w-56" />
           <Skeleton className="h-3.5 w-80" />
         </div>
@@ -13,7 +13,7 @@ export default function OrgAnalyticsLoading() {
             <Surface
               key={i}
               variant="card"
-              className="rounded-lg border border-[var(--pw-border)] p-4 space-y-2"
+              className="rounded-lg border border-[var(--ob-border)] p-4 space-y-2"
             >
               <Skeleton className="h-3 w-20" />
               <Skeleton className="h-6 w-14" />

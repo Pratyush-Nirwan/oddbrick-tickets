@@ -30,7 +30,7 @@ export function UserRoleBadges({
     return (
       <span
         data-testid="badge-no-team"
-        className="text-[11px] text-[var(--pw-ink-tertiary)] italic"
+        className="text-[11px] text-[var(--ob-ink-tertiary)] italic"
       >
         No team
       </span>
@@ -99,22 +99,22 @@ export function UserRoleBadges({
             type="button"
             aria-label={`${remainingCount} more team memberships`}
             data-testid="badge-more-teams"
-            className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)] border border-[var(--pw-border)] hover:bg-[var(--pw-border)] cursor-pointer focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+            className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)] border border-[var(--ob-border)] hover:bg-[var(--ob-border)] cursor-pointer focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
           >
             +{remainingCount}
           </button>
           <div
             role="tooltip"
             data-testid="teams-popover"
-            className="absolute left-0 bottom-full mb-1.5 hidden group-hover:flex group-focus-within:flex flex-col gap-1.5 z-30 min-w-[200px] p-2.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] shadow-lg text-[11px]"
+            className="absolute left-0 bottom-full mb-1.5 hidden group-hover:flex group-focus-within:flex flex-col gap-1.5 z-30 min-w-[200px] p-2.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] shadow-lg text-[11px]"
           >
-            <div className="font-semibold text-[var(--pw-ink)] pb-1 border-b border-[var(--pw-border)]">
+            <div className="font-semibold text-[var(--ob-ink)] pb-1 border-b border-[var(--ob-border)]">
               All Team Memberships ({teams.length})
             </div>
             <div className="max-h-48 overflow-y-auto space-y-1 pt-0.5">
               {teams.map((t, idx) => (
                 <div key={t.id || idx} className="flex items-center justify-between gap-2">
-                  <span className="text-[var(--pw-ink)] truncate font-medium">{t.name}</span>
+                  <span className="text-[var(--ob-ink)] truncate font-medium">{t.name}</span>
                   <span
                     className={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium border ${getRoleStyle(
                       t.role,

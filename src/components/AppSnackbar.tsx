@@ -104,7 +104,7 @@ export function AppSnackbar({ snackbar, onDismiss }: AppSnackbarProps) {
                   opacity: dragX !== 0 ? Math.max(0.25, 1 - Math.abs(dragX) / 160) : undefined,
                   touchAction: "pan-y",
                 }}
-                className="relative overflow-hidden flex items-center gap-2.5 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3.5 py-2 text-xs text-[var(--pw-ink)] shadow-[var(--pw-shadow)]"
+                className="relative overflow-hidden flex items-center gap-2.5 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3.5 py-2 text-xs text-[var(--ob-ink)] shadow-[var(--ob-shadow)]"
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span className="truncate font-medium" data-testid="app-snackbar-message">
@@ -119,7 +119,7 @@ export function AppSnackbar({ snackbar, onDismiss }: AppSnackbarProps) {
                       onDismiss();
                       if (fn) await fn();
                     }}
-                    className="min-h-[36px] sm:min-h-0 shrink-0 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 font-semibold text-[var(--pw-accent)] hover:bg-[var(--pw-surface-hover)] focus-visible:outline-2 focus-visible:outline-[var(--pw-accent)]"
+                    className="min-h-[36px] sm:min-h-0 shrink-0 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 font-semibold text-[var(--ob-accent)] hover:bg-[var(--ob-surface-hover)] focus-visible:outline-2 focus-visible:outline-[var(--ob-accent)]"
                   >
                     {active.actionLabel}
                   </button>
@@ -129,7 +129,7 @@ export function AppSnackbar({ snackbar, onDismiss }: AppSnackbarProps) {
                   aria-label="Dismiss notification"
                   data-testid="app-snackbar-dismiss"
                   onClick={onDismiss}
-                  className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 inline-flex shrink-0 items-center justify-center rounded p-1 text-[var(--pw-ink-muted)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+                  className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 inline-flex shrink-0 items-center justify-center rounded p-1 text-[var(--ob-ink-muted)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -137,9 +137,9 @@ export function AppSnackbar({ snackbar, onDismiss }: AppSnackbarProps) {
                   <div
                     key={progressKey}
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[var(--pw-accent)]/60"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[var(--ob-accent)]/60"
                     style={{
-                      animation: `pw-snackbar-countdown ${SNACKBAR_DURATION_MS}ms linear forwards`,
+                      animation: `ob-snackbar-countdown ${SNACKBAR_DURATION_MS}ms linear forwards`,
                       animationPlayState: paused ? "paused" : "running",
                     }}
                   />

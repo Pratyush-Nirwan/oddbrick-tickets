@@ -54,12 +54,12 @@ function BackupListSkeleton() {
       variant="surface"
       data-testid="backup-list-skeleton"
       aria-hidden="true"
-      className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] overflow-hidden"
+      className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] overflow-hidden"
     >
       {[0, 1, 2].map((row) => (
         <div
           key={row}
-          className="flex items-center justify-between gap-3 border-b border-[var(--pw-border)] px-4 py-3 last:border-b-0"
+          className="flex items-center justify-between gap-3 border-b border-[var(--ob-border)] px-4 py-3 last:border-b-0"
         >
           <div className="flex items-center gap-3">
             <SkeletonChip width={78} height={22} />
@@ -237,12 +237,12 @@ export function DataBackupSection({
   return (
     <RegionErrorBoundary regionName="data and backup">
       <div className="space-y-6">
-        <div className="border-b border-[var(--pw-border)] pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="border-b border-[var(--ob-border)] pb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+            <h2 className="text-base font-semibold text-[var(--ob-ink)]">
               Data Export & Backup Operations
             </h2>
-            <p className="text-xs text-[var(--pw-ink-secondary)]">
+            <p className="text-xs text-[var(--ob-ink-secondary)]">
               Schedule verified PostgreSQL and MinIO backups, download organization archives, or run guarded restores.
             </p>
           </div>
@@ -251,7 +251,7 @@ export function DataBackupSection({
             disabled={creatingBackup}
             onClick={handleCreateBackup}
             data-testid="create-backup-btn"
-            className="inline-flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
           >
             <Database className="h-3.5 w-3.5" />
             {creatingBackup ? "Creating Backup..." : "Create Backup Now"}
@@ -262,17 +262,17 @@ export function DataBackupSection({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs">
           <form
             onSubmit={handleSaveSchedule}
-            className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3"
+            className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+              <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
                 Automated Backup Schedule
               </h3>
-              <HardDrive className="h-4 w-4 text-[var(--pw-ink-tertiary)]" />
+              <HardDrive className="h-4 w-4 text-[var(--ob-ink-tertiary)]" />
             </div>
 
             <label className="flex items-center justify-between gap-2 py-1 cursor-pointer">
-              <span className="text-[var(--pw-ink)]">Enable worker schedule</span>
+              <span className="text-[var(--ob-ink)]">Enable worker schedule</span>
               <input
                 type="checkbox"
                 checked={schedule.enabled}
@@ -281,7 +281,7 @@ export function DataBackupSection({
             </label>
 
             <label className="flex items-center justify-between gap-2 py-1 cursor-pointer">
-              <span className="text-[var(--pw-ink)]">Include MinIO attachments</span>
+              <span className="text-[var(--ob-ink)]">Include MinIO attachments</span>
               <input
                 type="checkbox"
                 checked={schedule.includeMinio}
@@ -291,7 +291,7 @@ export function DataBackupSection({
 
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1">
-                <span className="block text-[11px] text-[var(--pw-ink-secondary)]">Interval (hours)</span>
+                <span className="block text-[11px] text-[var(--ob-ink-secondary)]">Interval (hours)</span>
                 <input
                   type="number"
                   min={1}
@@ -303,11 +303,11 @@ export function DataBackupSection({
                       intervalHours: Math.max(1, Number(e.target.value) || 24),
                     }))
                   }
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs tabular-nums text-[var(--pw-ink)]"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs tabular-nums text-[var(--ob-ink)]"
                 />
               </label>
               <label className="space-y-1">
-                <span className="block text-[11px] text-[var(--pw-ink-secondary)]">Keep last N</span>
+                <span className="block text-[11px] text-[var(--ob-ink-secondary)]">Keep last N</span>
                 <input
                   type="number"
                   min={1}
@@ -319,7 +319,7 @@ export function DataBackupSection({
                       retentionCount: Math.max(1, Number(e.target.value) || 7),
                     }))
                   }
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs tabular-nums text-[var(--pw-ink)]"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs tabular-nums text-[var(--ob-ink)]"
                 />
               </label>
             </div>
@@ -327,7 +327,7 @@ export function DataBackupSection({
             <button
               type="submit"
               disabled={savingSchedule}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] disabled:opacity-50"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] disabled:opacity-50"
             >
               {savingSchedule ? "Saving..." : "Save Schedule"}
             </button>
@@ -335,13 +335,13 @@ export function DataBackupSection({
 
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+              <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
                 Backup Archives & Verification
               </h3>
               <button
                 type="button"
                 onClick={loadBackups}
-                className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-[11px] text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)]"
+                className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-[11px] text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)]"
               >
                 <RefreshCw className="h-3 w-3" />
                 Refresh
@@ -367,15 +367,15 @@ export function DataBackupSection({
               skeleton={<BackupListSkeleton />}
             >
               {jobs.length === 0 ? (
-                <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 text-center">
-                  <Database className="mx-auto h-6 w-6 text-[var(--pw-ink-tertiary)] mb-2" />
-                  <p className="text-xs font-medium text-[var(--pw-ink)]">No backups created yet</p>
-                  <p className="mt-1 text-[11px] text-[var(--pw-ink-secondary)]">
+                <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 text-center">
+                  <Database className="mx-auto h-6 w-6 text-[var(--ob-ink-tertiary)] mb-2" />
+                  <p className="text-xs font-medium text-[var(--ob-ink)]">No backups created yet</p>
+                  <p className="mt-1 text-[11px] text-[var(--ob-ink-secondary)]">
                     Trigger a manual backup above or enable scheduled worker backups.
                   </p>
                 </div>
               ) : (
-                <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] divide-y divide-[var(--pw-border)]">
+                <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] divide-y divide-[var(--ob-border)]">
                   {jobs.map((job) => (
                     <div
                       key={job.id}
@@ -389,20 +389,20 @@ export function DataBackupSection({
                                 ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                                 : job.status === "failed"
                                 ? "bg-red-500/15 text-red-700 dark:text-red-300"
-                                : "bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]"
+                                : "bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]"
                             }`}
                           >
                             {job.status === "verified" && <CheckCircle2 className="h-3 w-3" />}
                             {job.status}
                           </span>
-                          <span className="font-mono text-[11px] text-[var(--pw-ink)]">
+                          <span className="font-mono text-[11px] text-[var(--ob-ink)]">
                             {new Date(job.createdAt).toISOString().replace("T", " ").slice(0, 19)} UTC
                           </span>
-                          <span className="rounded border border-[var(--pw-border)] px-1.5 py-0.5 text-[10px] text-[var(--pw-ink-secondary)]">
+                          <span className="rounded border border-[var(--ob-border)] px-1.5 py-0.5 text-[10px] text-[var(--ob-ink-secondary)]">
                             {job.kind}
                           </span>
                         </div>
-                        <div className="font-mono text-[10px] text-[var(--pw-ink-tertiary)] truncate">
+                        <div className="font-mono text-[10px] text-[var(--ob-ink-tertiary)] truncate">
                           {formatBytes(job.sizeBytes)}
                           {job.checksumSha256 ? ` · SHA-256 ${job.checksumSha256.slice(0, 16)}…` : ""}
                           {job.errorMessage ? ` · ${job.errorMessage}` : ""}
@@ -415,14 +415,14 @@ export function DataBackupSection({
                             type="button"
                             disabled={verifyingId === job.id}
                             onClick={() => handleVerifyBackup(job.id)}
-                            className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-[11px] font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] disabled:opacity-50"
+                            className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-[11px] font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] disabled:opacity-50"
                           >
                             <ShieldCheck className="h-3 w-3" />
                             {verifyingId === job.id ? "Verifying" : "Verify"}
                           </button>
                           <a
                             href={`/api/system/backups/${job.id}/download`}
-                            className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-[11px] font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)]"
+                            className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-[11px] font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)]"
                           >
                             <Download className="h-3 w-3" />
                             Download
@@ -451,18 +451,18 @@ export function DataBackupSection({
 
         {/* Existing Export & Native CLI Guide */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-            <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+            <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
               Export Organization Data
             </h3>
-            <p className="text-[11px] text-[var(--pw-ink-secondary)]">
+            <p className="text-[11px] text-[var(--ob-ink-secondary)]">
               Export tickets, comments, projects, teams, and user metadata (passwords strictly excluded).
             </p>
           <div className="flex items-center gap-2 pt-2">
             <a
               href="/api/system/data/export?format=json"
               data-testid="export-json-btn"
-              className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+              className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export as JSON</span>
@@ -470,7 +470,7 @@ export function DataBackupSection({
             <a
               href="/api/system/data/export?format=csv"
               data-testid="export-csv-btn"
-              className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-muted)]"
+              className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-muted)]"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export Tickets CSV</span>
@@ -485,17 +485,17 @@ export function DataBackupSection({
           loadingLabel="Loading backup commands"
           readyLabel="Backup commands loaded"
           skeleton={
-            <Surface variant="surface" className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3" aria-hidden="true">
+            <Surface variant="surface" className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3" aria-hidden="true">
               <Skeleton className="h-3.5 w-44" />
               <div className="space-y-1.5">
                 <Skeleton className="h-3 w-48" />
-                <Surface variant="code" className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2">
+                <Surface variant="code" className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2">
                   <Skeleton className="h-4 w-full" />
                 </Surface>
               </div>
               <div className="space-y-1.5">
                 <Skeleton className="h-3 w-40" />
-                <Surface variant="code" className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2">
+                <Surface variant="code" className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2">
                   <Skeleton className="h-4 w-3/4" />
                 </Surface>
               </div>
@@ -503,16 +503,16 @@ export function DataBackupSection({
           }
         >
           {commands && (
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-            <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+            <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
               Manual System Backup Guide
             </h3>
             <div>
-              <div className="text-[11px] text-[var(--pw-ink-secondary)] mb-1">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)] mb-1">
                 PostgreSQL Dump Command (Native):
               </div>
-              <div className="flex items-center gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2">
-                <code className="flex-1 font-mono text-[10px] text-[var(--pw-ink)] break-all">
+              <div className="flex items-center gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2">
+                <code className="flex-1 font-mono text-[10px] text-[var(--ob-ink)] break-all">
                   {commands.pgDumpCommand}
                 </code>
                 <button
@@ -521,7 +521,7 @@ export function DataBackupSection({
                     navigator.clipboard.writeText(commands.pgDumpCommand);
                     showToast("pg_dump command copied");
                   }}
-                  className="rounded p-1 text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                  className="rounded p-1 text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   title="Copy command"
                 >
                   <Copy className="h-3.5 w-3.5" />
@@ -530,11 +530,11 @@ export function DataBackupSection({
             </div>
 
             <div>
-              <div className="text-[11px] text-[var(--pw-ink-secondary)] mb-1">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)] mb-1">
                 MinIO Storage Data Directory:
               </div>
-              <div className="flex items-center gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2">
-                <code className="flex-1 font-mono text-[10px] text-[var(--pw-ink)] break-all">
+              <div className="flex items-center gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2">
+                <code className="flex-1 font-mono text-[10px] text-[var(--ob-ink)] break-all">
                   {commands.minioDataPath}
                 </code>
                 <button
@@ -543,7 +543,7 @@ export function DataBackupSection({
                     navigator.clipboard.writeText(commands.minioDataPath);
                     showToast("MinIO data path copied");
                   }}
-                  className="rounded p-1 text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                  className="rounded p-1 text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   title="Copy path"
                 >
                   <Copy className="h-3.5 w-3.5" />
@@ -562,11 +562,11 @@ export function DataBackupSection({
           aria-label="Restore backup"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-md rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5 shadow-lg space-y-4 text-xs">
+          <div className="w-full max-w-md rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 shadow-lg space-y-4 text-xs">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4 text-amber-500 shrink-0" />
-                <h3 className="text-sm font-semibold text-[var(--pw-ink)]">
+                <h3 className="text-sm font-semibold text-[var(--ob-ink)]">
                   Verify & Restore Backup
                 </h3>
               </div>
@@ -574,14 +574,14 @@ export function DataBackupSection({
                 type="button"
                 onClick={() => setRestoreTarget(null)}
                 aria-label="Close restore dialog"
-                className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+                className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="text-[11px] text-[var(--pw-ink-secondary)]">
-              Run a non-destructive dry-run check first, or type <code className="font-mono font-semibold text-[var(--pw-ink)]">RESTORE</code> to overwrite the current PostgreSQL database and MinIO objects with this archive.
+            <p className="text-[11px] text-[var(--ob-ink-secondary)]">
+              Run a non-destructive dry-run check first, or type <code className="font-mono font-semibold text-[var(--ob-ink)]">RESTORE</code> to overwrite the current PostgreSQL database and MinIO objects with this archive.
             </p>
 
             {dryRunMessage && (
@@ -591,7 +591,7 @@ export function DataBackupSection({
             )}
 
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-medium text-[var(--pw-ink)]">
+              <label className="block text-[11px] font-medium text-[var(--ob-ink)]">
                 Confirmation phrase (for live restore)
               </label>
               <input
@@ -599,7 +599,7 @@ export function DataBackupSection({
                 value={restoreConfirmPhrase}
                 onChange={(e) => setRestoreConfirmPhrase(e.target.value)}
                 placeholder="Type RESTORE"
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-mono text-[var(--pw-ink)]"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-mono text-[var(--ob-ink)]"
               />
             </div>
 
@@ -608,7 +608,7 @@ export function DataBackupSection({
                 type="button"
                 disabled={restoring}
                 onClick={() => handleRestore(false)}
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] disabled:opacity-50"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] disabled:opacity-50"
               >
                 {restoring ? "Verifying" : "Dry-Run Verify"}
               </button>

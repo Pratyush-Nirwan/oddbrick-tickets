@@ -24,7 +24,7 @@ import { parseSlashCommand } from "@/lib/commands/parser";
 function makeReq(url: string, sessionToken?: string) {
   const headers = new Headers();
   if (sessionToken) {
-    headers.set("cookie", `patchwork_session=${sessionToken}`);
+    headers.set("cookie", `oddbrick_session=${sessionToken}`);
   }
   return new NextRequest(url, { method: "GET", headers });
 }

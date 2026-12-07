@@ -1,4 +1,4 @@
-# Patchwork Versioning Plan (`v0.7.0-beta`)
+# Tickets by Oddbrick Versioning Plan (`v0.7.0-beta`)
 
 ## Step 0 Inspection Inventory
 
@@ -13,12 +13,12 @@
 | `next.config.ts` | No version env | Read `package.json` `version` once and expose `NEXT_PUBLIC_APP_VERSION` + `NEXT_PUBLIC_APP_BUILD_DATE` in `env`. |
 | `src/app/api/health/route.ts` | `{ status, timestamp }` | Add `version`, `displayVersion`, `channel`. |
 | `src/lib/diagnostics.ts` | Hardcoded fallback `"1.0.0"` | Use `version` / `channel` from `src/lib/version.ts`. |
-| `src/components/SystemConfigView.tsx` | Hardcoded `Patchwork v1.0` | Render `Patchwork {displayVersion}`. |
+| `src/components/SystemConfigView.tsx` | Hardcoded `Tickets by Oddbrick v1.0` | Render `Tickets by Oddbrick {displayVersion}`. |
 | `src/components/system/HealthDiagnosticsSection.tsx` | `v{diagnostics.appVersion}` | Keep using `diagnostics.appVersion` (`v0.7.0-beta`). |
-| `src/components/PatchworkApp.tsx` | Rail footer has no version | Add subtle `{displayVersion}` label in sidebar rail footer. |
+| `src/components/TicketsApp.tsx` | Rail footer has no version | Add subtle `{displayVersion}` label in sidebar rail footer. |
 | `src/components/UserSettingsModal.tsx` | No About section | Add compact **About** section showing `displayVersion`, `buildDate`, and links to `/documentation/project/changelog/` and `/documentation`. |
 | `scripts/setup.mjs` | Banner & Step 8 have no version; `--check` doesn't compare installed vs disk version | Print `displayVersion` in banner, `--check`, and Step 8 summary. |
-| `scripts/setup/state-detect.mjs` & `scripts/setup/repair.mjs` | Only checks `documentation-dist/.build-info.json` | Detect installed version (`.build-info.json` / `.patchwork-version.json` or DB/disk), report installed vs disk version in `--check` and Repair, and print `"Upgrade available: run migrations"` + link to `/documentation/operations/backups-and-upgrades/` if installed version is older. |
+| `scripts/setup/state-detect.mjs` & `scripts/setup/repair.mjs` | Only checks `documentation-dist/.build-info.json` | Detect installed version (`.build-info.json` / `.oddbrick-tickets-version.json` or DB/disk), report installed vs disk version in `--check` and Repair, and print `"Upgrade available: run migrations"` + link to `/documentation/operations/backups-and-upgrades/` if installed version is older. |
 | `docs-site/astro.config.mjs` & `docs-site/src/components/Footer.astro` | Fallback `"1.0.0"`, footer `v{version}` | Read from `scripts/lib/version.mjs` (or root `package.json` without hardcoded `"1.0.0"`). |
 | `docs-site/src/content/docs/index.mdx` | No version badge or beta notice | Add `v0.7.0-beta` badge and short "Beta software" note. |
 | `docs-site/src/content/docs/getting-started/installation.mdx` | No version or beta notice | Add `v0.7.0-beta` reference and short "Beta software" note. |

@@ -31,7 +31,7 @@ export async function GET(
     }
 
     const bytes = fs.readFileSync(archivePath);
-    const filename = sanitizeFilename(path.basename(archivePath), "patchwork-backup.tar.gz");
+    const filename = sanitizeFilename(path.basename(archivePath), "oddbrick-tickets-backup.tar.gz");
 
     await recordAuditLog({
       orgId,

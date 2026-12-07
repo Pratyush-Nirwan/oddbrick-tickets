@@ -5,9 +5,9 @@ import { S3Client, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { searchWorkspace } from "../src/lib/search";
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 const S3_ENDPOINT = process.env.S3_ENDPOINT || "http://127.0.0.1:9000";
-const S3_BUCKET = process.env.S3_BUCKET || "patchwork-test";
+const S3_BUCKET = process.env.S3_BUCKET || "oddbrick-tickets-test";
 
 const pool = new pg.Pool({ connectionString: DB_URL });
 const s3 = new S3Client({
@@ -55,7 +55,7 @@ describe("Development Seeder Integration Suite", () => {
   it("seeds small volume with --reset and populates valid data across all tables", async () => {
     const out = execSync(
       `node scripts/seed.mjs --reset --size small --seed 42 --yes --database-url "${DB_URL}"`,
-      { stdio: "pipe", encoding: "utf8" }
+      { stdio: "pipe", encoding: "utf8", env: { ...process.env, S3_BUCKET } }
     );
     expect(out).toContain("Acme Corporation");
     expect(out).toContain("alex.chen@example.com");

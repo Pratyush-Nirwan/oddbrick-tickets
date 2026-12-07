@@ -207,16 +207,16 @@ export function BoardTemplatesRecurringModal({
       aria-label="Ticket templates and recurring schedules"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      <div className="w-full max-w-2xl max-h-[86vh] flex flex-col rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] shadow-xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[var(--pw-border)] px-5 py-3.5">
+      <div className="w-full max-w-2xl max-h-[86vh] flex flex-col rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] shadow-xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--ob-border)] px-5 py-3.5">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setTab("templates")}
               className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold ${
                 tab === "templates"
-                  ? "bg-[var(--pw-accent)] text-white"
-                  : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+                  ? "bg-[var(--ob-accent)] text-white"
+                  : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -227,8 +227,8 @@ export function BoardTemplatesRecurringModal({
               onClick={() => setTab("recurring")}
               className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold ${
                 tab === "recurring"
-                  ? "bg-[var(--pw-accent)] text-white"
-                  : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+                  ? "bg-[var(--ob-accent)] text-white"
+                  : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
               }`}
             >
               <Repeat className="h-3.5 w-3.5" />
@@ -239,7 +239,7 @@ export function BoardTemplatesRecurringModal({
             type="button"
             onClick={onClose}
             aria-label="Close templates dialog"
-            className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+            className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -263,7 +263,7 @@ export function BoardTemplatesRecurringModal({
             isLoading={loading}
             hasData={!loading || Boolean(error)}
             skeleton={
-              <Surface variant="card" className="space-y-2 rounded border border-[var(--pw-border)] p-4" aria-hidden="true">
+              <Surface variant="card" className="space-y-2 rounded border border-[var(--ob-border)] p-4" aria-hidden="true">
                 <Skeleton className="h-4 w-36" />
                 <Skeleton className="h-12 w-full" />
               </Surface>
@@ -274,9 +274,9 @@ export function BoardTemplatesRecurringModal({
                 {canMutate && (
                   <form
                     onSubmit={handleCreateTemplate}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-2.5"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-2.5"
                   >
-                    <div className="font-semibold text-[var(--pw-ink)]">New Ticket Template</div>
+                    <div className="font-semibold text-[var(--ob-ink)]">New Ticket Template</div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <input
                         type="text"
@@ -284,14 +284,14 @@ export function BoardTemplatesRecurringModal({
                         value={tplName}
                         onChange={(e) => setTplName(e.target.value)}
                         placeholder="Template name (e.g. Bug Report)"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                       />
                       <input
                         type="text"
                         value={tplTitle}
                         onChange={(e) => setTplTitle(e.target.value)}
                         placeholder="Default title prefix"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                       />
                       <select
                         value={tplPriority}
@@ -299,7 +299,7 @@ export function BoardTemplatesRecurringModal({
                           setTplPriority(e.target.value as TicketTemplateItem["priority"])
                         }
                         aria-label="Template priority"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs text-[var(--ob-ink)]"
                       >
                         <option value="urgent">Urgent</option>
                         <option value="high">High</option>
@@ -313,12 +313,12 @@ export function BoardTemplatesRecurringModal({
                       value={tplDesc}
                       onChange={(e) => setTplDesc(e.target.value)}
                       placeholder="Markdown template body..."
-                      className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 font-mono text-xs text-[var(--pw-ink)]"
+                      className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 font-mono text-xs text-[var(--ob-ink)]"
                     />
                     <button
                       type="submit"
                       disabled={busy || !tplName.trim()}
-                      className="inline-flex items-center gap-1 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Save Template
@@ -327,16 +327,16 @@ export function BoardTemplatesRecurringModal({
                 )}
 
                 {templates.length === 0 ? (
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-secondary)]">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-6 text-center text-[var(--ob-ink-secondary)]">
                     No ticket templates on this board yet.
                   </div>
                 ) : (
-                  <div className="divide-y divide-[var(--pw-border)] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  <div className="divide-y divide-[var(--ob-border)] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                     {templates.map((t) => (
                       <div key={t.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5">
                         <div className="min-w-0">
-                          <div className="font-semibold text-[var(--pw-ink)]">{t.name}</div>
-                          <div className="text-[11px] text-[var(--pw-ink-secondary)] truncate">
+                          <div className="font-semibold text-[var(--ob-ink)]">{t.name}</div>
+                          <div className="text-[11px] text-[var(--ob-ink-secondary)] truncate">
                             Priority: {t.priority}
                             {t.titleTemplate ? ` · Title: ${t.titleTemplate}` : ""}
                           </div>
@@ -347,7 +347,7 @@ export function BoardTemplatesRecurringModal({
                             disabled={busy}
                             onClick={() => handleDeleteTemplate(t.id)}
                             aria-label={`Delete ${t.name}`}
-                            className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                            className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -362,9 +362,9 @@ export function BoardTemplatesRecurringModal({
                 {canMutate && (
                   <form
                     onSubmit={handleCreateRecurring}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-2.5"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-2.5"
                   >
-                    <div className="font-semibold text-[var(--pw-ink)]">New Recurring Ticket</div>
+                    <div className="font-semibold text-[var(--ob-ink)]">New Recurring Ticket</div>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                       <input
                         type="text"
@@ -372,7 +372,7 @@ export function BoardTemplatesRecurringModal({
                         value={recName}
                         onChange={(e) => setRecName(e.target.value)}
                         placeholder="Schedule name"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                       />
                       <input
                         type="text"
@@ -380,7 +380,7 @@ export function BoardTemplatesRecurringModal({
                         value={recTitle}
                         onChange={(e) => setRecTitle(e.target.value)}
                         placeholder="Generated ticket title"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                       />
                       <select
                         value={recCadence}
@@ -388,7 +388,7 @@ export function BoardTemplatesRecurringModal({
                           setRecCadence(e.target.value as "daily" | "weekly" | "monthly")
                         }
                         aria-label="Cadence"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs text-[var(--ob-ink)]"
                       >
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
@@ -401,13 +401,13 @@ export function BoardTemplatesRecurringModal({
                         value={recInterval}
                         onChange={(e) => setRecInterval(Math.max(1, Number(e.target.value) || 1))}
                         aria-label="Interval"
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs tabular-nums text-[var(--pw-ink)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs tabular-nums text-[var(--ob-ink)]"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={busy || !recName.trim() || !recTitle.trim()}
-                      className="inline-flex items-center gap-1 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Add Schedule
@@ -416,16 +416,16 @@ export function BoardTemplatesRecurringModal({
                 )}
 
                 {schedules.length === 0 ? (
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-secondary)]">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-6 text-center text-[var(--ob-ink-secondary)]">
                     No recurring ticket schedules on this board yet.
                   </div>
                 ) : (
-                  <div className="divide-y divide-[var(--pw-border)] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                  <div className="divide-y divide-[var(--ob-border)] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                     {schedules.map((s) => (
                       <div key={s.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5">
                         <div className="min-w-0">
-                          <div className="font-semibold text-[var(--pw-ink)]">{s.name}</div>
-                          <div className="text-[11px] text-[var(--pw-ink-secondary)] truncate">
+                          <div className="font-semibold text-[var(--ob-ink)]">{s.name}</div>
+                          <div className="text-[11px] text-[var(--ob-ink-secondary)] truncate">
                             {s.title} · Every {s.intervalValue} ({s.cadence}) · Next{" "}
                             {new Date(s.nextRunAt).toISOString().slice(0, 10)}
                           </div>
@@ -438,7 +438,7 @@ export function BoardTemplatesRecurringModal({
                               className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
                                 s.enabled
                                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                                  : "border-[var(--pw-border)] text-[var(--pw-ink-secondary)]"
+                                  : "border-[var(--ob-border)] text-[var(--ob-ink-secondary)]"
                               }`}
                             >
                               {s.enabled ? "Enabled" : "Paused"}
@@ -447,7 +447,7 @@ export function BoardTemplatesRecurringModal({
                               type="button"
                               onClick={() => handleDeleteRecurring(s.id)}
                               aria-label={`Delete ${s.name}`}
-                              className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                              className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>

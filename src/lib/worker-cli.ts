@@ -4,10 +4,10 @@ import { backgroundWorker } from "@/lib/worker";
 async function main() {
   await ensureMigrated();
   await backgroundWorker.start("separate");
-  console.log(`[patchwork-worker] Started separate worker (${backgroundWorker.workerId})`);
+  console.log(`[oddbrick-tickets-worker] Started separate worker (${backgroundWorker.workerId})`);
 
   const shutdown = async (signal: string) => {
-    console.log(`[patchwork-worker] Received ${signal}, shutting down gracefully...`);
+    console.log(`[oddbrick-tickets-worker] Received ${signal}, shutting down gracefully...`);
     await backgroundWorker.stop();
     process.exit(0);
   };
@@ -17,6 +17,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("[patchwork-worker] Fatal error:", err);
+  console.error("[oddbrick-tickets-worker] Fatal error:", err);
   process.exit(1);
 });

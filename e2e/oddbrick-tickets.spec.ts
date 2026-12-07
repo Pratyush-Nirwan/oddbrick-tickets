@@ -9,11 +9,11 @@ dotenv.config({ path: ".env.test" });
 
 let initialAdminSetupToken = "";
 
-test.describe("Patchwork E2E Suite", () => {
+test.describe("Tickets by Oddbrick E2E Suite", () => {
   test.beforeAll(async () => {
     const dbUrl =
       process.env.DATABASE_URL ||
-      "postgres://postgres:postgres@localhost:5432/patchwork_test";
+      "postgres://postgres:postgres@localhost:5432/oddbrick_test";
     const pool = new pg.Pool({ connectionString: dbUrl });
     try {
       await pool.query(
@@ -41,7 +41,7 @@ test.describe("Patchwork E2E Suite", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
     const email = "grace.hopper@orbital.dev";
-    const password = "PatchworkE2EPassword!";
+    const password = "OddbrickE2EPassword!";
 
     // 1. Fresh install redirects / to /setup
     await page.goto("/");

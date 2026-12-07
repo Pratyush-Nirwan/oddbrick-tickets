@@ -5,7 +5,7 @@ import { personalAccessTokens, users, type ApiTokenScope } from "@/db/schema";
 import type { AuthContext } from "@/lib/auth";
 import { AppError, ForbiddenError, NotFoundError } from "@/lib/errors";
 
-export const API_TOKEN_PREFIX = "pw_pat_";
+export const API_TOKEN_PREFIX = "ob_pat_";
 
 export function hashApiToken(rawToken: string): string {
   return crypto.createHash("sha256").update(rawToken.trim(), "utf8").digest("hex");

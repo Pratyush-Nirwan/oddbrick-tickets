@@ -12,7 +12,7 @@ const PKG = JSON.parse(
 const VERSION_LABEL = `v${PKG.version}`;
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 async function loginAsAdmin(page: Page) {
   await page.goto("/");
@@ -75,7 +75,7 @@ test.describe("Version Display & Layout Stability", () => {
     await page.getByTestId("global-search-input").fill("/settings");
     await page.keyboard.press("Enter");
 
-    await expect(page.getByTestId("about-patchwork-section")).toBeVisible();
+    await expect(page.getByTestId("about-oddbrick-tickets-section")).toBeVisible();
     await expect(page.getByTestId("about-version")).toHaveText(VERSION_LABEL);
   });
 });

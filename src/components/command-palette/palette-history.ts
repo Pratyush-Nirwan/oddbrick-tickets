@@ -6,7 +6,7 @@ export interface RecentPaletteItem {
   sublabel?: string;
 }
 
-const RECENT_STORAGE_PREFIX = "patchwork_recent_";
+const RECENT_STORAGE_PREFIX = "oddbrick_recent_";
 
 export function loadRecentPaletteItems(userId: string): RecentPaletteItem[] {
   if (typeof window === "undefined" || !userId) return [];

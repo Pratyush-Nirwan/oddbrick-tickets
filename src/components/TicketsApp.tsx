@@ -122,7 +122,7 @@ import {
 } from "./workspace/types";
 import { WorkspaceSortableColumnItem } from "./workspace/WorkspaceSortableColumnItem";
 
-export function PatchworkApp({
+export function TicketsApp({
   initialSection = "board",
 }: {
   initialSection?: "board" | "my-work" | "org-analytics";
@@ -173,7 +173,7 @@ export function PatchworkApp({
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("patchwork_board_view_mode");
+      const saved = localStorage.getItem("oddbrick_board_view_mode");
       if (saved === "kanban" || saved === "calendar" || saved === "list" || saved === "analytics") {
         setBoardViewMode(saved);
       }
@@ -185,7 +185,7 @@ export function PatchworkApp({
   const updateBoardViewMode = useCallback((mode: "kanban" | "calendar" | "list" | "analytics") => {
     setBoardViewMode(mode);
     try {
-      localStorage.setItem("patchwork_board_view_mode", mode);
+      localStorage.setItem("oddbrick_board_view_mode", mode);
     } catch {
       // ignore storage errors
     }
@@ -403,7 +403,7 @@ export function PatchworkApp({
   const [draggedTicketId, setDraggedTicketId] = useState<string | null>(null);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("patchwork_theme");
+    const savedTheme = localStorage.getItem("oddbrick_theme");
     if (savedTheme === "dark") {
       setDarkMode(true);
       document.documentElement.classList.add("dark");
@@ -474,7 +474,7 @@ export function PatchworkApp({
           (Boolean(draft.editTitle.trim()) || Boolean(draft.editDesc.trim())));
       if (hasDraft) {
         try {
-          sessionStorage.setItem("patchwork_idle_draft", JSON.stringify(draft));
+          sessionStorage.setItem("oddbrick_idle_draft", JSON.stringify(draft));
         } catch {
           // ignore storage quota errors
         }
@@ -508,9 +508,9 @@ export function PatchworkApp({
   const restoreIdleDraft = useCallback(() => {
     if (typeof window === "undefined") return;
     try {
-      const raw = sessionStorage.getItem("patchwork_idle_draft");
+      const raw = sessionStorage.getItem("oddbrick_idle_draft");
       if (!raw) return;
-      sessionStorage.removeItem("patchwork_idle_draft");
+      sessionStorage.removeItem("oddbrick_idle_draft");
       const draft = JSON.parse(raw);
       if (draft && typeof draft === "object") {
         if (draft.showNewTicket && (draft.newTicketTitle || draft.newTicketDesc)) {
@@ -548,10 +548,10 @@ export function PatchworkApp({
       const next = !prev;
       if (next) {
         document.documentElement.classList.add("dark");
-        localStorage.setItem("patchwork_theme", "dark");
+        localStorage.setItem("oddbrick_theme", "dark");
       } else {
         document.documentElement.classList.remove("dark");
-        localStorage.setItem("patchwork_theme", "light");
+        localStorage.setItem("oddbrick_theme", "light");
       }
       return next;
     });
@@ -1576,18 +1576,30 @@ export function PatchworkApp({
 
   if (!user) {
     return (
-      <div className="grid min-h-screen grid-cols-1 lg:grid-cols-12 bg-[var(--pw-bg)] text-[var(--pw-ink)]">
-        <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-between bg-[var(--pw-rail-bg)] p-8 lg:p-14 text-[var(--pw-rail-ink)] border-t lg:border-t-0 lg:border-r border-[var(--pw-rail-border)]">
+      <div className="grid min-h-screen grid-cols-1 lg:grid-cols-12 bg-[var(--ob-bg)] text-[var(--ob-ink)]">
+        <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-between bg-[var(--ob-rail-bg)] p-8 lg:p-14 text-[var(--ob-rail-ink)] border-t lg:border-t-0 lg:border-r border-[var(--ob-rail-border)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded bg-[var(--pw-accent)] font-mono text-sm font-bold text-white">
-                PW
+              <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="40" height="40" rx="10" fill="#1E2530" />
+                <g transform="rotate(-12 24 24)">
+                  <path d="M10 16C10 14.9 10.9 14 12 14H36C37.1 14 38 14.9 38 16V20.5C36.2 20.5 34.8 22.1 34.8 24C34.8 25.9 36.2 27.5 38 27.5V32C38 33.1 37.1 34 36 34H12C10.9 34 10 33.1 10 32V27.5C11.8 27.5 13.2 25.9 13.2 24C13.2 22.1 11.8 20.5 10 20.5V16Z" fill="#EAEEF3" />
+                  <path d="M10 16C10 14.9 10.9 14 12 14H19V34H12C10.9 34 10 33.1 10 32V27.5C11.8 27.5 13.2 25.9 13.2 24C13.2 22.1 11.8 20.5 10 20.5V16Z" fill="#F05A28" />
+                  <line x1="19" y1="16" x2="19" y2="32" stroke="#141920" strokeWidth="1.8" strokeDasharray="2.2 2.2" />
+                  <line x1="23.5" y1="21" x2="31.5" y2="21" stroke="#141920" strokeWidth="2.2" strokeLinecap="round" />
+                  <line x1="23.5" y1="27" x2="29.5" y2="27" stroke="#141920" strokeWidth="2.2" strokeLinecap="round" />
+                </g>
+              </svg>
+              <div className="flex flex-col leading-none">
+                <span className="font-mono text-sm font-semibold tracking-tight text-white">
+                  Tickets
+                </span>
+                <span className="font-mono text-[10px] text-[var(--ob-rail-muted)]">
+                  by Oddbrick
+                </span>
               </div>
-              <span className="font-mono text-sm font-semibold tracking-tight">
-                PATCHWORK // SELF-HOSTED DISPATCH
-              </span>
             </div>
-            <span className="rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--pw-rail-muted)]">
+            <span className="rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--ob-rail-muted)]">
               AGPL-3.0 · NATIVE STACK
             </span>
           </div>
@@ -1596,7 +1608,7 @@ export function PatchworkApp({
             <h1 className="text-3xl lg:text-4xl font-semibold tracking-tight leading-tight text-white">
               Multi-team engineering issue tracking with live PostgreSQL dispatch.
             </h1>
-            <p className="text-sm leading-relaxed text-[var(--pw-rail-muted)] max-w-[65ch]">
+            <p className="text-sm leading-relaxed text-[var(--ob-rail-muted)] max-w-[65ch]">
               Built for engineering organizations running native PostgreSQL 16+ and
               MinIO object storage. Structured across Organizations, Teams,
               Projects, Boards, and Tickets with server-enforced RBAC, full-text
@@ -1604,51 +1616,51 @@ export function PatchworkApp({
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
-              <div className="rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] p-3.5">
+              <div className="rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] p-3.5">
                 <div className="font-mono text-xs font-semibold text-white">
                   ORG / TEAM RBAC
                 </div>
-                <p className="mt-1 text-xs text-[var(--pw-rail-muted)]">
+                <p className="mt-1 text-xs text-[var(--ob-rail-muted)]">
                   Granular Admin, Team Lead, Member, and Viewer enforcement on every route.
                 </p>
               </div>
-              <div className="rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] p-3.5">
+              <div className="rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] p-3.5">
                 <div className="font-mono text-xs font-semibold text-white">
                   LISTEN / NOTIFY SSE
                 </div>
-                <p className="mt-1 text-xs text-[var(--pw-rail-muted)]">
+                <p className="mt-1 text-xs text-[var(--ob-rail-muted)]">
                   Ticket moves, WIP meters, and comments broadcast across connected browsers.
                 </p>
               </div>
-              <div className="rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] p-3.5">
+              <div className="rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] p-3.5">
                 <div className="font-mono text-xs font-semibold text-white">
                   GIN FTS + MINIO
                 </div>
-                <p className="mt-1 text-xs text-[var(--pw-rail-muted)]">
+                <p className="mt-1 text-xs text-[var(--ob-rail-muted)]">
                   Ranked full-text search across tickets, comments, and PDF/MD/TXT attachments.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[var(--pw-rail-muted)] font-mono">
+          <div className="flex items-center justify-between text-xs text-[var(--ob-rail-muted)] font-mono">
             <span>POSTGRESQL 16+ · DRIZZLE · MINIO S3</span>
             <span>NO CONTAINERS REQUIRED</span>
           </div>
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center p-6 lg:p-12">
-          <div className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 lg:p-8 shadow-[var(--pw-shadow)]">
-            <div className="border-b border-[var(--pw-border)] pb-4 mb-6">
+          <div className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 lg:p-8 shadow-[var(--ob-shadow)]">
+            <div className="border-b border-[var(--ob-border)] pb-4 mb-6">
               <h2 className="text-lg font-semibold tracking-tight">
-                Sign in to Patchwork
+                Sign in to Tickets by Oddbrick
               </h2>
             </div>
 
             {errorBanner && (
               <div
                 data-testid="auth-error"
-                className="mb-4 flex items-center gap-2 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-[var(--pw-urgent)]"
+                className="mb-4 flex items-center gap-2 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-[var(--ob-urgent)]"
               >
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>{errorBanner}</span>
@@ -1659,7 +1671,7 @@ export function PatchworkApp({
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1"
+                  className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1"
                 >
                   Work Email
                 </label>
@@ -1671,14 +1683,14 @@ export function PatchworkApp({
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
                   placeholder="ada@acme.dev"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm text-[var(--pw-ink)]"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm text-[var(--ob-ink)]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="auth-password"
-                  className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1"
+                  className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1"
                 >
                   Password
                 </label>
@@ -1691,7 +1703,7 @@ export function PatchworkApp({
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm text-[var(--pw-ink)]"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm text-[var(--ob-ink)]"
                 />
               </div>
 
@@ -1699,7 +1711,7 @@ export function PatchworkApp({
                 type="submit"
                 data-testid="auth-submit-btn"
                 disabled={authPending}
-                className="w-full rounded bg-[var(--pw-accent)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50 transition"
+                className="w-full rounded bg-[var(--ob-accent)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50 transition"
               >
                 {authPending ? "Authenticating..." : "Sign In to Workspace"}
               </button>
@@ -1710,20 +1722,20 @@ export function PatchworkApp({
                   data-testid="auth-passkey-btn"
                   disabled={authPending}
                   onClick={handlePasskeySignIn}
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-4 py-2.5 text-sm font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)] disabled:opacity-50 transition"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-4 py-2.5 text-sm font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)] disabled:opacity-50 transition"
                 >
                   Sign in with Passkey
                 </button>
               )}
 
-              <p className="text-center text-xs text-[var(--pw-ink-tertiary)] mt-4">
+              <p className="text-center text-xs text-[var(--ob-ink-tertiary)] mt-4">
                 Contact your administrator for an account.{" "}
                 <a
-                  href="https://getpatchwork.in/documentation/"
+                  href="https://tickets.oddbrick.in/documentation/"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="login-docs-link"
-                  className="text-[var(--pw-accent)] hover:underline font-medium"
+                  className="text-[var(--ob-accent)] hover:underline font-medium"
                 >
                   Documentation
                 </a>
@@ -1737,22 +1749,22 @@ export function PatchworkApp({
 
   if (user.mustChangePassword) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--pw-bg)] p-6 text-[var(--pw-ink)]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--ob-bg)] p-6 text-[var(--ob-ink)]">
         <div
           data-testid="force-password-change-form"
-          className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-[var(--pw-shadow)]"
+          className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-[var(--ob-shadow)]"
         >
           <h2 className="text-lg font-semibold">
             Change Temporary Password
           </h2>
-          <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+          <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
             Your account ({user.email}) was provisioned with a temporary password. Set a new password before accessing the workspace.
           </p>
 
           {errorBanner && (
             <div
               data-testid="password-change-error"
-              className="mt-4 flex items-center gap-2 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-[var(--pw-urgent)]"
+              className="mt-4 flex items-center gap-2 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-[var(--ob-urgent)]"
             >
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{errorBanner}</span>
@@ -1764,7 +1776,7 @@ export function PatchworkApp({
             className="mt-4 space-y-4"
           >
             <div>
-              <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                 Temporary Password
               </label>
               <input
@@ -1774,12 +1786,12 @@ export function PatchworkApp({
                 value={currentPasswordInput}
                 onChange={(e) => setCurrentPasswordInput(e.target.value)}
                 placeholder="Enter current temporary password"
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                 New Password (8+ characters)
               </label>
               <input
@@ -1790,7 +1802,7 @@ export function PatchworkApp({
                 value={newPasswordInput}
                 onChange={(e) => setNewPasswordInput(e.target.value)}
                 placeholder="Choose a new password"
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
               />
             </div>
 
@@ -1798,7 +1810,7 @@ export function PatchworkApp({
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                className="rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
               >
                 Sign Out
               </button>
@@ -1806,7 +1818,7 @@ export function PatchworkApp({
                 type="submit"
                 disabled={authPending}
                 data-testid="change-password-submit-btn"
-                className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
               >
                 {authPending ? "Updating..." : "Update Password & Continue"}
               </button>
@@ -1833,7 +1845,7 @@ export function PatchworkApp({
     effectiveRole === "member";
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[var(--pw-bg)] text-[var(--pw-ink)]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[var(--ob-bg)] text-[var(--ob-ink)]">
       {/* Left Navigation Rail */}
       {sidebarOpen && (
         <>
@@ -1844,20 +1856,32 @@ export function PatchworkApp({
           />
           <aside
             data-testid="left-sidebar"
-            className="fixed inset-y-0 left-0 z-40 md:static flex w-60 shrink-0 flex-col border-r border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] text-[var(--pw-rail-ink)] shadow-xl md:shadow-none"
+            className="fixed inset-y-0 left-0 z-40 md:static flex w-60 shrink-0 flex-col border-r border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] text-[var(--ob-rail-ink)] shadow-xl md:shadow-none"
           >
-            <div className="flex h-12 items-center justify-between border-b border-[var(--pw-rail-border)] px-3.5">
-              <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded bg-[var(--pw-accent)] font-mono text-xs font-bold text-white">
-                  PW
+            <div className="flex h-12 items-center justify-between border-b border-[var(--ob-rail-border)] px-3.5">
+              <div className="flex items-center gap-2.5">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="40" height="40" rx="10" fill="#1E2530" />
+                  <g transform="rotate(-12 24 24)">
+                    <path d="M10 16C10 14.9 10.9 14 12 14H36C37.1 14 38 14.9 38 16V20.5C36.2 20.5 34.8 22.1 34.8 24C34.8 25.9 36.2 27.5 38 27.5V32C38 33.1 37.1 34 36 34H12C10.9 34 10 33.1 10 32V27.5C11.8 27.5 13.2 25.9 13.2 24C13.2 22.1 11.8 20.5 10 20.5V16Z" fill="#EAEEF3" />
+                    <path d="M10 16C10 14.9 10.9 14 12 14H19V34H12C10.9 34 10 33.1 10 32V27.5C11.8 27.5 13.2 25.9 13.2 24C13.2 22.1 11.8 20.5 10 20.5V16Z" fill="#F05A28" />
+                    <line x1="19" y1="16" x2="19" y2="32" stroke="#141920" strokeWidth="1.8" strokeDasharray="2.2 2.2" />
+                    <line x1="23.5" y1="21" x2="31.5" y2="21" stroke="#141920" strokeWidth="2.2" strokeLinecap="round" />
+                    <line x1="23.5" y1="27" x2="29.5" y2="27" stroke="#141920" strokeWidth="2.2" strokeLinecap="round" />
+                  </g>
+                </svg>
+                <div className="flex flex-col leading-none">
+                  <span className="font-mono text-xs font-semibold tracking-tight text-white">
+                    Tickets
+                  </span>
+                  <span className="font-mono text-[9px] text-[var(--ob-rail-muted)]">
+                    by Oddbrick
+                  </span>
                 </div>
-                <span className="font-mono text-xs font-semibold tracking-tight text-white">
-                  PATCHWORK
-                </span>
               </div>
               <span
                 data-testid="user-role-badge"
-                className="rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--pw-rail-muted)]"
+                className="rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--ob-rail-muted)]"
               >
                 {effectiveRole}
               </span>
@@ -1870,23 +1894,23 @@ export function PatchworkApp({
                   type="button"
                   data-testid="org-switcher-trigger"
                   onClick={() => setOrgDropdownOpen((p) => !p)}
-                  className="flex w-full items-center justify-between gap-2 rounded-md border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2.5 py-1.5 text-left text-xs font-medium text-white hover:border-[var(--pw-rail-muted)] transition"
+                  className="flex w-full items-center justify-between gap-2 rounded-md border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2.5 py-1.5 text-left text-xs font-medium text-white hover:border-[var(--ob-rail-muted)] transition"
                 >
                   <span className="flex items-center gap-2 min-w-0">
-                    <Building2 className="h-3.5 w-3.5 shrink-0 text-[var(--pw-rail-muted)]" />
+                    <Building2 className="h-3.5 w-3.5 shrink-0 text-[var(--ob-rail-muted)]" />
                     <span className="truncate">
                       {activeOrg ? activeOrg.name : "Select Organization"}
                     </span>
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 shrink-0 text-[var(--pw-rail-muted)] transition-transform ${
+                    className={`h-3.5 w-3.5 shrink-0 text-[var(--ob-rail-muted)] transition-transform ${
                       orgDropdownOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 {orgDropdownOpen && (
-                  <div className="mt-1 rounded-md border border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] p-1 shadow-lg space-y-0.5">
+                  <div className="mt-1 rounded-md border border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] p-1 shadow-lg space-y-0.5">
                     {orgs.map((org) => (
                       <button
                         key={org.id}
@@ -1904,7 +1928,7 @@ export function PatchworkApp({
                         className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs transition ${
                           activeOrg?.id === org.id
                             ? "bg-white/10 font-medium text-white"
-                            : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                            : "text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                         }`}
                       >
                         <span className="truncate">{org.name}</span>
@@ -1913,12 +1937,12 @@ export function PatchworkApp({
                         )}
                       </button>
                     ))}
-                    <div className="border-t border-[var(--pw-rail-border)] pt-1 mt-1">
+                    <div className="border-t border-[var(--ob-rail-border)] pt-1 mt-1">
                       <button
                         type="button"
                         data-testid="new-org-btn"
                         onClick={() => setShowNewOrg((p) => !p)}
-                        className="flex w-full items-center gap-1.5 rounded px-2 py-1 text-xs text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                        className="flex w-full items-center gap-1.5 rounded px-2 py-1 text-xs text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>New Organization</span>
@@ -1931,12 +1955,12 @@ export function PatchworkApp({
                             value={newOrgName}
                             onChange={(e) => setNewOrgName(e.target.value)}
                             placeholder="Org name..."
-                            className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2 py-1 text-xs text-white"
+                            className="w-full rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2 py-1 text-xs text-white"
                           />
                           <button
                             type="submit"
                             data-testid="create-org-submit"
-                            className="rounded bg-[var(--pw-accent)] px-2 py-1 text-xs font-medium text-white"
+                            className="rounded bg-[var(--ob-accent)] px-2 py-1 text-xs font-medium text-white"
                           >
                             Add
                           </button>
@@ -1961,13 +1985,13 @@ export function PatchworkApp({
                   className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
                     workspaceSection === "my-work"
                       ? "bg-white/10 text-white"
-                      : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                      : "text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                   }`}
                 >
                   <span className="flex items-center gap-2">
                     <CheckSquare
                       className={`h-3.5 w-3.5 ${
-                        workspaceSection === "my-work" ? "text-[var(--pw-accent)]" : ""
+                        workspaceSection === "my-work" ? "text-[var(--ob-accent)]" : ""
                       }`}
                     />
                     <span>My Work</span>
@@ -1995,12 +2019,12 @@ export function PatchworkApp({
                     className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
                       workspaceSection === "org-analytics"
                         ? "bg-white/10 text-white"
-                        : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                        : "text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                     }`}
                   >
                     <BarChart3
                       className={`h-3.5 w-3.5 ${
-                        workspaceSection === "org-analytics" ? "text-[var(--pw-accent)]" : ""
+                        workspaceSection === "org-analytics" ? "text-[var(--ob-accent)]" : ""
                       }`}
                     />
                     <span>Org Analytics</span>
@@ -2012,7 +2036,7 @@ export function PatchworkApp({
               {activeOrg && (
                 <div className="group/teams">
                   <div className="flex items-center justify-between px-1 mb-1">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-rail-muted)]">
                       Teams
                     </span>
                     <div className="flex items-center gap-1 opacity-70 group-hover/teams:opacity-100 focus-within:opacity-100 transition-opacity">
@@ -2021,7 +2045,7 @@ export function PatchworkApp({
                           type="button"
                           data-testid="manage-team-members-btn"
                           onClick={() => setShowTeamMembersModal(true)}
-                          className="rounded p-0.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                          className="rounded p-0.5 text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                           title="Team Members & Roles"
                         >
                           <Shield className="h-3.5 w-3.5" />
@@ -2032,7 +2056,7 @@ export function PatchworkApp({
                           type="button"
                           data-testid="new-team-btn"
                           onClick={() => setShowNewTeam((p) => !p)}
-                          className="rounded p-0.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                          className="rounded p-0.5 text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                           title="New Team"
                         >
                           <Plus className="h-3.5 w-3.5" />
@@ -2049,12 +2073,12 @@ export function PatchworkApp({
                         value={newTeamName}
                         onChange={(e) => setNewTeamName(e.target.value)}
                         placeholder="Team name..."
-                        className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2 py-1 text-xs text-white"
+                        className="w-full rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2 py-1 text-xs text-white"
                       />
                       <button
                         type="submit"
                         data-testid="create-team-submit"
-                        className="rounded bg-[var(--pw-accent)] px-2 py-1 text-xs font-medium text-white"
+                        className="rounded bg-[var(--ob-accent)] px-2 py-1 text-xs font-medium text-white"
                       >
                         Add
                       </button>
@@ -2076,7 +2100,7 @@ export function PatchworkApp({
                         className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition ${
                           activeTeam?.id === team.id
                             ? "bg-white/10 font-medium text-white"
-                            : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                            : "text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                         }`}
                       >
                         <span className="truncate">{team.name}</span>
@@ -2095,7 +2119,7 @@ export function PatchworkApp({
               {activeTeam && (
                 <div className="group/projects">
                   <div className="flex items-center justify-between px-1 mb-1">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-rail-muted)]">
                       Projects &amp; Boards
                     </span>
                     {(activeTeam.effectiveRole === "admin" ||
@@ -2104,7 +2128,7 @@ export function PatchworkApp({
                         type="button"
                         data-testid="new-project-btn"
                         onClick={() => setShowNewProject((p) => !p)}
-                        className="rounded p-0.5 text-[var(--pw-rail-muted)] opacity-70 group-hover/projects:opacity-100 focus-within:opacity-100 hover:bg-[var(--pw-rail-surface)] hover:text-white transition-opacity"
+                        className="rounded p-0.5 text-[var(--ob-rail-muted)] opacity-70 group-hover/projects:opacity-100 focus-within:opacity-100 hover:bg-[var(--ob-rail-surface)] hover:text-white transition-opacity"
                         title="New Project"
                       >
                         <Plus className="h-3.5 w-3.5" />
@@ -2115,7 +2139,7 @@ export function PatchworkApp({
                   {showNewProject && (
                     <form
                       onSubmit={handleCreateProject}
-                      className="mb-2 space-y-1.5 rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] p-2"
+                      className="mb-2 space-y-1.5 rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] p-2"
                     >
                       <input
                         data-testid="new-project-name-input"
@@ -2123,7 +2147,7 @@ export function PatchworkApp({
                         value={newProjectName}
                         onChange={(e) => setNewProjectName(e.target.value)}
                         placeholder="Project name..."
-                        className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] px-2 py-1 text-xs text-white"
+                        className="w-full rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] px-2 py-1 text-xs text-white"
                       />
                       <div className="flex gap-1">
                         <input
@@ -2133,12 +2157,12 @@ export function PatchworkApp({
                           onChange={(e) => setNewProjectKey(e.target.value.toUpperCase())}
                           placeholder="KEY (e.g. CORE)"
                           maxLength={8}
-                          className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] px-2 py-1 font-mono text-xs text-white"
+                          className="w-full rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] px-2 py-1 font-mono text-xs text-white"
                         />
                         <button
                           type="submit"
                           data-testid="create-project-submit"
-                          className="rounded bg-[var(--pw-accent)] px-2.5 py-1 text-xs font-medium text-white"
+                          className="rounded bg-[var(--ob-accent)] px-2.5 py-1 text-xs font-medium text-white"
                         >
                           Create
                         </button>
@@ -2174,7 +2198,7 @@ export function PatchworkApp({
                                 setActiveProjectId(proj.id);
                                 setShowNewBoard((p) => !p);
                               }}
-                              className="rounded p-0.5 text-[var(--pw-rail-muted)] opacity-0 group-hover/proj:opacity-100 focus:opacity-100 hover:text-white transition-opacity"
+                              className="rounded p-0.5 text-[var(--ob-rail-muted)] opacity-0 group-hover/proj:opacity-100 focus:opacity-100 hover:text-white transition-opacity"
                               title="New Board"
                             >
                               <Plus className="h-3 w-3" />
@@ -2190,12 +2214,12 @@ export function PatchworkApp({
                               value={newBoardName}
                               onChange={(e) => setNewBoardName(e.target.value)}
                               placeholder="Board name..."
-                              className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] px-2 py-1 text-xs text-white"
+                              className="w-full rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] px-2 py-1 text-xs text-white"
                             />
                             <button
                               type="submit"
                               data-testid="create-board-submit"
-                              className="rounded bg-[var(--pw-accent)] px-2 py-1 text-xs font-medium text-white"
+                              className="rounded bg-[var(--ob-accent)] px-2 py-1 text-xs font-medium text-white"
                             >
                               Add
                             </button>
@@ -2223,13 +2247,13 @@ export function PatchworkApp({
                               className={`flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-xs transition ${
                                 workspaceSection === "board" && activeBoardId === b.id
                                   ? "bg-white/10 font-medium text-white"
-                                  : "text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                                  : "text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                               }`}
                             >
                               <FolderKanban
                                 className={`h-3 w-3 shrink-0 ${
                                   workspaceSection === "board" && activeBoardId === b.id
-                                    ? "text-[var(--pw-accent)]"
+                                    ? "text-[var(--ob-accent)]"
                                     : ""
                                 }`}
                               />
@@ -2244,8 +2268,8 @@ export function PatchworkApp({
               )}
               {/* Saved Views */}
               {activeOrg && (
-                <div className="mt-4 pt-3 border-t border-[var(--pw-rail-border)]/60">
-                  <div className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-rail-muted)]">
+                <div className="mt-4 pt-3 border-t border-[var(--ob-rail-border)]/60">
+                  <div className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-rail-muted)]">
                     Saved Views
                   </div>
                   {(boardFilters || activeSprintFilter) && (
@@ -2282,24 +2306,24 @@ export function PatchworkApp({
                         value={newSavedViewName}
                         onChange={(e) => setNewSavedViewName(e.target.value)}
                         placeholder="Save filter as..."
-                        className="w-full rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2 py-1 text-[11px] text-white placeholder:text-[var(--pw-rail-muted)]"
+                        className="w-full rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2 py-1 text-[11px] text-white placeholder:text-[var(--ob-rail-muted)]"
                       />
                       <button
                         type="submit"
-                        className="shrink-0 rounded bg-[var(--pw-accent)] px-2 py-1 text-[10px] font-semibold text-white"
+                        className="shrink-0 rounded bg-[var(--ob-accent)] px-2 py-1 text-[10px] font-semibold text-white"
                       >
                         Pin
                       </button>
                     </form>
                   )}
                   {savedViews.length === 0 ? (
-                    <div className="px-2 py-1 text-[11px] text-[var(--pw-rail-muted)]">
+                    <div className="px-2 py-1 text-[11px] text-[var(--ob-rail-muted)]">
                       Filter a board to pin a view.
                     </div>
                   ) : (
                     <div className="space-y-0.5">
                       {savedViews.map((sv) => (
-                        <div key={sv.id} className="group flex items-center justify-between gap-1 rounded-md px-2 py-1 hover:bg-[var(--pw-rail-surface)]">
+                        <div key={sv.id} className="group flex items-center justify-between gap-1 rounded-md px-2 py-1 hover:bg-[var(--ob-rail-surface)]">
                           <button
                             type="button"
                             onClick={() => {
@@ -2314,7 +2338,7 @@ export function PatchworkApp({
                                 typeof q.sprintId === "string" ? q.sprintId : ""
                               );
                             }}
-                            className="truncate text-left text-xs text-[var(--pw-rail-muted)] group-hover:text-white flex-1"
+                            className="truncate text-left text-xs text-[var(--ob-rail-muted)] group-hover:text-white flex-1"
                           >
                             {sv.name}
                           </button>
@@ -2330,7 +2354,7 @@ export function PatchworkApp({
                               }
                             }}
                             aria-label={`Delete ${sv.name}`}
-                            className="opacity-0 group-hover:opacity-100 text-[var(--pw-rail-muted)] hover:text-red-400 p-0.5"
+                            className="opacity-0 group-hover:opacity-100 text-[var(--ob-rail-muted)] hover:text-red-400 p-0.5"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -2343,12 +2367,12 @@ export function PatchworkApp({
             </div>
 
             {/* Quiet Rail Footer */}
-            <div className="border-t border-[var(--pw-rail-border)] p-2.5 space-y-1.5">
+            <div className="border-t border-[var(--ob-rail-border)] p-2.5 space-y-1.5">
               {activeOrg?.orgRole === "admin" && (
                 <Link
                   href="/dashboard/system"
                   data-testid="nav-system-config"
-                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white transition w-full"
+                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white transition w-full"
                 >
                   <Settings className="h-3.5 w-3.5 shrink-0" />
                   <span>System Configuration</span>
@@ -2356,25 +2380,25 @@ export function PatchworkApp({
               )}
               <div className="flex items-center justify-between gap-2">
                 <a
-                  href="https://getpatchwork.in/documentation/"
+                  href="https://tickets.oddbrick.in/documentation/"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="nav-documentation"
-                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white transition min-w-0 flex-1"
+                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white transition min-w-0 flex-1"
                 >
                   <BookOpen className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">Documentation</span>
                 </a>
                 <span
                   data-testid="sidebar-version"
-                  className="shrink-0 font-mono text-[10px] text-[var(--pw-rail-muted)] px-1.5"
+                  className="shrink-0 font-mono text-[10px] text-[var(--ob-rail-muted)] px-1.5"
                 >
                   {displayVersion}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-[var(--pw-rail-border)]/60 pt-2 text-xs">
+              <div className="flex items-center justify-between gap-2 border-t border-[var(--ob-rail-border)]/60 pt-2 text-xs">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--pw-rail-surface)] font-mono text-[10px] font-semibold text-white">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--ob-rail-surface)] font-mono text-[10px] font-semibold text-white">
                     {user.name
                       .split(" ")
                       .map((p) => p[0])
@@ -2390,7 +2414,7 @@ export function PatchworkApp({
                   <button
                     type="button"
                     onClick={() => setShowShortcutsModal(true)}
-                    className="rounded p-1.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                    className="rounded p-1.5 text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                     title="Keyboard Shortcuts (?)"
                   >
                     <Keyboard className="h-3.5 w-3.5" />
@@ -2399,7 +2423,7 @@ export function PatchworkApp({
                     type="button"
                     data-testid="theme-toggle-btn"
                     onClick={toggleTheme}
-                    className="rounded p-1.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-white"
+                    className="rounded p-1.5 text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-white"
                     title="Toggle Theme"
                   >
                     {darkMode ? (
@@ -2412,7 +2436,7 @@ export function PatchworkApp({
                     type="button"
                     data-testid="logout-btn"
                     onClick={handleLogout}
-                    className="rounded p-1.5 text-[var(--pw-rail-muted)] hover:bg-[var(--pw-rail-surface)] hover:text-red-400"
+                    className="rounded p-1.5 text-[var(--ob-rail-muted)] hover:bg-[var(--ob-rail-surface)] hover:text-red-400"
                     title="Sign Out"
                   >
                     <LogOut className="h-3.5 w-3.5" />
@@ -2427,13 +2451,13 @@ export function PatchworkApp({
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Top Breadcrumb & Global Search Header */}
-        <header className="flex min-h-12 shrink-0 flex-wrap sm:flex-nowrap items-center justify-between border-b border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 sm:px-4 py-1.5 sm:py-0 gap-2 sm:gap-4">
+        <header className="flex min-h-12 shrink-0 flex-wrap sm:flex-nowrap items-center justify-between border-b border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 sm:px-4 py-1.5 sm:py-0 gap-2 sm:gap-4">
           <div className="flex flex-1 items-center gap-2 min-w-0">
             <button
               type="button"
               aria-label="Toggle Sidebar"
               onClick={() => setSidebarOpen((p) => !p)}
-              className="flex h-7 w-7 items-center justify-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)] shrink-0"
+              className="flex h-7 w-7 items-center justify-center rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)] shrink-0"
               title="Toggle Sidebar ([)"
             >
               <PanelLeft className="h-3.5 w-3.5" />
@@ -2449,13 +2473,13 @@ export function PatchworkApp({
                   setPaletteHelpMode(false);
                   setPaletteOpen(true);
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs text-[var(--pw-ink-muted)] hover:border-[var(--pw-accent)] hover:text-[var(--pw-ink)] transition"
+                className="flex w-full items-center justify-between gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs text-[var(--ob-ink-muted)] hover:border-[var(--ob-accent)] hover:text-[var(--ob-ink)] transition"
               >
                 <span className="flex items-center gap-2 truncate">
                   <Search className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">Search or / commands...</span>
                 </span>
-                <kbd className="hidden sm:inline-block shrink-0 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                <kbd className="hidden sm:inline-block shrink-0 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ob-ink-muted)]">
                   {formatShortcut(shortcuts.openPalette)}
                 </kbd>
               </button>
@@ -2467,15 +2491,15 @@ export function PatchworkApp({
             {boardData && workspaceSection === "board" && (
               <div
                 data-testid="board-view-switcher"
-                className="flex items-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-0.5"
+                className="flex items-center rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-0.5"
               >
                 <button
                   type="button"
                   data-testid="view-switcher-kanban"
                   onClick={() => updateBoardViewMode("kanban")}
                   className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "kanban"
-                    ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
-                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] font-semibold shadow-xs"
+                    : "text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                     }`}
                 >
                   <Columns3 className="h-3.5 w-3.5" />
@@ -2486,8 +2510,8 @@ export function PatchworkApp({
                   data-testid="view-switcher-list"
                   onClick={() => updateBoardViewMode("list")}
                   className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "list"
-                    ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
-                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] font-semibold shadow-xs"
+                    : "text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                     }`}
                 >
                   <ListIcon className="h-3.5 w-3.5" />
@@ -2498,8 +2522,8 @@ export function PatchworkApp({
                   data-testid="view-switcher-calendar"
                   onClick={() => updateBoardViewMode("calendar")}
                   className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "calendar"
-                    ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
-                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] font-semibold shadow-xs"
+                    : "text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                     }`}
                 >
                   <CalendarIcon className="h-3.5 w-3.5" />
@@ -2510,8 +2534,8 @@ export function PatchworkApp({
                   data-testid="view-switcher-analytics"
                   onClick={() => updateBoardViewMode("analytics")}
                   className={`flex items-center gap-1.5 rounded px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium transition ${boardViewMode === "analytics"
-                    ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] font-semibold shadow-xs"
-                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] font-semibold shadow-xs"
+                    : "text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                     }`}
                 >
                   <BarChart3 className="h-3.5 w-3.5" />
@@ -2527,7 +2551,7 @@ export function PatchworkApp({
                     aria-label="Filter by sprint"
                     value={activeSprintFilter}
                     onChange={(e) => setActiveSprintFilter(e.target.value)}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
                   >
                     <option value="">All Sprints</option>
                     <option value="backlog">Backlog</option>
@@ -2542,7 +2566,7 @@ export function PatchworkApp({
                   type="button"
                   onClick={() => setShowSprintsModal(true)}
                   data-testid="open-sprints-btn"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                 >
                   Sprints
                 </button>
@@ -2550,7 +2574,7 @@ export function PatchworkApp({
                   type="button"
                   onClick={() => setShowTemplatesModal(true)}
                   data-testid="open-templates-btn"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                 >
                   Templates
                 </button>
@@ -2562,7 +2586,7 @@ export function PatchworkApp({
                 type="button"
                 data-testid="new-column-btn"
                 onClick={() => setShowNewColumn((p) => !p)}
-                className="flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                className="flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
               >
                 <Columns3 className="h-3.5 w-3.5" />
                 <span>Add Column</span>
@@ -2577,7 +2601,7 @@ export function PatchworkApp({
                   setNewTicketColumnId(getDefaultNewTicketColumnId(boardData.columns));
                   setShowNewTicket(true);
                 }}
-                className="flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded bg-[var(--pw-accent)] px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+                className="flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded bg-[var(--ob-accent)] px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>New Ticket</span>
@@ -2594,7 +2618,7 @@ export function PatchworkApp({
         </header>
 
         {errorBanner && (
-          <div className="flex items-center justify-between border-b border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-[var(--pw-urgent)]">
+          <div className="flex items-center justify-between border-b border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-[var(--ob-urgent)]">
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{errorBanner}</span>
@@ -2613,7 +2637,7 @@ export function PatchworkApp({
         {showNewColumn && boardData && (
           <form
             onSubmit={handleCreateColumn}
-            className="flex items-center gap-2 border-b border-[var(--pw-border)] bg-[var(--pw-surface-muted)] px-4 py-2"
+            className="flex items-center gap-2 border-b border-[var(--ob-border)] bg-[var(--ob-surface-muted)] px-4 py-2"
           >
             <span className="font-mono text-xs font-semibold">NEW COLUMN:</span>
             <input
@@ -2623,7 +2647,7 @@ export function PatchworkApp({
               value={newColumnName}
               onChange={(e) => setNewColumnName(e.target.value)}
               placeholder="Column name (e.g. QA Verification)"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs"
             />
             <input
               data-testid="new-column-wip-input"
@@ -2632,19 +2656,19 @@ export function PatchworkApp({
               value={newColumnWip}
               onChange={(e) => setNewColumnWip(e.target.value)}
               placeholder="WIP limit (optional)"
-              className="w-36 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 font-mono text-xs"
+              className="w-36 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 font-mono text-xs"
             />
             <button
               type="submit"
               data-testid="create-column-submit"
-              className="rounded bg-[var(--pw-accent)] px-3 py-1 text-xs font-semibold text-white"
+              className="rounded bg-[var(--ob-accent)] px-3 py-1 text-xs font-semibold text-white"
             >
               Create Column
             </button>
             <button
               type="button"
               onClick={() => setShowNewColumn(false)}
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs"
             >
               Cancel
             </button>
@@ -2691,7 +2715,7 @@ export function PatchworkApp({
                   }}
                 />
               ) : (
-                <div className="p-8 text-center text-sm text-[var(--pw-ink-secondary)]">
+                <div className="p-8 text-center text-sm text-[var(--ob-ink-secondary)]">
                   Organization admin role is required to view organization-wide analytics.
                 </div>
               )}
@@ -2700,11 +2724,11 @@ export function PatchworkApp({
             <BoardSkeleton />
           ) : !boardData ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-              <div className="max-w-md space-y-4 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-[var(--pw-shadow)]">
+              <div className="max-w-md space-y-4 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-[var(--ob-shadow)]">
                 <h2 className="text-base font-semibold">
                   {orgs.length === 0 ? "Set up your workspace" : "No board selected"}
                 </h2>
-                <p className="text-xs leading-relaxed text-[var(--pw-ink-secondary)]">
+                <p className="text-xs leading-relaxed text-[var(--ob-ink-secondary)]">
                   {orgs.length === 0
                     ? "Create an organization, team, and board from the sidebar to start tracking tickets."
                     : "Pick a board from the sidebar, or create a new project and board to start tracking work."}
@@ -2713,7 +2737,7 @@ export function PatchworkApp({
                   <button
                     type="button"
                     onClick={() => setShowNewOrg(true)}
-                    className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+                    className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
                   >
                     + Create Organization
                   </button>
@@ -2732,14 +2756,14 @@ export function PatchworkApp({
                     data-testid="board-header"
                     role="status"
                     aria-live="polite"
-                    className="flex items-center justify-between gap-2 border-b border-[var(--pw-border)] bg-[var(--pw-surface)] px-4 py-1.5 text-xs text-[var(--pw-ink-muted)]"
+                    className="flex items-center justify-between gap-2 border-b border-[var(--ob-border)] bg-[var(--ob-surface)] px-4 py-1.5 text-xs text-[var(--ob-ink-muted)]"
                   >
                     <span>Updates paused. Refresh to reconnect.</span>
                     <button
                       type="button"
                       data-testid="sse-reconnect-now"
                       onClick={() => reconnectSseRef.current?.()}
-                      className="font-medium text-[var(--pw-accent)] hover:underline"
+                      className="font-medium text-[var(--ob-accent)] hover:underline"
                     >
                       Reconnect now
                     </button>
@@ -2748,24 +2772,24 @@ export function PatchworkApp({
                 {boardFilters && (
                   <div
                     data-testid="active-board-filters"
-                    className="flex items-center justify-between gap-2 border-b border-[var(--pw-border)] bg-[var(--pw-surface-muted)] px-4 py-1.5 text-xs"
+                    className="flex items-center justify-between gap-2 border-b border-[var(--ob-border)] bg-[var(--ob-surface-muted)] px-4 py-1.5 text-xs"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase text-[var(--pw-ink-muted)]">
+                      <span className="font-mono text-[10px] uppercase text-[var(--ob-ink-muted)]">
                         Active Filters:
                       </span>
                       {boardFilters.priority && (
-                        <span className="rounded bg-[var(--pw-surface)] px-2 py-0.5 font-mono text-[11px] border border-[var(--pw-border)]">
+                        <span className="rounded bg-[var(--ob-surface)] px-2 py-0.5 font-mono text-[11px] border border-[var(--ob-border)]">
                           priority:{boardFilters.priority}
                         </span>
                       )}
                       {boardFilters.assignee && (
-                        <span className="rounded bg-[var(--pw-surface)] px-2 py-0.5 font-mono text-[11px] border border-[var(--pw-border)]">
+                        <span className="rounded bg-[var(--ob-surface)] px-2 py-0.5 font-mono text-[11px] border border-[var(--ob-border)]">
                           assignee:{boardFilters.assignee}
                         </span>
                       )}
                       {boardFilters.label && (
-                        <span className="rounded bg-[var(--pw-surface)] px-2 py-0.5 font-mono text-[11px] border border-[var(--pw-border)]">
+                        <span className="rounded bg-[var(--ob-surface)] px-2 py-0.5 font-mono text-[11px] border border-[var(--ob-border)]">
                           label:{boardFilters.label}
                         </span>
                       )}
@@ -2773,7 +2797,7 @@ export function PatchworkApp({
                     <button
                       type="button"
                       onClick={() => setBoardFilters(null)}
-                      className="text-[11px] font-medium text-[var(--pw-accent)] hover:underline"
+                      className="text-[11px] font-medium text-[var(--ob-accent)] hover:underline"
                     >
                       Clear filters
                     </button>
@@ -2921,7 +2945,7 @@ export function PatchworkApp({
                 >
                   <aside
                     data-testid="ticket-detail-panel"
-                    className="flex w-full flex-col border-l border-[var(--pw-border)] bg-[var(--pw-surface)] shadow-[var(--pw-shadow)] overflow-y-auto"
+                    className="flex w-full flex-col border-l border-[var(--ob-border)] bg-[var(--ob-surface)] shadow-[var(--ob-shadow)] overflow-y-auto"
                   >
                     <RegionErrorBoundary regionName="ticket details">
                       {ticketLoading && (!ticketDetails || ticketDetails.ticket.id !== selectedTicketId) ? (
@@ -2929,11 +2953,11 @@ export function PatchworkApp({
                       ) : ticketDetails ? (
                         <>
                           {/* Panel Top Bar */}
-                          <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[var(--pw-border)] bg-[var(--pw-surface)] px-4 py-3">
+                          <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[var(--ob-border)] bg-[var(--ob-surface)] px-4 py-3">
                             <div className="flex min-w-0 items-center gap-2">
                               <span
                                 data-testid="detail-ticket-key"
-                                className="shrink-0 whitespace-nowrap rounded bg-[var(--pw-accent-soft)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--pw-accent)] tabular-nums"
+                                className="shrink-0 whitespace-nowrap rounded bg-[var(--ob-accent-soft)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ob-accent)] tabular-nums"
                               >
                                 {ticketDetails.ticket.key}
                               </span>
@@ -2972,7 +2996,7 @@ export function PatchworkApp({
                                 aria-label="Close ticket details"
                                 data-testid="close-detail-panel"
                                 onClick={() => setSelectedTicketId(null)}
-                                className="rounded p-1 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] hover:text-[var(--pw-ink)]"
+                                className="rounded p-1 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] hover:text-[var(--ob-ink)]"
                               >
                                 <X className="h-4 w-4" />
                               </button>
@@ -2990,7 +3014,7 @@ export function PatchworkApp({
                                     required
                                     value={editTitle}
                                     onChange={(e) => setEditTitle(e.target.value)}
-                                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-sm font-semibold"
+                                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-sm font-semibold"
                                   />
                                   <MentionTextarea
                                     data-testid="edit-ticket-desc-input"
@@ -2999,7 +3023,7 @@ export function PatchworkApp({
                                     value={editDesc}
                                     onChange={(val) => setEditDesc(val)}
                                     placeholder="Markdown description... (type @ to mention)"
-                                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2.5 font-mono text-xs"
+                                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2.5 font-mono text-xs"
                                   />
                                   <input
                                     data-testid="edit-ticket-labels-input"
@@ -3007,20 +3031,20 @@ export function PatchworkApp({
                                     value={editLabels}
                                     onChange={(e) => setEditLabels(e.target.value)}
                                     placeholder="Comma-separated labels (e.g. backend, security)"
-                                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-xs"
+                                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-xs"
                                   />
                                   <div className="flex gap-2">
                                     <button
                                       type="submit"
                                       data-testid="save-ticket-edits-btn"
-                                      className="rounded bg-[var(--pw-accent)] px-3 py-1 text-xs font-semibold text-white"
+                                      className="rounded bg-[var(--ob-accent)] px-3 py-1 text-xs font-semibold text-white"
                                     >
                                       Save Changes
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => setEditingTicketFields(false)}
-                                      className="rounded border border-[var(--pw-border)] px-3 py-1 text-xs"
+                                      className="rounded border border-[var(--ob-border)] px-3 py-1 text-xs"
                                     >
                                       Cancel
                                     </button>
@@ -3031,7 +3055,7 @@ export function PatchworkApp({
                                   <div className="flex items-start justify-between gap-2">
                                     <h2
                                       data-testid="detail-ticket-title"
-                                      className="text-base font-semibold tracking-tight text-[var(--pw-ink)]"
+                                      className="text-base font-semibold tracking-tight text-[var(--ob-ink)]"
                                     >
                                       {ticketDetails.ticket.title}
                                     </h2>
@@ -3040,14 +3064,14 @@ export function PatchworkApp({
                                         type="button"
                                         data-testid="edit-ticket-btn"
                                         onClick={() => setEditingTicketFields(true)}
-                                        className="shrink-0 rounded border border-[var(--pw-border)] px-2 py-0.5 text-xs text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                                        className="shrink-0 rounded border border-[var(--ob-border)] px-2 py-0.5 text-xs text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                                       >
                                         Edit
                                       </button>
                                     )}
                                   </div>
 
-                                  <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-[var(--pw-ink-secondary)]">
+                                  <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-[var(--ob-ink-secondary)]">
                                     <div className="flex items-center gap-1.5">
                                       <span className="font-mono text-[11px] uppercase">
                                         Assignee:
@@ -3061,7 +3085,7 @@ export function PatchworkApp({
                                             assigneeId: e.target.value || null,
                                           })
                                         }
-                                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-0.5 text-xs"
+                                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-0.5 text-xs"
                                       >
                                         <option value="">Unassigned</option>
                                         {boardData.members.map((m) => (
@@ -3093,12 +3117,12 @@ export function PatchworkApp({
                                               : null,
                                           })
                                         }
-                                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-0.5 text-xs text-[var(--pw-ink)]"
+                                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-0.5 text-xs text-[var(--ob-ink)]"
                                       />
                                     </div>
                                   </div>
 
-                                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--pw-ink-secondary)]">
+                                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--ob-ink-secondary)]">
                                     <div className="flex items-center gap-1.5">
                                       <span className="font-mono text-[11px] uppercase">
                                         Status:
@@ -3111,7 +3135,7 @@ export function PatchworkApp({
                                         onChange={(e) =>
                                           handleMoveTicket(ticketDetails.ticket.id, e.target.value)
                                         }
-                                        className="min-w-0 max-w-[140px] truncate rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-0.5 text-xs"
+                                        className="min-w-0 max-w-[140px] truncate rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-0.5 text-xs"
                                       >
                                         {boardData.columns.map((c, cIdx) => {
                                           const currentTicketColIdx = boardData.columns.findIndex(
@@ -3155,7 +3179,7 @@ export function PatchworkApp({
                                             priority: e.target.value as TicketItem["priority"],
                                           })
                                         }
-                                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-0.5 text-xs"
+                                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-0.5 text-xs"
                                       >
                                         <option value="urgent">Urgent</option>
                                         <option value="high">High</option>
@@ -3167,11 +3191,11 @@ export function PatchworkApp({
                                   </div>
 
                                   {ticketDetails.ticket.labels.length > 0 && (
-                                    <div className="mt-2 flex flex-wrap gap-1 text-[var(--pw-ink-secondary)]">
+                                    <div className="mt-2 flex flex-wrap gap-1 text-[var(--ob-ink-secondary)]">
                                       {ticketDetails.ticket.labels.map((lbl) => (
                                         <span
                                           key={lbl}
-                                          className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono text-[10px]"
+                                          className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono text-[10px]"
                                         >
                                           {lbl}
                                         </span>
@@ -3179,7 +3203,7 @@ export function PatchworkApp({
                                     </div>
                                   )}
 
-                                  <div className="mt-4 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3">
+                                  <div className="mt-4 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3">
                                     <MarkdownView content={ticketDetails.ticket.description} />
                                   </div>
                                 </div>
@@ -3198,9 +3222,9 @@ export function PatchworkApp({
                             {/* GitHub / GitLab Links Section */}
                             <section
                               data-testid="ticket-links-section"
-                              className="space-y-2 border-t border-[var(--pw-border)] pt-4"
+                              className="space-y-2 border-t border-[var(--ob-border)] pt-4"
                             >
-                              <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pw-ink-secondary)]">
+                              <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ob-ink-secondary)]">
                                 <GitPullRequest className="h-3.5 w-3.5" />
                                 GitHub & GitLab Links ({ticketDetails.links.length})
                               </h3>
@@ -3213,12 +3237,12 @@ export function PatchworkApp({
                                     value={linkUrl}
                                     onChange={(e) => setLinkUrl(e.target.value)}
                                     placeholder="https://github.com/org/repo/pull/42 or https://gitlab.com/..."
-                                    className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 font-mono text-xs"
+                                    className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 font-mono text-xs"
                                   />
                                   <button
                                     type="submit"
                                     data-testid="add-link-btn"
-                                    className="rounded bg-[var(--pw-accent)] px-3 py-1 text-xs font-semibold text-white"
+                                    className="rounded bg-[var(--ob-accent)] px-3 py-1 text-xs font-semibold text-white"
                                   >
                                     Attach Link
                                   </button>
@@ -3230,24 +3254,24 @@ export function PatchworkApp({
                                   <div
                                     key={lnk.id}
                                     data-testid={`ticket-link-item-${lnk.externalRef}`}
-                                    className="flex items-center justify-between gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+                                    className="flex items-center justify-between gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
                                   >
                                     <div className="flex items-center gap-2 min-w-0">
-                                      <span className="rounded bg-[var(--pw-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                                      <span className="rounded bg-[var(--ob-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
                                         {lnk.provider} · {lnk.kind}
                                       </span>
                                       <a
                                         href={lnk.url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="font-medium text-[var(--pw-ink)] hover:text-[var(--pw-accent)] truncate flex items-center gap-1"
+                                        className="font-medium text-[var(--ob-ink)] hover:text-[var(--ob-accent)] truncate flex items-center gap-1"
                                       >
                                         <span className="truncate">{lnk.title}</span>
                                         <ExternalLink className="h-3 w-3 shrink-0" />
                                       </a>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
-                                      <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--pw-success)]">
+                                      <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--ob-success)]">
                                         {lnk.status}
                                       </span>
                                       {canMutateTickets && (
@@ -3255,7 +3279,7 @@ export function PatchworkApp({
                                           type="button"
                                           data-testid={`remove-link-${lnk.id}`}
                                           onClick={() => handleRemoveLink(lnk.id)}
-                                          className="text-[var(--pw-ink-muted)] hover:text-[var(--pw-urgent)]"
+                                          className="text-[var(--ob-ink-muted)] hover:text-[var(--ob-urgent)]"
                                           title="Remove Link"
                                         >
                                           <Trash2 className="h-3.5 w-3.5" />
@@ -3270,15 +3294,15 @@ export function PatchworkApp({
                             {/* MinIO File Attachments Section */}
                             <section
                               data-testid="ticket-attachments-section"
-                              className="space-y-2 border-t border-[var(--pw-border)] pt-4"
+                              className="space-y-2 border-t border-[var(--ob-border)] pt-4"
                             >
                               <div className="flex items-center justify-between">
-                                <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pw-ink-secondary)]">
+                                <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ob-ink-secondary)]">
                                   <Paperclip className="h-3.5 w-3.5" />
                                   Attachments ({ticketDetails.attachments.length})
                                 </h3>
                                 {canMutateTickets && (
-                                  <label className="cursor-pointer rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--pw-surface-hover)]">
+                                  <label className="cursor-pointer rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--ob-surface-hover)]">
                                     <span>
                                       {uploadingAttachment ? "Uploading..." : "+ Upload File"}
                                     </span>
@@ -3297,17 +3321,17 @@ export function PatchworkApp({
                                   <div
                                     key={att.id}
                                     data-testid={`attachment-item-${att.filename}`}
-                                    className="flex items-center justify-between rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+                                    className="flex items-center justify-between rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
                                   >
                                     <a
                                       href={att.downloadUrl}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="font-mono text-xs text-[var(--pw-accent)] underline truncate"
+                                      className="font-mono text-xs text-[var(--ob-accent)] underline truncate"
                                     >
                                       {att.filename}
                                     </a>
-                                    <span className="font-mono text-[10px] text-[var(--pw-ink-muted)] tabular-nums">
+                                    <span className="font-mono text-[10px] text-[var(--ob-ink-muted)] tabular-nums">
                                       {Math.max(1, Math.round(att.sizeBytes / 1024))} KB
                                     </span>
                                   </div>
@@ -3318,9 +3342,9 @@ export function PatchworkApp({
                             {/* Markdown Comments Section */}
                             <section
                               data-testid="ticket-comments-section"
-                              className="space-y-3 border-t border-[var(--pw-border)] pt-4"
+                              className="space-y-3 border-t border-[var(--ob-border)] pt-4"
                             >
-                              <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pw-ink-secondary)]">
+                              <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ob-ink-secondary)]">
                                 <MessageSquare className="h-3.5 w-3.5" />
                                 Comments ({ticketDetails.comments.length})
                               </h3>
@@ -3341,12 +3365,12 @@ export function PatchworkApp({
                                     onChange={(val) => setCommentBody(val)}
                                     onTyping={notifyTyping}
                                     placeholder="Write a markdown comment... (type @ to mention)"
-                                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2.5 text-xs"
+                                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2.5 text-xs"
                                   />
                                   <button
                                     type="submit"
                                     data-testid="comment-submit-btn"
-                                    className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white"
+                                    className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white"
                                   >
                                     Post Comment
                                   </button>
@@ -3367,12 +3391,12 @@ export function PatchworkApp({
                                       id={`comment-${c.id}`}
                                       data-testid="comment-item"
                                       className={`rounded border p-2.5 transition-colors ${isHighlighted
-                                        ? "border-[var(--pw-accent)] bg-[var(--pw-accent-soft)]/40"
-                                        : "border-[var(--pw-border)] bg-[var(--pw-bg)]"
+                                        ? "border-[var(--ob-accent)] bg-[var(--ob-accent-soft)]/40"
+                                        : "border-[var(--ob-border)] bg-[var(--ob-bg)]"
                                         }`}
                                     >
-                                      <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--pw-ink-secondary)]">
-                                        <span className="font-semibold text-[var(--pw-ink)]">
+                                      <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--ob-ink-secondary)]">
+                                        <span className="font-semibold text-[var(--ob-ink)]">
                                           {c.author.name}
                                         </span>
                                         <div className="flex items-center gap-2">
@@ -3383,7 +3407,7 @@ export function PatchworkApp({
                                                 setEditingCommentId(c.id);
                                                 setEditingCommentBody(c.body);
                                               }}
-                                              className="text-[10px] font-medium text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)]"
+                                              className="text-[10px] font-medium text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)]"
                                             >
                                               Edit
                                             </button>
@@ -3406,19 +3430,19 @@ export function PatchworkApp({
                                             ticketId={ticketDetails.ticket.id}
                                             value={editingCommentBody}
                                             onChange={(val) => setEditingCommentBody(val)}
-                                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs"
+                                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs"
                                           />
                                           <div className="flex gap-1.5">
                                             <button
                                               type="submit"
-                                              className="rounded bg-[var(--pw-accent)] px-2.5 py-1 text-[11px] font-semibold text-white"
+                                              className="rounded bg-[var(--ob-accent)] px-2.5 py-1 text-[11px] font-semibold text-white"
                                             >
                                               Save
                                             </button>
                                             <button
                                               type="button"
                                               onClick={() => setEditingCommentId(null)}
-                                              className="rounded border border-[var(--pw-border)] px-2.5 py-1 text-[11px]"
+                                              className="rounded border border-[var(--ob-border)] px-2.5 py-1 text-[11px]"
                                             >
                                               Cancel
                                             </button>
@@ -3439,9 +3463,9 @@ export function PatchworkApp({
                             {/* Activity History Section */}
                             <section
                               data-testid="activity-history-list"
-                              className="space-y-2 border-t border-[var(--pw-border)] pt-4"
+                              className="space-y-2 border-t border-[var(--ob-border)] pt-4"
                             >
-                              <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pw-ink-secondary)]">
+                              <h3 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ob-ink-secondary)]">
                                 <Activity className="h-3.5 w-3.5" />
                                 Activity Log ({ticketDetails.activities.length})
                               </h3>
@@ -3449,25 +3473,25 @@ export function PatchworkApp({
                                 {ticketDetails.activities.map((act) => (
                                   <div
                                     key={act.id}
-                                    className="flex items-start justify-between gap-2 rounded border border-[var(--pw-border)]/60 bg-[var(--pw-bg)] px-2.5 py-1.5 text-[11px]"
+                                    className="flex items-start justify-between gap-2 rounded border border-[var(--ob-border)]/60 bg-[var(--ob-bg)] px-2.5 py-1.5 text-[11px]"
                                   >
                                     <div>
-                                      <span className="font-medium text-[var(--pw-ink)]">
+                                      <span className="font-medium text-[var(--ob-ink)]">
                                         {act.actor?.name || "System"}
                                       </span>{" "}
-                                      <span className="font-mono text-[var(--pw-accent)]">
+                                      <span className="font-mono text-[var(--ob-accent)]">
                                         {act.action}
                                       </span>
                                       {act.action === "ticket.moved" &&
                                         Boolean(act.details.toColumnName) && (
-                                          <span className="text-[var(--pw-ink-secondary)]">
+                                          <span className="text-[var(--ob-ink-secondary)]">
                                             {" "}
                                             ({String(act.details.fromColumnName || "")} to{" "}
                                             {String(act.details.toColumnName)})
                                           </span>
                                         )}
                                     </div>
-                                    <span className="font-mono text-[10px] text-[var(--pw-ink-muted)] tabular-nums shrink-0">
+                                    <span className="font-mono text-[10px] text-[var(--ob-ink-muted)] tabular-nums shrink-0">
                                       {new Date(act.createdAt).toLocaleTimeString([], {
                                         hour: "2-digit",
                                         minute: "2-digit",
@@ -3494,16 +3518,16 @@ export function PatchworkApp({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div
             data-testid="new-ticket-modal"
-            className="w-full max-w-lg rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5 shadow-[var(--pw-shadow)]"
+            className="w-full max-w-lg rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 shadow-[var(--ob-shadow)]"
           >
-            <div className="flex items-center justify-between border-b border-[var(--pw-border)] pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-[var(--ob-border)] pb-3 mb-4">
               <h2 className="text-sm font-semibold">
                 Create Ticket in {boardData.project.key}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowNewTicket(false)}
-                className="text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)]"
+                className="text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -3512,7 +3536,7 @@ export function PatchworkApp({
             <form onSubmit={handleCreateTicket} className="space-y-3">
               {boardTemplates.length > 0 && (
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Apply Template (optional)
                   </label>
                   <select
@@ -3525,7 +3549,7 @@ export function PatchworkApp({
                       setNewTicketPriority(tpl.priority);
                       if (tpl.labels.length > 0) setNewTicketLabels(tpl.labels.join(", "));
                     }}
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                   >
                     <option value="">Blank ticket</option>
                     {boardTemplates.map((tpl) => (
@@ -3537,7 +3561,7 @@ export function PatchworkApp({
                 </div>
               )}
               <div>
-                <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                   Title
                 </label>
                 <input
@@ -3547,12 +3571,12 @@ export function PatchworkApp({
                   value={newTicketTitle}
                   onChange={(e) => setNewTicketTitle(e.target.value)}
                   placeholder="Implement SSE backpressure handling"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-sm"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                   Description (Markdown)
                 </label>
                 <textarea
@@ -3561,13 +3585,13 @@ export function PatchworkApp({
                   value={newTicketDesc}
                   onChange={(e) => setNewTicketDesc(e.target.value)}
                   placeholder="### Context&#10;Details and reproduction steps..."
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2.5 font-mono text-xs"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2.5 font-mono text-xs"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Column
                   </label>
                   <select
@@ -3577,7 +3601,7 @@ export function PatchworkApp({
                       getDefaultNewTicketColumnId(boardData.columns)
                     }
                     onChange={(e) => setNewTicketColumnId(e.target.value)}
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
                   >
                     {boardData.columns.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -3599,7 +3623,7 @@ export function PatchworkApp({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Priority
                   </label>
                   <select
@@ -3610,7 +3634,7 @@ export function PatchworkApp({
                         e.target.value as TicketItem["priority"]
                       )
                     }
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
                   >
                     <option value="urgent">Urgent</option>
                     <option value="high">High</option>
@@ -3621,13 +3645,13 @@ export function PatchworkApp({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Assignee
                   </label>
                   <select
                     value={newTicketAssigneeId}
                     onChange={(e) => setNewTicketAssigneeId(e.target.value)}
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
                   >
                     <option value="">Unassigned</option>
                     {boardData.members.map((m) => (
@@ -3640,7 +3664,7 @@ export function PatchworkApp({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                   Labels (comma-separated)
                 </label>
                 <input
@@ -3649,12 +3673,12 @@ export function PatchworkApp({
                   value={newTicketLabels}
                   onChange={(e) => setNewTicketLabels(e.target.value)}
                   placeholder="realtime, postgres, backend"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 font-mono text-xs"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 font-mono text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                   Due Date (optional)
                 </label>
                 <input
@@ -3662,7 +3686,7 @@ export function PatchworkApp({
                   type="date"
                   value={newTicketDueDate}
                   onChange={(e) => setNewTicketDueDate(e.target.value)}
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs text-[var(--ob-ink)]"
                 />
               </div>
 
@@ -3670,14 +3694,14 @@ export function PatchworkApp({
                 <button
                   type="button"
                   onClick={() => setShowNewTicket(false)}
-                  className="rounded border border-[var(--pw-border)] px-3 py-1.5 text-xs"
+                  className="rounded border border-[var(--ob-border)] px-3 py-1.5 text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   data-testid="create-ticket-submit"
-                  className="rounded bg-[var(--pw-accent)] px-4 py-1.5 text-xs font-semibold text-white"
+                  className="rounded bg-[var(--ob-accent)] px-4 py-1.5 text-xs font-semibold text-white"
                 >
                   Create Ticket
                 </button>
@@ -3693,13 +3717,13 @@ export function PatchworkApp({
           data-testid="team-members-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5 shadow-[var(--pw-shadow)]">
-            <div className="flex items-center justify-between border-b border-[var(--pw-border)] pb-3 mb-4">
+          <div className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 shadow-[var(--ob-shadow)]">
+            <div className="flex items-center justify-between border-b border-[var(--ob-border)] pb-3 mb-4">
               <div>
                 <h2 className="text-sm font-semibold">
                   Team Access & Accounts · {activeTeam.name}
                 </h2>
-                <p className="font-mono text-[10px] text-[var(--pw-ink-secondary)]">
+                <p className="font-mono text-[10px] text-[var(--ob-ink-secondary)]">
                   {activeOrg?.orgRole === "admin"
                     ? "ORG ADMIN · CAN PROVISION ADMIN, LEAD, MEMBER, VIEWER"
                     : activeTeam.effectiveRole === "lead"
@@ -3711,7 +3735,7 @@ export function PatchworkApp({
                 type="button"
                 data-testid="close-team-members-modal"
                 onClick={() => setShowTeamMembersModal(false)}
-                className="text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)]"
+                className="text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -3719,14 +3743,14 @@ export function PatchworkApp({
 
             {canEditStructure && (
               <div className="mb-4">
-                <div className="mb-3 flex rounded border border-[var(--pw-border)] bg-[var(--pw-surface-muted)] p-0.5 text-xs">
+                <div className="mb-3 flex rounded border border-[var(--ob-border)] bg-[var(--ob-surface-muted)] p-0.5 text-xs">
                   <button
                     type="button"
                     data-testid="provision-tab-create"
                     onClick={() => setProvisionMode("create")}
                     className={`flex-1 rounded px-2.5 py-1 font-medium transition ${provisionMode === "create"
-                      ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] shadow-xs"
-                      : "text-[var(--pw-ink-secondary)]"
+                      ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] shadow-xs"
+                      : "text-[var(--ob-ink-secondary)]"
                       }`}
                   >
                     Create New Account
@@ -3736,8 +3760,8 @@ export function PatchworkApp({
                     data-testid="provision-tab-assign"
                     onClick={() => setProvisionMode("assign")}
                     className={`flex-1 rounded px-2.5 py-1 font-medium transition ${provisionMode === "assign"
-                      ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] shadow-xs"
-                      : "text-[var(--pw-ink-secondary)]"
+                      ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] shadow-xs"
+                      : "text-[var(--ob-ink-secondary)]"
                       }`}
                   >
                     Assign Existing User
@@ -3747,7 +3771,7 @@ export function PatchworkApp({
                 {provisionMode === "create" ? (
                   <form
                     onSubmit={handleProvisionTeamMember}
-                    className="space-y-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3"
+                    className="space-y-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3"
                   >
                     <div className="grid grid-cols-2 gap-2">
                       <input
@@ -3757,7 +3781,7 @@ export function PatchworkApp({
                         value={provisionName}
                         onChange={(e) => setProvisionName(e.target.value)}
                         placeholder="Full name..."
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                       />
                       <input
                         data-testid="provision-email-input"
@@ -3769,9 +3793,9 @@ export function PatchworkApp({
                           setProvisionEmailError(null);
                         }}
                         placeholder="user@org.dev"
-                        className={`rounded border bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs ${provisionEmailError
+                        className={`rounded border bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs ${provisionEmailError
                           ? "border-red-500 focus:border-red-500"
-                          : "border-[var(--pw-border)]"
+                          : "border-[var(--ob-border)]"
                           }`}
                       />
                       {provisionEmailError && (
@@ -3792,7 +3816,7 @@ export function PatchworkApp({
                         value={provisionPassword}
                         onChange={(e) => setProvisionPassword(e.target.value)}
                         placeholder="Initial password (8+ chars)"
-                        className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                        className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                       />
                       <select
                         data-testid="provision-role-select"
@@ -3806,7 +3830,7 @@ export function PatchworkApp({
                             | "viewer"
                           )
                         }
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 font-mono text-xs"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 font-mono text-xs"
                       >
                         {activeOrg?.orgRole === "admin" && (
                           <option value="admin">admin</option>
@@ -3818,7 +3842,7 @@ export function PatchworkApp({
                       <button
                         type="submit"
                         data-testid="provision-submit-btn"
-                        className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white"
+                        className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         Create
                       </button>
@@ -3827,7 +3851,7 @@ export function PatchworkApp({
                 ) : (
                   <form
                     onSubmit={handleInviteTeamMember}
-                    className="flex flex-col gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3"
+                    className="flex flex-col gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3"
                   >
                     <div className="flex gap-1.5">
                       <input
@@ -3840,9 +3864,9 @@ export function PatchworkApp({
                           setInviteEmailError(null);
                         }}
                         placeholder="Registered user email..."
-                        className={`flex-1 rounded border bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs ${inviteEmailError
+                        className={`flex-1 rounded border bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs ${inviteEmailError
                           ? "border-red-500 focus:border-red-500"
-                          : "border-[var(--pw-border)]"
+                          : "border-[var(--ob-border)]"
                           }`}
                       />
                       <select
@@ -3857,7 +3881,7 @@ export function PatchworkApp({
                             | "viewer"
                           )
                         }
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 font-mono text-xs"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 font-mono text-xs"
                       >
                         {activeOrg?.orgRole === "admin" && (
                           <option value="admin">admin</option>
@@ -3869,7 +3893,7 @@ export function PatchworkApp({
                       <button
                         type="submit"
                         data-testid="assign-submit-btn"
-                        className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white"
+                        className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         Assign
                       </button>
@@ -3895,17 +3919,17 @@ export function PatchworkApp({
                 <div
                   key={m.id}
                   data-testid={`team-member-row-${m.email}`}
-                  className="flex items-center justify-between rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-xs"
                 >
                   <div>
                     <div className="font-medium">{m.name}</div>
-                    <div className="font-mono text-[11px] text-[var(--pw-ink-secondary)]">
+                    <div className="font-mono text-[11px] text-[var(--ob-ink-secondary)]">
                       {m.email}
                     </div>
                   </div>
                   <span
                     data-testid={`team-member-role-${m.email}`}
-                    className="rounded bg-[var(--pw-surface-muted)] px-2 py-0.5 font-mono text-[10px] uppercase"
+                    className="rounded bg-[var(--ob-surface-muted)] px-2 py-0.5 font-mono text-[10px] uppercase"
                   >
                     {m.role}
                   </span>
@@ -3919,13 +3943,13 @@ export function PatchworkApp({
       {/* Keyboard Shortcuts Modal */}
       {showShortcutsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5 shadow-[var(--pw-shadow)]">
-            <div className="flex items-center justify-between border-b border-[var(--pw-border)] pb-3 mb-3">
+          <div className="w-full max-w-sm rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 shadow-[var(--ob-shadow)]">
+            <div className="flex items-center justify-between border-b border-[var(--ob-border)] pb-3 mb-3">
               <h2 className="text-sm font-semibold">Keyboard Shortcuts</h2>
               <button
                 type="button"
                 onClick={() => setShowShortcutsModal(false)}
-                className="text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)]"
+                className="text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -3933,42 +3957,42 @@ export function PatchworkApp({
             <div className="space-y-2 text-xs">
               <div className="flex justify-between">
                 <span>Open Command Bar</span>
-                <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono">
+                <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono">
                   / or {formatShortcut(shortcuts.openPalette)}
                 </kbd>
               </div>
               <div className="flex justify-between">
                 <span>Command Bar Help</span>
-                <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono">
+                <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono">
                   {formatShortcut(shortcuts.paletteHelp)}
                 </kbd>
               </div>
               <div className="flex justify-between">
                 <span>New Ticket</span>
-                <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono">
+                <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono">
                   {formatShortcut(shortcuts.newTicket)}
                 </kbd>
               </div>
               <div className="flex justify-between">
                 <span>Toggle Navigation Sidebar</span>
-                <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono">
+                <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono">
                   {formatShortcut(shortcuts.toggleSidebar)}
                 </kbd>
               </div>
               <div className="flex justify-between">
                 <span>Close Panel / Dialog</span>
-                <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono">
+                <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono">
                   Esc
                 </kbd>
               </div>
-              <div className="pt-2 border-t border-[var(--pw-border)] flex justify-end">
+              <div className="pt-2 border-t border-[var(--ob-border)] flex justify-end">
                 <button
                   type="button"
                   onClick={() => {
                     setShowShortcutsModal(false);
                     setShowUserSettings(true);
                   }}
-                  className="text-xs font-medium text-[var(--pw-accent)] hover:underline"
+                  className="text-xs font-medium text-[var(--ob-accent)] hover:underline"
                 >
                   Customize Shortcuts...
                 </button>
@@ -4038,10 +4062,10 @@ export function PatchworkApp({
                 setDarkMode(next);
                 if (next) {
                   document.documentElement.classList.add("dark");
-                  localStorage.setItem("patchwork_theme", "dark");
+                  localStorage.setItem("oddbrick_theme", "dark");
                 } else {
                   document.documentElement.classList.remove("dark");
-                  localStorage.setItem("patchwork_theme", "light");
+                  localStorage.setItem("oddbrick_theme", "light");
                 }
               }
             }}

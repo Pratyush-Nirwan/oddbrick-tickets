@@ -18,7 +18,7 @@ import { detectInstallState, formatStateTable } from "../scripts/setup/state-det
 import { runRepair } from "../scripts/setup/repair.mjs";
 
 function createTempRepoCopy({ includeLocksAndBuildInfo = true } = {}): string {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "patchwork-ver-test-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "oddbrick-tickets-ver-test-"));
   const root = process.cwd();
   const files = [
     "package.json",
@@ -84,7 +84,7 @@ describe(`Single-Source Versioning (${PKG_DISPLAY_VERSION})`, () => {
   });
 
   it("installer state-detect formats displayVersion and Repair flags an older installed version", async () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "patchwork-upgrade-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "oddbrick-tickets-upgrade-"));
     try {
       const state = await detectInstallState({
         projectDir: tmp,
@@ -101,7 +101,7 @@ describe(`Single-Source Versioning (${PKG_DISPLAY_VERSION})`, () => {
       const table = formatStateTable(state);
       expect(table).toContain(PKG_DISPLAY_VERSION);
       expect(table).toContain("Upgrade available: run migrations");
-      expect(table).toContain("https://getpatchwork.in/documentation/operations/backups-and-upgrades/");
+      expect(table).toContain("https://tickets.oddbrick.in/documentation/operations/backups-and-upgrades/");
 
       const repair = await runRepair({
         projectDir: tmp,
@@ -113,7 +113,7 @@ describe(`Single-Source Versioning (${PKG_DISPLAY_VERSION})`, () => {
       expect(
         repair.manualActions.some((m) =>
           m.includes("Upgrade available: run migrations") &&
-          m.includes("https://getpatchwork.in/documentation/operations/backups-and-upgrades/")
+          m.includes("https://tickets.oddbrick.in/documentation/operations/backups-and-upgrades/")
         )
       ).toBe(true);
     } finally {

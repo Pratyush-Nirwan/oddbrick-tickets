@@ -132,11 +132,11 @@ export async function provisionDatabase({
   superuserUrl = "postgres://postgres:postgres@localhost:5432/postgres",
   host = "localhost",
   port = 5432,
-  dbName = "patchwork",
-  dbUser = "patchwork",
+  dbName = "oddbrick",
+  dbUser = "oddbrick",
   dbPassword,
   createTestDb = false,
-  testDbName = "patchwork_test",
+  testDbName = "oddbrick_test",
   allowPeerSudo = false,
   confirmPeerSudo,
 }) {
@@ -228,7 +228,7 @@ export async function provisionDatabase({
       );
     }
 
-    // 3. Create patchwork_test database only when in development mode
+    // 3. Create oddbrick_test database only when in development mode
     if (createTestDb && testDbName && testDbName !== dbName) {
       const testCheck = await adminClient.query(
         "SELECT 1 FROM pg_database WHERE datname = $1",
@@ -522,7 +522,7 @@ export async function resolveDuplicateUserEmails(client, logsDir = path.join(pro
 
     const lines = [
       `================================================================================`,
-      `PATCHWORK DATABASE MIGRATION: DUPLICATE EMAIL AUDIT REPORT`,
+      `TICKETS BY ODDBRICK DATABASE MIGRATION: DUPLICATE EMAIL AUDIT REPORT`,
       `Generated at: ${new Date().toISOString()}`,
       `Duplicate email groups resolved: ${resolutions.length}`,
       `Total duplicate accounts renamed: ${totalRenamed}`,

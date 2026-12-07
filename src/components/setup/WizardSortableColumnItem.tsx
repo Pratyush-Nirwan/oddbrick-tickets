@@ -42,8 +42,8 @@ export function WizardSortableColumnItem({
       style={style}
       className={`w-64 shrink-0 rounded border p-2.5 space-y-2 transition ${
         isDragging
-          ? "border-dashed border-[var(--pw-accent)] bg-[var(--pw-surface-muted)] opacity-60"
-          : "border-[var(--pw-border)] bg-[var(--pw-surface)]"
+          ? "border-dashed border-[var(--ob-accent)] bg-[var(--ob-surface-muted)] opacity-60"
+          : "border-[var(--ob-border)] bg-[var(--ob-surface)]"
       }`}
     >
       <div className="flex items-center justify-between gap-1.5">
@@ -54,18 +54,18 @@ export function WizardSortableColumnItem({
             {...listeners}
             data-testid={`setup-board-${boardIndex}-col-drag-${columnIndex}`}
             aria-label={`Drag to reorder column ${col.name || "column"}`}
-            className="cursor-grab active:cursor-grabbing p-1 text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)] rounded"
+            className="cursor-grab active:cursor-grabbing p-1 text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)] rounded"
           >
             <GripVertical className="h-3.5 w-3.5" />
           </button>
-          <span className="font-mono text-[10px] uppercase text-[var(--pw-ink-muted)]">
+          <span className="font-mono text-[10px] uppercase text-[var(--ob-ink-muted)]">
             Col {columnIndex + 1}
           </span>
         </div>
         <button
           type="button"
           onClick={onDelete}
-          className="rounded p-1 text-[var(--pw-ink-muted)] hover:text-[var(--pw-urgent)]"
+          className="rounded p-1 text-[var(--ob-ink-muted)] hover:text-[var(--ob-urgent)]"
           title="Remove Column"
         >
           <Trash2 className="h-3 w-3" />
@@ -73,7 +73,7 @@ export function WizardSortableColumnItem({
       </div>
 
       <div>
-        <label className="block text-[10px] font-medium text-[var(--pw-ink-secondary)] mb-0.5">
+        <label className="block text-[10px] font-medium text-[var(--ob-ink-secondary)] mb-0.5">
           Name
         </label>
         <input
@@ -82,13 +82,13 @@ export function WizardSortableColumnItem({
           value={col.name}
           onChange={(e) => onUpdate({ ...col, name: e.target.value })}
           placeholder="Column name"
-          className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+          className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="block text-[10px] font-medium text-[var(--pw-ink-secondary)] mb-0.5">
+          <label className="block text-[10px] font-medium text-[var(--ob-ink-secondary)] mb-0.5">
             WIP Limit
           </label>
           <input
@@ -103,18 +103,18 @@ export function WizardSortableColumnItem({
               })
             }
             placeholder="No limit"
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 font-mono text-xs"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 font-mono text-xs"
           />
         </div>
         <div>
-          <label className="block text-[10px] font-medium text-[var(--pw-ink-secondary)] mb-0.5">
+          <label className="block text-[10px] font-medium text-[var(--ob-ink-secondary)] mb-0.5">
             Color
           </label>
           <input
             type="color"
             value={col.color || "#64748B"}
             onChange={(e) => onUpdate({ ...col, color: e.target.value })}
-            className="h-7 w-full cursor-pointer rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-0.5"
+            className="h-7 w-full cursor-pointer rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-0.5"
           />
         </div>
       </div>

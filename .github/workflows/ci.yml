@@ -16,15 +16,15 @@ jobs:
         os: [ubuntu-latest, windows-latest]
 
     env:
-      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/patchwork_test
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/oddbrick_test
       S3_ENDPOINT: http://127.0.0.1:9000
       MINIO_PUBLIC_URL: http://127.0.0.1:9000
       S3_REGION: us-east-1
       S3_ACCESS_KEY: minioadmin
       S3_SECRET_KEY: minioadmin
-      S3_BUCKET: patchwork-test
-      SESSION_SECRET: patchwork-ci-session-secret-32-bytes-minimum
-      CSRF_SECRET: patchwork-ci-csrf-secret-32-bytes-minimum-key
+      S3_BUCKET: oddbrick-tickets-test
+      SESSION_SECRET: oddbrick-tickets-ci-session-secret-32-bytes-minimum
+      CSRF_SECRET: oddbrick-tickets-ci-csrf-secret-32-bytes-minimum-key
       TOKEN_ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 
     steps:
@@ -45,7 +45,7 @@ jobs:
         run: |
           sudo systemctl start postgresql
           sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres';"
-          sudo -u postgres psql -tc "SELECT 1 FROM pg_database WHERE datname='patchwork_test'" | grep -q 1 || sudo -u postgres createdb patchwork_test
+          sudo -u postgres psql -tc "SELECT 1 FROM pg_database WHERE datname='oddbrick_test'" | grep -q 1 || sudo -u postgres createdb oddbrick_test
 
       - name: Start native PostgreSQL (Windows)
         if: runner.os == 'Windows'
@@ -66,8 +66,8 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Failed to authenticate as postgres on Windows runner" }
             $env:PGPASSWORD = "postgres"
           }
-          $dbExists = psql -h 127.0.0.1 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='patchwork_test'"
-          if (-not $dbExists -or $dbExists.Trim() -ne "1") { createdb -h 127.0.0.1 -U postgres patchwork_test }
+          $dbExists = psql -h 127.0.0.1 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='oddbrick_test'"
+          if (-not $dbExists -or $dbExists.Trim() -ne "1") { createdb -h 127.0.0.1 -U postgres oddbrick_test }
 
       - name: Download verified MinIO binary (Linux)
         if: runner.os == 'Linux'

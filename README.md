@@ -5,23 +5,23 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/logo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/logo-light.svg" />
-  <img alt="Patchwork logo" src="docs/assets/readme/logo-light.svg" height="52" />
+  <img alt="Tickets by Oddbrick logo" src="docs/assets/readme/logo-light.svg" height="52" />
 </picture>
 
 **Keyboard-first, self-hosted engineering ticketing.**
 
 Self-hosted ticketing for engineering orgs with teams, projects, and Kanban boards — no Docker required.
 
-![Version v0.9.0-beta](https://img.shields.io/badge/version-v0.9.0--beta-C84317?style=flat-square) ![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-1D242E?style=flat-square) ![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square) ![Platforms Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2563EB?style=flat-square) ![Status beta](https://img.shields.io/badge/status-beta-D97706?style=flat-square) [![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/patchwork.openrepos.org.json&style=flat-square)](https://patchwork.openrepos.org/)
+![Version v0.9.0-beta](https://img.shields.io/badge/version-v0.9.0--beta-C84317?style=flat-square) ![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-1D242E?style=flat-square) ![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square) ![Platforms Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2563EB?style=flat-square) ![Status beta](https://img.shields.io/badge/status-beta-D97706?style=flat-square) [![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/oddbrick-tickets.openrepos.org.json&style=flat-square)](https://oddbrick-tickets.openrepos.org/)
 
-[Documentation](https://getpatchwork.in/) · [Quick Start](#quick-start) · [Features](#features) · [Contributing](CONTRIBUTING.md)
+[Documentation](https://tickets.oddbrick.in/) · [Quick Start](#quick-start) · [Features](#features) · [Contributing](CONTRIBUTING.md)
 
 <br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-board-dark.webp" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/hero-board-light.webp" />
-  <img alt="Patchwork Kanban board showing columns, WIP capacity gauges, and seeded engineering tickets" src="docs/assets/readme/hero-board-light.webp" width="880" />
+  <img alt="Tickets by Oddbrick Kanban board showing columns, WIP capacity gauges, and seeded engineering tickets" src="docs/assets/readme/hero-board-light.webp" width="880" />
 </picture>
 
 </div>
@@ -31,11 +31,11 @@ Self-hosted ticketing for engineering orgs with teams, projects, and Kanban boar
 
 | Ticket Panel | Command Bar & Slash Commands |
 | :---: | :---: |
-| <img alt="Patchwork ticket detail slide-over panel with markdown description, comments, and labels" src="docs/assets/readme/ticket-panel-light.webp" width="430" /> | <img alt="Patchwork Spotlight command bar with slash command ghost hints" src="docs/assets/readme/command-palette-light.webp" width="430" /> |
+| <img alt="Tickets by Oddbrick ticket detail slide-over panel with markdown description, comments, and labels" src="docs/assets/readme/ticket-panel-light.webp" width="430" /> | <img alt="Tickets by Oddbrick Spotlight command bar with slash command ghost hints" src="docs/assets/readme/command-palette-light.webp" width="430" /> |
 
 | Full-Text Search | System Configuration (Dark Mode) |
 | :---: | :---: |
-| <img alt="Patchwork scoped full-text search results across tickets and attachments" src="docs/assets/readme/search-light.webp" width="430" /> | <img alt="Patchwork System Configuration view in dark mode" src="docs/assets/readme/system-config-dark.webp" width="430" /> |
+| <img alt="Tickets by Oddbrick scoped full-text search results across tickets and attachments" src="docs/assets/readme/search-light.webp" width="430" /> | <img alt="Tickets by Oddbrick System Configuration view in dark mode" src="docs/assets/readme/system-config-dark.webp" width="430" /> |
 
 </details>
 
@@ -43,7 +43,7 @@ Self-hosted ticketing for engineering orgs with teams, projects, and Kanban boar
 
 ## Table of Contents
 
-- [Why Patchwork](#why-patchwork)
+- [Why Tickets by Oddbrick](#why-tickets-by-oddbrick)
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [Documentation](#documentation)
@@ -55,7 +55,7 @@ Self-hosted ticketing for engineering orgs with teams, projects, and Kanban boar
 
 ---
 
-## Why Patchwork
+## Why Tickets by Oddbrick
 
 - **Self-hosted and open source (AGPL-3.0)**: Run on your own hardware with full source access and no external SaaS lock-in.
 - **Built for multi-team orgs**: Strict `Organization -> Teams -> Projects -> Boards -> Tickets` hierarchy with server-enforced RBAC.
@@ -87,8 +87,8 @@ Self-hosted ticketing for engineering orgs with teams, projects, and Kanban boar
 <summary><strong>Windows (PowerShell)</strong></summary>
 
 ```powershell
-git clone https://github.com/Pratyush-Nirwan/patchwork.git
-cd patchwork
+git clone https://github.com/Pratyush-Nirwan/oddbrick-tickets.git
+cd oddbrick-tickets
 npm ci
 npm run setup
 ```
@@ -99,8 +99,8 @@ npm run setup
 <summary><strong>Linux (Ubuntu / Debian bash)</strong></summary>
 
 ```bash
-git clone https://github.com/Pratyush-Nirwan/patchwork.git
-cd patchwork
+git clone https://github.com/Pratyush-Nirwan/oddbrick-tickets.git
+cd oddbrick-tickets
 npm ci
 npm run setup
 ```
@@ -111,9 +111,9 @@ During a fresh install, `npm run setup` provisions PostgreSQL 18 (`./data/postgr
 
 ## Documentation
 
-- **Public docs**: [Patchwork Documentation](https://getpatchwork.in/)
+- **Public docs**: [Tickets by Oddbrick Documentation](https://tickets.oddbrick.in/)
 - **In-app docs**: `/documentation` (bundled with every install, served on the same origin)
-- **Key guides**: [Installation](https://getpatchwork.in/documentation/getting-started/installation/) · [Admin Guide](https://getpatchwork.in/documentation/admin-guide/system-configuration/) · [Command Reference](https://getpatchwork.in/documentation/reference/command-palette/) · [Troubleshooting](https://getpatchwork.in/documentation/operations/troubleshooting/)
+- **Key guides**: [Installation](https://tickets.oddbrick.in/documentation/getting-started/installation/) · [Admin Guide](https://tickets.oddbrick.in/documentation/admin-guide/system-configuration/) · [Command Reference](https://tickets.oddbrick.in/documentation/reference/command-palette/) · [Troubleshooting](https://tickets.oddbrick.in/documentation/operations/troubleshooting/)
 
 ---
 
@@ -136,12 +136,12 @@ flowchart LR
 | **Database & Search** | PostgreSQL 16+, Drizzle ORM, `tsvector` + GIN full-text search |
 | **Real-Time** | PostgreSQL `LISTEN/NOTIFY` over Server-Sent Events (`/api/events`) |
 | **Storage** | Official MinIO binary with S3 presigned URLs |
-| **Website & Docs** | [getpatchwork.in](https://getpatchwork.in/) ([`patchwork-website`](https://github.com/Pratyush-Nirwan/patchwork-website)) |
+| **Website & Docs** | [tickets.oddbrick.in](https://tickets.oddbrick.in/) ([`oddbrick-tickets-website`](https://github.com/Pratyush-Nirwan/oddbrick-tickets-website)) |
 
 ## Project Structure
 
 ```text
-patchwork/
+oddbrick-tickets/
 ├── deploy/ # Caddy, Nginx, and systemd service templates
 ├── docs/ # Specs, README template/assets, and internal reports
 ├── drizzle/ # Plain SQL database migrations
@@ -159,13 +159,13 @@ npm run seed -- --size small # Populate local dev database with sample data
 npm run verify              # Run full checks, unit/integration tests, build, and E2E
 ```
 
-See [Contributing & Extending](https://getpatchwork.in/documentation/development/contributing-and-extending/) for local database reset and release workflows.
+See [Contributing & Extending](https://tickets.oddbrick.in/documentation/development/contributing-and-extending/) for local database reset and release workflows.
 
 ---
 
 ## Status & Roadmap
 
-> **Beta software (v0.9.0-beta)**: Patchwork is pre-1.0 software. Features and data formats may change between releases — back up PostgreSQL, `.env`, and MinIO data before upgrading.
+> **Beta software (v0.9.0-beta)**: Tickets by Oddbrick is pre-1.0 software. Features and data formats may change between releases — back up PostgreSQL, `.env`, and MinIO data before upgrading.
 
 **v0.9.0-beta is feature-complete for v1.0.0.** Every capability intended for **v1.0.0** is now implemented; the only remaining step before v1.0.0 is real-world testing across live systems and organizations.
 
@@ -174,9 +174,9 @@ See [Contributing & Extending](https://getpatchwork.in/documentation/development
 - **Git and Developer Integrations**: Inbound GitHub and GitLab webhooks, Email-to-ticket and public intake form, Personal API tokens
 - **Security, Audit, and Operations**: Audit log viewer, Passkeys (WebAuthn), Backup and restore UI
 
-- **Try it & share feedback**: Install Patchwork on your own server or team workspace and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
+- **Try it & share feedback**: Install Tickets by Oddbrick on your own server or team workspace and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/oddbrick-tickets/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
 - **Out of scope**: Docker / container images, native desktop and mobile apps.
-- **Full details**: [Patchwork v1.0.0 Roadmap](https://getpatchwork.in/documentation/project/roadmap/)
+- **Full details**: [Tickets by Oddbrick v1.0.0 Roadmap](https://tickets.oddbrick.in/documentation/project/roadmap/)
 
 ## Contributing, Security & License
 

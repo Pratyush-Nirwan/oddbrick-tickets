@@ -38,12 +38,12 @@ function AuditLogSkeleton() {
       variant="surface"
       data-testid="audit-log-skeleton"
       aria-hidden="true"
-      className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] overflow-hidden"
+      className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] overflow-hidden"
     >
       {[0, 1, 2, 3, 4, 5].map((row) => (
         <div
           key={row}
-          className="flex items-center justify-between gap-3 border-b border-[var(--pw-border)] px-4 py-3 last:border-b-0"
+          className="flex items-center justify-between gap-3 border-b border-[var(--ob-border)] px-4 py-3 last:border-b-0"
         >
           <div className="flex items-center gap-3 min-w-0">
             <SkeletonChip width={128} height={22} />
@@ -83,7 +83,7 @@ function getActionBadgeClass(action: string): string {
   if (action.startsWith("passkey.") || action === "auth.passkey.login") {
     return "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300";
   }
-  return "border-[var(--pw-border)] bg-[var(--pw-bg)] text-[var(--pw-ink)]";
+  return "border-[var(--ob-border)] bg-[var(--ob-bg)] text-[var(--ob-ink)]";
 }
 
 export function AuditLogSection({
@@ -168,8 +168,8 @@ export function AuditLogSection({
       <div className="space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[var(--pw-ink)]">Audit Log</h2>
-            <p className="text-xs text-[var(--pw-ink-secondary)]">
+            <h2 className="text-base font-bold text-[var(--ob-ink)]">Audit Log</h2>
+            <p className="text-xs text-[var(--ob-ink-secondary)]">
               Append-only record of authentication events, passkey changes, role updates, exports, backups, and destructive actions.
             </p>
           </div>
@@ -177,7 +177,7 @@ export function AuditLogSection({
             <button
               type="button"
               onClick={loadLogs}
-              className="inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)]"
+              className="inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
@@ -186,7 +186,7 @@ export function AuditLogSection({
               type="button"
               onClick={handleExportCsv}
               data-testid="audit-export-csv"
-              className="inline-flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+              className="inline-flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -194,10 +194,10 @@ export function AuditLogSection({
           </div>
         </div>
 
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             <div className="relative lg:col-span-2">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[var(--pw-ink-tertiary)]" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[var(--ob-ink-tertiary)]" />
               <input
                 type="text"
                 value={q}
@@ -207,7 +207,7 @@ export function AuditLogSection({
                 }}
                 placeholder="Search actor email, action, or target..."
                 aria-label="Search audit logs"
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] pl-8 pr-2.5 py-1.5 text-xs text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] pl-8 pr-2.5 py-1.5 text-xs text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
               />
             </div>
 
@@ -218,7 +218,7 @@ export function AuditLogSection({
                 setPage(1);
               }}
               aria-label="Filter by action"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
             >
               <option value="">All events</option>
               {AUDIT_ACTIONS.map((act) => (
@@ -236,7 +236,7 @@ export function AuditLogSection({
                 setPage(1);
               }}
               aria-label="From date"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
             />
 
             <div className="flex items-center gap-2">
@@ -248,13 +248,13 @@ export function AuditLogSection({
                   setPage(1);
                 }}
                 aria-label="To date"
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
               />
               {(q || actionFilter || fromDate || toDate) && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="shrink-0 rounded border border-[var(--pw-border)] px-2 py-1.5 text-xs text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+                  className="shrink-0 rounded border border-[var(--ob-border)] px-2 py-1.5 text-xs text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
                 >
                   Clear
                 </button>
@@ -282,21 +282,21 @@ export function AuditLogSection({
           skeleton={<AuditLogSkeleton />}
         >
           {logs.length === 0 ? (
-            <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-8 text-center">
-              <ShieldCheck className="mx-auto h-7 w-7 text-[var(--pw-ink-tertiary)] mb-2" />
-              <p className="text-xs font-medium text-[var(--pw-ink)]">
+            <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-8 text-center">
+              <ShieldCheck className="mx-auto h-7 w-7 text-[var(--ob-ink-tertiary)] mb-2" />
+              <p className="text-xs font-medium text-[var(--ob-ink)]">
                 No matching audit events
               </p>
-              <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+              <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                 Events appear automatically when users sign in, change roles, manage passkeys, export data, or run backups.
               </p>
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] overflow-x-auto">
+              <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--pw-border)] bg-[var(--pw-surface-muted)] text-[11px] font-semibold text-[var(--pw-ink-secondary)]">
+                    <tr className="border-b border-[var(--ob-border)] bg-[var(--ob-surface-muted)] text-[11px] font-semibold text-[var(--ob-ink-secondary)]">
                       <th className="px-3 py-2">When</th>
                       <th className="px-3 py-2">Event</th>
                       <th className="px-3 py-2">Who</th>
@@ -305,11 +305,11 @@ export function AuditLogSection({
                       <th className="px-3 py-2">IP</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--pw-border)] text-xs">
+                  <tbody className="divide-y divide-[var(--ob-border)] text-xs">
                     {logs.map((row) => (
-                      <tr key={row.id} className="hover:bg-[var(--pw-surface-muted)]/40">
+                      <tr key={row.id} className="hover:bg-[var(--ob-surface-muted)]/40">
                         <td
-                          className="px-3 py-2 whitespace-nowrap text-xs tabular-nums text-[var(--pw-ink-secondary)]"
+                          className="px-3 py-2 whitespace-nowrap text-xs tabular-nums text-[var(--ob-ink-secondary)]"
                           title={row.createdAt}
                         >
                           {formatTimestamp(row.createdAt)}
@@ -322,19 +322,19 @@ export function AuditLogSection({
                             {getAuditActionLabel(row.action)}
                           </span>
                         </td>
-                        <td className="px-3 py-2 whitespace-nowrap text-[var(--pw-ink)]">
+                        <td className="px-3 py-2 whitespace-nowrap text-[var(--ob-ink)]">
                           {row.actorEmail || row.actorId || "System"}
                         </td>
-                        <td className="px-3 py-2 whitespace-nowrap text-xs text-[var(--pw-ink-secondary)]">
+                        <td className="px-3 py-2 whitespace-nowrap text-xs text-[var(--ob-ink-secondary)]">
                           {formatAuditTarget(row.targetType, row.targetId)}
                         </td>
                         <td
-                          className="px-3 py-2 max-w-xs truncate text-xs text-[var(--pw-ink-secondary)]"
+                          className="px-3 py-2 max-w-xs truncate text-xs text-[var(--ob-ink-secondary)]"
                           title={JSON.stringify(row.metadata ?? {})}
                         >
                           {formatAuditDetails(row.metadata)}
                         </td>
-                        <td className="px-3 py-2 whitespace-nowrap font-mono text-[11px] text-[var(--pw-ink-tertiary)]">
+                        <td className="px-3 py-2 whitespace-nowrap font-mono text-[11px] text-[var(--ob-ink-tertiary)]">
                           {row.ipAddress || "—"}
                         </td>
                       </tr>
@@ -343,7 +343,7 @@ export function AuditLogSection({
                 </table>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[var(--pw-ink-secondary)]">
+              <div className="flex items-center justify-between text-xs text-[var(--ob-ink-secondary)]">
                 <span className="tabular-nums">
                   Showing page {pagination.page} of {pagination.totalPages} ({pagination.total} events)
                 </span>
@@ -352,7 +352,7 @@ export function AuditLogSection({
                     type="button"
                     disabled={pagination.page <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs disabled:opacity-40 hover:bg-[var(--pw-surface-muted)]"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs disabled:opacity-40 hover:bg-[var(--ob-surface-muted)]"
                   >
                     Previous
                   </button>
@@ -360,7 +360,7 @@ export function AuditLogSection({
                     type="button"
                     disabled={pagination.page >= pagination.totalPages}
                     onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs disabled:opacity-40 hover:bg-[var(--pw-surface-muted)]"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs disabled:opacity-40 hover:bg-[var(--ob-surface-muted)]"
                   >
                     Next
                   </button>

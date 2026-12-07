@@ -168,7 +168,7 @@ export function InboundAndIntakePanels({
   const formCols = columns.filter((c) => c.boardId === formBoardId);
 
   return (
-    <div className="space-y-6 pt-4 border-t border-[var(--pw-border)] text-xs">
+    <div className="space-y-6 pt-4 border-t border-[var(--ob-border)] text-xs">
       {error && (
         <div className="rounded border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
           <span>{error}</span>
@@ -186,19 +186,19 @@ export function InboundAndIntakePanels({
         isLoading={loading}
         hasData={!loading || Boolean(error)}
         skeleton={
-          <Surface variant="card" className="space-y-3 rounded border border-[var(--pw-border)] p-4" aria-hidden="true">
+          <Surface variant="card" className="space-y-3 rounded border border-[var(--ob-border)] p-4" aria-hidden="true">
             <Skeleton className="h-4 w-44" />
             <Skeleton className="h-16 w-full" />
           </Surface>
         }
       >
         {/* Inbound GitHub / GitLab Webhooks */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <GitPullRequest className="h-4 w-4 text-[var(--pw-accent)]" />
+            <GitPullRequest className="h-4 w-4 text-[var(--ob-accent)]" />
             <div>
-              <h3 className="font-semibold text-[var(--pw-ink)]">Inbound GitHub & GitLab Webhooks</h3>
-              <p className="text-[11px] text-[var(--pw-ink-secondary)]">
+              <h3 className="font-semibold text-[var(--ob-ink)]">Inbound GitHub & GitLab Webhooks</h3>
+              <p className="text-[11px] text-[var(--ob-ink-secondary)]">
                 Auto-link commits, PRs, and MRs mentioning a ticket key, with optional column transitions.
               </p>
             </div>
@@ -209,8 +209,8 @@ export function InboundAndIntakePanels({
               <div className="font-semibold text-emerald-700 dark:text-emerald-300">
                 Save this webhook URL & signing secret now (shown once):
               </div>
-              <div className="font-mono break-all text-[var(--pw-ink)]">URL: {revealedSecret.url}</div>
-              <div className="flex items-center gap-2 font-mono text-[var(--pw-ink)]">
+              <div className="font-mono break-all text-[var(--ob-ink)]">URL: {revealedSecret.url}</div>
+              <div className="flex items-center gap-2 font-mono text-[var(--ob-ink)]">
                 <span>Secret: {revealedSecret.secret}</span>
                 <button
                   type="button"
@@ -232,7 +232,7 @@ export function InboundAndIntakePanels({
               value={hookProvider}
               onChange={(e) => setHookProvider(e.target.value === "gitlab" ? "gitlab" : "github")}
               aria-label="Webhook provider"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
             >
               <option value="github">GitHub</option>
               <option value="gitlab">GitLab</option>
@@ -242,13 +242,13 @@ export function InboundAndIntakePanels({
               value={hookName}
               onChange={(e) => setHookName(e.target.value)}
               placeholder="Repo / webhook name"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
             />
             <select
               value={hookBoardId}
               onChange={(e) => setHookBoardId(e.target.value)}
               aria-label="Target board"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
             >
               {boards.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -259,13 +259,13 @@ export function InboundAndIntakePanels({
             <button
               type="submit"
               disabled={!hookName.trim() || !hookBoardId}
-              className="inline-flex items-center justify-center gap-1 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Webhook
             </button>
 
-            <label className="sm:col-span-4 flex flex-wrap items-center gap-3 text-[11px] text-[var(--pw-ink-secondary)]">
+            <label className="sm:col-span-4 flex flex-wrap items-center gap-3 text-[11px] text-[var(--ob-ink-secondary)]">
               <span className="inline-flex items-center gap-1.5">
                 <input
                   type="checkbox"
@@ -280,7 +280,7 @@ export function InboundAndIntakePanels({
                     value={hookReviewCol}
                     onChange={(e) => setHookReviewCol(e.target.value)}
                     aria-label="Review column"
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs"
                   >
                     <option value="">Review column (optional)</option>
                     {hookCols.map((c) => (
@@ -293,7 +293,7 @@ export function InboundAndIntakePanels({
                     value={hookDoneCol}
                     onChange={(e) => setHookDoneCol(e.target.value)}
                     aria-label="Done column"
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs"
                   >
                     <option value="">Done column (optional)</option>
                     {hookCols.map((c) => (
@@ -308,16 +308,16 @@ export function InboundAndIntakePanels({
           </form>
 
           {hooks.length === 0 ? (
-            <p className="text-[11px] text-[var(--pw-ink-tertiary)]">
+            <p className="text-[11px] text-[var(--ob-ink-tertiary)]">
               No inbound Git webhooks configured yet.
             </p>
           ) : (
-            <div className="divide-y divide-[var(--pw-border)] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+            <div className="divide-y divide-[var(--ob-border)] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)]">
               {hooks.map((h) => (
                 <div key={h.id} className="flex items-center justify-between gap-2 px-3 py-2">
                   <div>
-                    <span className="font-semibold text-[var(--pw-ink)]">{h.name}</span>{" "}
-                    <span className="rounded border border-[var(--pw-border)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                    <span className="font-semibold text-[var(--ob-ink)]">{h.name}</span>{" "}
+                    <span className="rounded border border-[var(--ob-border)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       {h.provider}
                     </span>
                     {h.autoTransition && (
@@ -336,7 +336,7 @@ export function InboundAndIntakePanels({
                       await loadAll();
                     }}
                     aria-label={`Delete ${h.name}`}
-                    className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                    className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -347,12 +347,12 @@ export function InboundAndIntakePanels({
         </div>
 
         {/* Public Intake Forms & Email Bridge */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <Inbox className="h-4 w-4 text-[var(--pw-accent)]" />
+            <Inbox className="h-4 w-4 text-[var(--ob-accent)]" />
             <div>
-              <h3 className="font-semibold text-[var(--pw-ink)]">Public Intake Forms & Email Bridge</h3>
-              <p className="text-[11px] text-[var(--pw-ink-secondary)]">
+              <h3 className="font-semibold text-[var(--ob-ink)]">Public Intake Forms & Email Bridge</h3>
+              <p className="text-[11px] text-[var(--ob-ink-secondary)]">
                 Accept external bug reports at <code className="font-mono">/intake/&lt;slug&gt;</code> or via <code className="font-mono">POST /api/intake/email</code>.
               </p>
             </div>
@@ -363,8 +363,8 @@ export function InboundAndIntakePanels({
               <div className="font-semibold text-emerald-700 dark:text-emerald-300">
                 Save this intake token now (shown once):
               </div>
-              <div className="font-mono break-all text-[var(--pw-ink)]">Form URL: {revealedIntake.url}</div>
-              <div className="flex items-center gap-2 font-mono text-[var(--pw-ink)]">
+              <div className="font-mono break-all text-[var(--ob-ink)]">Form URL: {revealedIntake.url}</div>
+              <div className="flex items-center gap-2 font-mono text-[var(--ob-ink)]">
                 <span>Token: {revealedIntake.token}</span>
                 <button
                   type="button"
@@ -387,14 +387,14 @@ export function InboundAndIntakePanels({
               value={formTitle}
               onChange={(e) => setFormTitle(e.target.value)}
               placeholder="Form title"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs"
             />
             <input
               type="text"
               value={formSlug}
               onChange={(e) => setFormSlug(e.target.value)}
               placeholder="slug (e.g. support)"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-xs"
             />
             <select
               value={formBoardId}
@@ -405,7 +405,7 @@ export function InboundAndIntakePanels({
                 setFormColumnId(first?.id || "");
               }}
               aria-label="Intake board"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
             >
               {boards.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -417,7 +417,7 @@ export function InboundAndIntakePanels({
               value={formColumnId}
               onChange={(e) => setFormColumnId(e.target.value)}
               aria-label="Intake column"
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1.5 text-xs"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1.5 text-xs"
             >
               {formCols.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -428,7 +428,7 @@ export function InboundAndIntakePanels({
             <button
               type="submit"
               disabled={!formTitle.trim() || !formSlug.trim() || !formBoardId || !formColumnId}
-              className="inline-flex items-center justify-center gap-1 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
               Create Form
@@ -436,16 +436,16 @@ export function InboundAndIntakePanels({
           </form>
 
           {forms.length === 0 ? (
-            <p className="text-[11px] text-[var(--pw-ink-tertiary)]">
+            <p className="text-[11px] text-[var(--ob-ink-tertiary)]">
               No intake forms configured yet.
             </p>
           ) : (
-            <div className="divide-y divide-[var(--pw-border)] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+            <div className="divide-y divide-[var(--ob-border)] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)]">
               {forms.map((f) => (
                 <div key={f.id} className="flex items-center justify-between gap-2 px-3 py-2">
                   <div>
-                    <span className="font-semibold text-[var(--pw-ink)]">{f.title}</span>{" "}
-                    <span className="font-mono text-[11px] text-[var(--pw-accent)]">/intake/{f.slug}</span>
+                    <span className="font-semibold text-[var(--ob-ink)]">{f.title}</span>{" "}
+                    <span className="font-mono text-[11px] text-[var(--ob-accent)]">/intake/{f.slug}</span>
                   </div>
                   <button
                     type="button"
@@ -457,7 +457,7 @@ export function InboundAndIntakePanels({
                       await loadAll();
                     }}
                     aria-label={`Delete ${f.title}`}
-                    className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                    className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

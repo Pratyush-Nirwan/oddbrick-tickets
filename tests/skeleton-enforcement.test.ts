@@ -8,7 +8,7 @@ const SCRIPT = path.resolve(process.cwd(), "scripts", "check-loading-states.mjs"
 const tempDirs: string[] = [];
 
 function makeTempWorkspace(files: Record<string, string>) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pw-loading-check-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ob-loading-check-"));
   tempDirs.push(dir);
   for (const [rel, content] of Object.entries(files)) {
     const full = path.join(dir, rel);

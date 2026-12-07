@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("External Documentation Links", () => {
-  test("login footer and workspace sidebar link to https://getpatchwork.in/documentation/", async ({
+  test("login footer and workspace sidebar link to https://tickets.oddbrick.in/documentation/", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -9,7 +9,7 @@ test.describe("External Documentation Links", () => {
 
     const loginDocs = page.getByTestId("login-docs-link");
     await expect(loginDocs).toBeVisible();
-    await expect(loginDocs).toHaveAttribute("href", "https://getpatchwork.in/documentation/");
+    await expect(loginDocs).toHaveAttribute("href", "https://tickets.oddbrick.in/documentation/");
     await expect(loginDocs).toHaveAttribute("target", "_blank");
 
     await page.getByTestId("auth-email-input").fill("alex.chen@example.com");
@@ -19,7 +19,7 @@ test.describe("External Documentation Links", () => {
 
     const sidebarDocs = page.getByTestId("nav-documentation");
     await expect(sidebarDocs).toBeVisible();
-    await expect(sidebarDocs).toHaveAttribute("href", "https://getpatchwork.in/documentation/");
+    await expect(sidebarDocs).toHaveAttribute("href", "https://tickets.oddbrick.in/documentation/");
     await expect(sidebarDocs).toHaveAttribute("target", "_blank");
   });
 });

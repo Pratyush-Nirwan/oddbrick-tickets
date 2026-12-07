@@ -1,20 +1,20 @@
-# Patchwork Skeleton & Loading State Audit
+# Tickets by Oddbrick Skeleton & Loading State Audit
 
-This document tracks every loading, initialization, and pending-data state across the Patchwork web app (`src/`) and documentation/marketing website (`website/src/`).
+This document tracks every loading, initialization, and pending-data state across the Tickets by Oddbrick web app (`src/`) and documentation/marketing website (`website/src/`).
 
 ## Detection Summary
 
 | Method | Scope | Findings |
 | --- | --- | --- |
 | 1. Static Search | `src/` and `website/src/` regex scan for loading text, spinners, `animate-spin`, `role="progressbar"`, `fallback={null}`, `loading.tsx` gaps, `<Image>`/`<img>` tags | 19 |
-| 2. Runtime Latency Sweep | Playwright sweep with `PATCHWORK_TEST_LATENCY_MS=1800` across roles (admin, team lead, member, viewer, unauthenticated) at 1440×900 & 390×844 in light & dark | 16 (verified against static + inventory) |
+| 2. Runtime Latency Sweep | Playwright sweep with `ODDBRICK_TEST_LATENCY_MS=1800` across roles (admin, team lead, member, viewer, unauthenticated) at 1440×900 & 390×844 in light & dark | 16 (verified against static + inventory) |
 | 3. Component Inventory by Screen | Full screen-by-screen audit (boot, auth, setup, dashboard/board, ticket panel, search, command palette, notifications, account settings, all 11 System Configuration sections, docs/website) | 28 |
 | 4. Component Library Scan | Shared primitives (`Skeleton`, `SkeletonRegion`, `Surface`, `MentionTextarea`, `TicketWatcherControls`, `NotificationInbox`, `HoldToConfirmButton`, tables, modals) | 8 |
 
 Cross-method reconciliation:
 - Static search caught explicit text literals (`Loading diagnostics...`, `Loading status...`, `Searching members...`, `Loading preferences...`, `Loading...` in Load More buttons) and spinners (`SearchSection.tsx:116`).
 - Component inventory caught **silent/blank fetches** that had no `loading` variable at all (`AppearanceSection`, `IntegrationsSection`, `DataBackupSection`, `DangerZoneSection` previews, `NotificationsSection` email logs & webhook deliveries, `StorageSection` orphan scan).
-- Component library scan caught hardcoded skeleton colors (`--pw-skeleton-base`, `bg-[var(--pw-rail-surface)]` in `WorkspaceSkeleton`), missing `Surface` wrappers, and missing `forced-colors` / `prefers-contrast: more` rules.
+- Component library scan caught hardcoded skeleton colors (`--ob-skeleton-base`, `bg-[var(--ob-rail-surface)]` in `WorkspaceSkeleton`), missing `Surface` wrappers, and missing `forced-colors` / `prefers-contrast: more` rules.
 
 ---
 
@@ -22,12 +22,12 @@ Cross-method reconciliation:
 
 | # | File / Route | Component | Method(s) | Current Behavior | Planned Skeleton / Fix | Verification / Allowlist | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `src/app/globals.css` | Global skeleton tokens | Library, Static | Hardcoded `--pw-skeleton-base` (`#E6E3DC` / `#1D252F`) and white-alpha highlight; no per-surface derivation, no `forced-colors` outline, no `prefers-contrast: more` boost | Surface-derived `--sk-surface`, `--sk-ink`, `--sk-base`, `--sk-shine` via `color-mix(in oklab, ...)` with solid fallbacks for every surface type in light & dark | `e2e/skeleton-audit.spec.ts` (OKLCH color & contrast suite) | Done |
+| 1 | `src/app/globals.css` | Global skeleton tokens | Library, Static | Hardcoded `--ob-skeleton-base` (`#E6E3DC` / `#1D252F`) and white-alpha highlight; no per-surface derivation, no `forced-colors` outline, no `prefers-contrast: more` boost | Surface-derived `--sk-surface`, `--sk-ink`, `--sk-base`, `--sk-shine` via `color-mix(in oklab, ...)` with solid fallbacks for every surface type in light & dark | `e2e/skeleton-audit.spec.ts` (OKLCH color & contrast suite) | Done |
 | 2 | `src/components/ui/skeleton.tsx` | `Surface`, `Skeleton`, `SkeletonRegion` | Library | No `Surface` primitive to propagate `--sk-surface` on nested containers; `Skeleton` uses global color regardless of background | Add `Surface` component (`data-sk-surface`) covering all surface variants (`page`, `surface`, `rail`, `card`, `panel`, `popover`, `dialog`, `table-header`, `table-row`, `table-stripe`, `table-hover`, `table-selected`, `input`, `toast`, `tooltip`, `command`, `code`, `accent`, `success`, `warning`, `destructive`, `info`, `chip`) | `tests/skeleton-enforcement.test.ts` + `e2e/skeleton-audit.spec.ts` | Done |
-| 3 | `src/components/skeletons/WorkspaceSkeleton.tsx` | `WorkspaceSkeleton` | Static, Inventory, Library | Manual `bg-[var(--pw-rail-surface)]` overrides on rail skeletons; `SkeletonCircle` in rail footer uses light-mode color on dark rail | Wrap rail in `<Surface variant="rail">`, header in `<Surface variant="surface">`, remove manual `bg-[var(--pw-rail-surface)]` overrides | `e2e/skeleton-audit.spec.ts` | Done |
+| 3 | `src/components/skeletons/WorkspaceSkeleton.tsx` | `WorkspaceSkeleton` | Static, Inventory, Library | Manual `bg-[var(--ob-rail-surface)]` overrides on rail skeletons; `SkeletonCircle` in rail footer uses light-mode color on dark rail | Wrap rail in `<Surface variant="rail">`, header in `<Surface variant="surface">`, remove manual `bg-[var(--ob-rail-surface)]` overrides | `e2e/skeleton-audit.spec.ts` | Done |
 | 4 | `src/components/skeletons/BoardSkeleton.tsx` | `BoardSkeleton` | Inventory, Library | Columns & cards do not set `--sk-surface` | Wrap column in `<Surface variant="surface">` and card in `<Surface variant="card">` | `e2e/skeleton-audit.spec.ts` | Done |
 | 5 | `src/components/skeletons/TicketPanelSkeleton.tsx` | `TicketPanelSkeleton` | Inventory, Runtime | Top bar skeleton still shows 3 controls on left (mismatch with updated header where Status/Priority moved under Assignee/Due Date) | Match exact ticket panel geometry: key on left, watchers + close on right; Assignee/Due Date + Status/Priority rows under title; wrap in `<Surface variant="surface">` & `<Surface variant="card">` | `e2e/skeleton-audit.spec.ts` (geometry parity) | Done |
-| 6 | `src/components/PatchworkApp.tsx` | Ticket detail drawer | Inventory, Runtime | Uses `ticketLoading` directly without anti-flash (`150ms` delay / `300ms` hold) or stale-while-revalidate when switching tickets | Use `SkeletonRegion` with `TicketPanelSkeleton` and `isRevalidating` progress bar | `e2e/skeleton-audit.spec.ts` | Done |
+| 6 | `src/components/TicketsApp.tsx` | Ticket detail drawer | Inventory, Runtime | Uses `ticketLoading` directly without anti-flash (`150ms` delay / `300ms` hold) or stale-while-revalidate when switching tickets | Use `SkeletonRegion` with `TicketPanelSkeleton` and `isRevalidating` progress bar | `e2e/skeleton-audit.spec.ts` | Done |
 | 7 | `src/components/MentionTextarea.tsx` | `@mention` picker dropdown | Static, Inventory, Runtime | Plain text `"Searching members..."` while fetching `/api/tickets/[id]/mentionable` | Replace with 3 compact `SkeletonCircle` + `Skeleton` rows inside `<Surface variant="popover">` with anti-flash `useAntiFlashLoading` | `e2e/skeleton-audit.spec.ts` | Done |
 | 8 | `src/components/NotificationInbox.tsx` | Notification list & Load More | Static, Inventory, Runtime | Initial load renders `<div className="min-h-[160px]" />` before 150ms; Load More button shows `"Loading..."` text instead of skeleton rows | Wrap popover in `<Surface variant="popover">`; when `loadingMore`, append 2 geometry-matched notification skeleton rows at bottom of list | `e2e/skeleton-audit.spec.ts` | Done |
 | 9 | `src/components/TicketWatcherControls.tsx` | Watchers popover Load More | Static, Inventory, Runtime | Load More button shows `"Loading..."` text | Wrap popover in `<Surface variant="popover">`; when `loadingMore`, render 2 watcher skeleton rows at end of list | `e2e/skeleton-audit.spec.ts` | Done |
@@ -54,7 +54,7 @@ Cross-method reconciliation:
 
 | File | Pattern | Justification |
 | --- | --- | --- |
-| `src/components/PatchworkApp.tsx` | `authPending ? "Authenticating..." : ...`, `authPending ? "Updating..." : ...`, `uploadingAttachment ? "Uploading..." : ...` | In-button user-initiated pending state (allowed exception) |
+| `src/components/TicketsApp.tsx` | `authPending ? "Authenticating..." : ...`, `authPending ? "Updating..." : ...`, `uploadingAttachment ? "Uploading..." : ...` | In-button user-initiated pending state (allowed exception) |
 | `src/components/system/SearchSection.tsx` | `<RefreshCw className={... animate-spin} />` + `"Rebuilding..."` | In-button user-initiated action spinner inside button (allowed exception) |
 | `src/components/system/*Section.tsx` & `UserModals.tsx` | `{pending ? "Saving..." : ...}`, `"Adding..."`, `"Resetting..."`, `"Importing..."` | In-button user-initiated pending state (allowed exception) |
 | `src/components/UserSettingsModal.tsx` | `{notifSaving ? "Saving..." : notifMsg}` | Short inline autosave status (allowed exception) |

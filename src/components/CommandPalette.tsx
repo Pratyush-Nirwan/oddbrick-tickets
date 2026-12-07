@@ -134,15 +134,15 @@ interface ArgSuggestion {
 }
 
 const DOCS_TOPICS: Array<{ slug: string; label: string; path: string }> = [
-  { slug: "quick-start", label: "Quick Start", path: "https://getpatchwork.in/documentation/getting-started/quick-start/" },
-  { slug: "installation", label: "Installation", path: "https://getpatchwork.in/documentation/getting-started/installation/" },
-  { slug: "setup-wizard", label: "Setup Wizard", path: "https://getpatchwork.in/documentation/getting-started/setup-wizard/" },
-  { slug: "domain-and-https", label: "Domain & HTTPS", path: "https://getpatchwork.in/documentation/getting-started/domain-and-https/" },
-  { slug: "command-palette", label: "Command Palette & Slash Commands", path: "https://getpatchwork.in/documentation/user-guide/command-palette/" },
-  { slug: "shortcuts", label: "Shortcuts & Themes", path: "https://getpatchwork.in/documentation/user-guide/shortcuts-and-themes/" },
-  { slug: "roles-and-permissions", label: "Roles & Permissions", path: "https://getpatchwork.in/documentation/reference/roles-and-permissions/" },
-  { slug: "configuration", label: "Configuration & Settings", path: "https://getpatchwork.in/documentation/reference/configuration/" },
-  { slug: "troubleshooting", label: "Troubleshooting & FAQ", path: "https://getpatchwork.in/documentation/operations/troubleshooting/" },
+  { slug: "quick-start", label: "Quick Start", path: "https://tickets.oddbrick.in/documentation/getting-started/quick-start/" },
+  { slug: "installation", label: "Installation", path: "https://tickets.oddbrick.in/documentation/getting-started/installation/" },
+  { slug: "setup-wizard", label: "Setup Wizard", path: "https://tickets.oddbrick.in/documentation/getting-started/setup-wizard/" },
+  { slug: "domain-and-https", label: "Domain & HTTPS", path: "https://tickets.oddbrick.in/documentation/getting-started/domain-and-https/" },
+  { slug: "command-palette", label: "Command Palette & Slash Commands", path: "https://tickets.oddbrick.in/documentation/user-guide/command-palette/" },
+  { slug: "shortcuts", label: "Shortcuts & Themes", path: "https://tickets.oddbrick.in/documentation/user-guide/shortcuts-and-themes/" },
+  { slug: "roles-and-permissions", label: "Roles & Permissions", path: "https://tickets.oddbrick.in/documentation/reference/roles-and-permissions/" },
+  { slug: "configuration", label: "Configuration & Settings", path: "https://tickets.oddbrick.in/documentation/reference/configuration/" },
+  { slug: "troubleshooting", label: "Troubleshooting & FAQ", path: "https://tickets.oddbrick.in/documentation/operations/troubleshooting/" },
 ];
 
 function argToPill(arg: CommandArgSpec, value = ""): SlashPillItem {
@@ -1550,7 +1550,7 @@ export function CommandPalette({
         case "notifications": {
           recordCommandHistory(user.id, rawInput, def);
           onOpenChange(false);
-          window.dispatchEvent(new CustomEvent("patchwork:open-notifications"));
+          window.dispatchEvent(new CustomEvent("oddbrick-tickets:open-notifications"));
           return;
         }
 
@@ -1561,7 +1561,7 @@ export function CommandPalette({
               (t) => t.slug === topic || t.slug.includes(topic) || t.label.toLowerCase().includes(topic)
             )
             : undefined;
-          const targetPath = matched ? matched.path : "https://getpatchwork.in/documentation/";
+          const targetPath = matched ? matched.path : "https://tickets.oddbrick.in/documentation/";
           recordCommandHistory(user.id, rawInput, def);
           onOpenChange(false);
           const opened = window.open(targetPath, "_blank", "noopener,noreferrer");
@@ -2213,7 +2213,7 @@ export function CommandPalette({
     >
       <Command
         shouldFilter={false}
-        label="Patchwork Command Bar"
+        label="Tickets by Oddbrick Command Bar"
         value={selectedItemValue}
         onValueChange={(v) => setSelectedItemValue(v)}
       >
@@ -2318,7 +2318,7 @@ export function CommandPalette({
           <div
             role="status"
             data-testid="command-arg-error"
-            className="border-b border-[var(--pw-border)] bg-[var(--pw-bg)] px-3.5 py-1.5 text-xs text-[var(--pw-ink-secondary)]"
+            className="border-b border-[var(--ob-border)] bg-[var(--ob-bg)] px-3.5 py-1.5 text-xs text-[var(--ob-ink-secondary)]"
           >
             {validationError.message}
           </div>
@@ -2332,7 +2332,7 @@ export function CommandPalette({
               ? "border-red-500/30 bg-red-500/10 text-red-500"
               : feedback.type === "ok"
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
-                : "border-[var(--pw-border)] bg-[var(--pw-bg)] text-[var(--pw-ink)]"
+                : "border-[var(--ob-border)] bg-[var(--ob-bg)] text-[var(--ob-ink)]"
               }`}
           >
             <span>{feedback.text}</span>
@@ -2356,14 +2356,14 @@ export function CommandPalette({
                 {pendingConfirm.ticketContext && (
                   <div
                     data-testid="command-confirm-context"
-                    className="text-[11px] text-[var(--pw-ink-secondary)]"
+                    className="text-[11px] text-[var(--ob-ink-secondary)]"
                   >
                     Board: {pendingConfirm.ticketContext.boardName} · Column:{" "}
                     {pendingConfirm.ticketContext.columnName} · Assignee:{" "}
                     {pendingConfirm.ticketContext.assigneeName}
                   </div>
                 )}
-                <div className="text-[11px] text-[var(--pw-ink-secondary)]">
+                <div className="text-[11px] text-[var(--ob-ink-secondary)]">
                   {pendingConfirm.def.name === "delete"
                     ? "This permanently deletes the ticket, its comments, and its attachments."
                     : pendingConfirm.def.name === "archive"
@@ -2381,7 +2381,7 @@ export function CommandPalette({
                   setPendingConfirm(null);
                   requestAnimationFrame(() => inputRef.current?.focus());
                 }}
-                className="min-h-[44px] sm:min-h-0 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)] focus-visible:outline-2 focus-visible:outline-[var(--pw-accent)]"
+                className="min-h-[44px] sm:min-h-0 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)] focus-visible:outline-2 focus-visible:outline-[var(--ob-accent)]"
               >
                 Cancel
               </button>
@@ -2407,7 +2407,7 @@ export function CommandPalette({
         {isSlashMode && !helpMode && activeCommandDef && activeArgHeader && (
           <div
             data-testid="command-active-arg-desc"
-            className="border-b border-[var(--pw-border)] px-3.5 py-1.5 text-[11px] text-[var(--pw-ink-secondary)]"
+            className="border-b border-[var(--ob-border)] px-3.5 py-1.5 text-[11px] text-[var(--ob-ink-secondary)]"
           >
             {activeArgHeader}
           </div>
@@ -2416,15 +2416,15 @@ export function CommandPalette({
         {helpMode && !helpDetailDef && (
           <div
             data-testid="command-help-view"
-            className="flex items-center justify-between border-b border-[var(--pw-border)] px-3.5 py-2"
+            className="flex items-center justify-between border-b border-[var(--ob-border)] px-3.5 py-2"
           >
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
               Command Reference & Search Filters
             </span>
             <button
               type="button"
               onClick={() => onHelpModeChange(false)}
-              className="text-[11px] text-[var(--pw-accent)] hover:underline"
+              className="text-[11px] text-[var(--ob-accent)] hover:underline"
             >
               Back to search
             </button>
@@ -2438,15 +2438,15 @@ export function CommandPalette({
                 type="button"
                 data-testid="command-help-back-btn"
                 onClick={() => setHelpDetailCmd(null)}
-                className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-[11px] text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-[11px] text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
               >
-                <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1 font-mono text-[10px]">
+                <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1 font-mono text-[10px]">
                   Esc
                 </kbd>
                 <span>Back</span>
               </button>
               <div className="flex items-center gap-1.5 text-[10px] font-mono">
-                <span className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 text-[var(--pw-ink-secondary)]">
+                <span className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 text-[var(--ob-ink-secondary)]">
                   role: {helpDetailDef.minRole}
                 </span>
                 {helpDetailDef.destructive && (
@@ -2462,35 +2462,35 @@ export function CommandPalette({
               </div>
             </div>
 
-            <div className="space-y-1 rounded-md border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3">
-              <div className="font-mono text-sm font-semibold text-[var(--pw-ink)]">
+            <div className="space-y-1 rounded-md border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3">
+              <div className="font-mono text-sm font-semibold text-[var(--ob-ink)]">
                 {helpDetailDef.usage}
               </div>
-              <div className="text-xs text-[var(--pw-ink-secondary)]">
+              <div className="text-xs text-[var(--ob-ink-secondary)]">
                 {helpDetailDef.description}
               </div>
             </div>
 
             {helpDetailDef.args.length > 0 && (
               <div className="space-y-1.5">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
                   Arguments
                 </div>
                 <div className="space-y-1">
                   {helpDetailDef.args.map((arg) => (
                     <div
                       key={arg.name}
-                      className="flex flex-wrap items-baseline justify-between gap-2 rounded border border-[var(--pw-border)] px-2.5 py-1.5 text-xs"
+                      className="flex flex-wrap items-baseline justify-between gap-2 rounded border border-[var(--ob-border)] px-2.5 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-semibold text-[var(--pw-ink)]">
+                        <span className="font-mono font-semibold text-[var(--ob-ink)]">
                           {arg.label}
                         </span>
-                        <span className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                        <span className="font-mono text-[10px] text-[var(--ob-ink-muted)]">
                           {arg.typeName} · {arg.required ? "required" : "optional"}
                         </span>
                       </div>
-                      <span className="text-[11px] text-[var(--pw-ink-secondary)]">
+                      <span className="text-[11px] text-[var(--ob-ink-secondary)]">
                         {arg.description}
                       </span>
                     </div>
@@ -2501,24 +2501,24 @@ export function CommandPalette({
 
             {helpDetailDef.options && helpDetailDef.options.length > 0 && (
               <div className="space-y-1.5">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
                   Options
                 </div>
                 <div className="space-y-1">
                   {helpDetailDef.options.map((opt) => (
                     <div
                       key={opt.key}
-                      className="flex flex-wrap items-baseline justify-between gap-2 rounded border border-[var(--pw-border)] px-2.5 py-1.5 text-xs"
+                      className="flex flex-wrap items-baseline justify-between gap-2 rounded border border-[var(--ob-border)] px-2.5 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-semibold text-[var(--pw-ink)]">
+                        <span className="font-mono font-semibold text-[var(--ob-ink)]">
                           {opt.key}: {opt.typeName}
                         </span>
-                        <span className="font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                        <span className="font-mono text-[10px] text-[var(--ob-ink-muted)]">
                           optional
                         </span>
                       </div>
-                      <span className="text-[11px] text-[var(--pw-ink-secondary)]">
+                      <span className="text-[11px] text-[var(--ob-ink-secondary)]">
                         {opt.description}
                       </span>
                     </div>
@@ -2529,7 +2529,7 @@ export function CommandPalette({
 
             {helpDetailDef.examples.length > 0 && (
               <div className="space-y-1.5">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pw-ink-muted)]">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ob-ink-muted)]">
                   Examples (click to insert)
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -2546,7 +2546,7 @@ export function CommandPalette({
                           requestAnimationFrame(() => inputRef.current?.focus());
                         }
                       }}
-                      className="min-h-[36px] sm:min-h-0 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 font-mono text-[11px] text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                      className="min-h-[36px] sm:min-h-0 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 font-mono text-[11px] text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                     >
                       {ex}
                     </button>
@@ -2580,14 +2580,14 @@ export function CommandPalette({
                       {getCommandIcon(cmd.name)}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono font-semibold text-[var(--pw-ink)]">
+                          <span className="font-mono font-semibold text-[var(--ob-ink)]">
                             /{cmd.name}
                           </span>
-                          <span className="truncate font-mono text-[11px] text-[var(--pw-ink-muted)]">
+                          <span className="truncate font-mono text-[11px] text-[var(--ob-ink-muted)]">
                             {cmd.usage}
                           </span>
                         </div>
-                        <div className="text-[11px] text-[var(--pw-ink-secondary)]">
+                        <div className="text-[11px] text-[var(--ob-ink-secondary)]">
                           {cmd.description}
                         </div>
                         {cmd.examples[0] && (
@@ -2602,7 +2602,7 @@ export function CommandPalette({
                                 requestAnimationFrame(() => inputRef.current?.focus());
                               }
                             }}
-                            className="mt-1 inline-flex cursor-pointer rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+                            className="mt-1 inline-flex cursor-pointer rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
                           >
                             e.g. {cmd.examples[0]}
                           </span>
@@ -2627,12 +2627,12 @@ export function CommandPalette({
                           onPointerMove={(e) => handlePointerMoveSelect(itemVal, e)}
                           onSelect={() => applyArgCompletion(s)}
                         >
-                          <Hash className="h-3.5 w-3.5 text-[var(--pw-ink-muted)]" />
-                          <span className="font-mono font-medium text-[var(--pw-ink)]">
+                          <Hash className="h-3.5 w-3.5 text-[var(--ob-ink-muted)]" />
+                          <span className="font-mono font-medium text-[var(--ob-ink)]">
                             {s.label}
                           </span>
                           {s.hint && (
-                            <span className="truncate text-[11px] text-[var(--pw-ink-muted)]">
+                            <span className="truncate text-[11px] text-[var(--ob-ink-muted)]">
                               {s.hint}
                             </span>
                           )}
@@ -2664,8 +2664,8 @@ export function CommandPalette({
                               }
                             }}
                           >
-                            <Terminal className="h-3.5 w-3.5 text-[var(--pw-ink-muted)]" />
-                            <span className="truncate font-mono text-[var(--pw-ink)]">
+                            <Terminal className="h-3.5 w-3.5 text-[var(--ob-ink-muted)]" />
+                            <span className="truncate font-mono text-[var(--ob-ink)]">
                               {entry}
                             </span>
                           </CommandItem>
@@ -2694,10 +2694,10 @@ export function CommandPalette({
                           {getCommandIcon(cmd.name)}
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono font-semibold text-[var(--pw-ink)]">
+                              <span className="font-mono font-semibold text-[var(--ob-ink)]">
                                 /{cmd.name}
                               </span>
-                              <span className="truncate text-[11px] text-[var(--pw-ink-secondary)]">
+                              <span className="truncate text-[11px] text-[var(--ob-ink-secondary)]">
                                 {cmd.description}
                               </span>
                             </div>
@@ -2728,15 +2728,15 @@ export function CommandPalette({
                       }}
                     >
                       {item.kind === "ticket" ? (
-                        <Ticket className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+                        <Ticket className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
                       ) : (
-                        <FolderKanban className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+                        <FolderKanban className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
                       )}
-                      <span className="truncate font-medium text-[var(--pw-ink)]">
+                      <span className="truncate font-medium text-[var(--ob-ink)]">
                         {item.label}
                       </span>
                       {item.sublabel && (
-                        <span className="ml-auto text-[11px] text-[var(--pw-ink-muted)]">
+                        <span className="ml-auto text-[11px] text-[var(--ob-ink-muted)]">
                           {item.sublabel}
                         </span>
                       )}
@@ -2762,10 +2762,10 @@ export function CommandPalette({
                     }}
                   >
                     {getCommandIcon(cmd.name)}
-                    <span className="font-mono font-semibold text-[var(--pw-ink)]">
+                    <span className="font-mono font-semibold text-[var(--ob-ink)]">
                       /{cmd.name}
                     </span>
-                    <span className="truncate text-[11px] text-[var(--pw-ink-secondary)]">
+                    <span className="truncate text-[11px] text-[var(--ob-ink-secondary)]">
                       {cmd.description}
                     </span>
                   </CommandItem>
@@ -2792,7 +2792,7 @@ export function CommandPalette({
                         if (!nr.redacted && nr.boardId) {
                           onSelectTicket(nr.boardId, nr.ticketId);
                         } else {
-                          window.dispatchEvent(new CustomEvent("patchwork:open-notifications"));
+                          window.dispatchEvent(new CustomEvent("oddbrick-tickets:open-notifications"));
                         }
                       }}
                     >
@@ -2825,19 +2825,19 @@ export function CommandPalette({
                         onOpenChange(false);
                       }}
                     >
-                      <Ticket className="h-3.5 w-3.5 shrink-0 text-[var(--pw-accent)]" />
+                      <Ticket className="h-3.5 w-3.5 shrink-0 text-[var(--ob-accent)]" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="rounded bg-[var(--pw-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--pw-accent)]">
+                          <span className="rounded bg-[var(--ob-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ob-accent)]">
                             {hit.ticketKey}
                           </span>
-                          <span className="truncate font-medium text-[var(--pw-ink)]">
+                          <span className="truncate font-medium text-[var(--ob-ink)]">
                             {hit.ticketTitle}
                           </span>
                         </div>
                         {hit.snippet && (
                           <div
-                            className="mt-0.5 truncate text-[11px] text-[var(--pw-ink-secondary)]"
+                            className="mt-0.5 truncate text-[11px] text-[var(--ob-ink-secondary)]"
                             dangerouslySetInnerHTML={{ __html: hit.snippet }}
                           />
                         )}
@@ -2859,18 +2859,18 @@ export function CommandPalette({
                         onOpenChange(false);
                       }}
                     >
-                      <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[var(--pw-ink-muted)]" />
+                      <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[var(--ob-ink-muted)]" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] font-semibold text-[var(--pw-accent)]">
+                          <span className="font-mono text-[10px] font-semibold text-[var(--ob-accent)]">
                             {hit.ticketKey}
                           </span>
-                          <span className="truncate font-medium text-[var(--pw-ink)]">
+                          <span className="truncate font-medium text-[var(--ob-ink)]">
                             {hit.ticketTitle}
                           </span>
                         </div>
                         <div
-                          className="mt-0.5 truncate text-[11px] text-[var(--pw-ink-secondary)]"
+                          className="mt-0.5 truncate text-[11px] text-[var(--ob-ink-secondary)]"
                           dangerouslySetInnerHTML={{ __html: hit.snippet }}
                         />
                       </div>
@@ -2891,18 +2891,18 @@ export function CommandPalette({
                         onOpenChange(false);
                       }}
                     >
-                      <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--pw-ink-muted)]" />
+                      <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--ob-ink-muted)]" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] font-semibold text-[var(--pw-accent)]">
+                          <span className="font-mono text-[10px] font-semibold text-[var(--ob-accent)]">
                             {hit.ticketKey}
                           </span>
-                          <span className="truncate font-medium text-[var(--pw-ink)]">
+                          <span className="truncate font-medium text-[var(--ob-ink)]">
                             {hit.filename || hit.ticketTitle}
                           </span>
                         </div>
                         <div
-                          className="mt-0.5 truncate text-[11px] text-[var(--pw-ink-secondary)]"
+                          className="mt-0.5 truncate text-[11px] text-[var(--ob-ink-secondary)]"
                           dangerouslySetInnerHTML={{ __html: hit.snippet }}
                         />
                       </div>
@@ -2929,12 +2929,12 @@ export function CommandPalette({
                         onOpenChange(false);
                       }}
                     >
-                      <FolderKanban className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
-                      <span className="font-mono text-[10px] font-semibold text-[var(--pw-accent)]">
+                      <FolderKanban className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
+                      <span className="font-mono text-[10px] font-semibold text-[var(--ob-accent)]">
                         {b.projectKey}
                       </span>
-                      <span className="font-medium text-[var(--pw-ink)]">{b.name}</span>
-                      <span className="ml-auto text-[11px] text-[var(--pw-ink-muted)]">
+                      <span className="font-medium text-[var(--ob-ink)]">{b.name}</span>
+                      <span className="ml-auto text-[11px] text-[var(--ob-ink-muted)]">
                         {b.teamName}
                       </span>
                     </CommandItem>
@@ -2957,12 +2957,12 @@ export function CommandPalette({
                           onOpenChange(false);
                         }}
                       >
-                        <LayoutGrid className="h-3.5 w-3.5 text-[var(--pw-ink-muted)]" />
-                        <span className="font-mono text-[10px] font-semibold text-[var(--pw-accent)]">
+                        <LayoutGrid className="h-3.5 w-3.5 text-[var(--ob-ink-muted)]" />
+                        <span className="font-mono text-[10px] font-semibold text-[var(--ob-accent)]">
                           {p.key}
                         </span>
-                        <span className="font-medium text-[var(--pw-ink)]">{p.name}</span>
-                        <span className="ml-auto text-[11px] text-[var(--pw-ink-muted)]">
+                        <span className="font-medium text-[var(--ob-ink)]">{p.name}</span>
+                        <span className="ml-auto text-[11px] text-[var(--ob-ink-muted)]">
                           {p.teamName}
                         </span>
                       </CommandItem>
@@ -2986,9 +2986,9 @@ export function CommandPalette({
                           onOpenChange(false);
                         }}
                       >
-                        <Users className="h-3.5 w-3.5 text-[var(--pw-ink-muted)]" />
-                        <span className="font-medium text-[var(--pw-ink)]">{tm.name}</span>
-                        <span className="ml-auto font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                        <Users className="h-3.5 w-3.5 text-[var(--ob-ink-muted)]" />
+                        <span className="font-medium text-[var(--ob-ink)]">{tm.name}</span>
+                        <span className="ml-auto font-mono text-[10px] text-[var(--ob-ink-muted)]">
                           {tm.slug}
                         </span>
                       </CommandItem>
@@ -3008,10 +3008,10 @@ export function CommandPalette({
                         onOpenChange(false);
                       }}
                     >
-                      <User className="h-3.5 w-3.5 text-[var(--pw-ink-muted)]" />
-                      <span className="font-medium text-[var(--pw-ink)]">{person.name}</span>
-                      <span className="text-[11px] text-[var(--pw-ink-muted)]">{person.email}</span>
-                      <span className="ml-auto text-[11px] text-[var(--pw-ink-muted)]">
+                      <User className="h-3.5 w-3.5 text-[var(--ob-ink-muted)]" />
+                      <span className="font-medium text-[var(--ob-ink)]">{person.name}</span>
+                      <span className="text-[11px] text-[var(--ob-ink-muted)]">{person.email}</span>
+                      <span className="ml-auto text-[11px] text-[var(--ob-ink-muted)]">
                         Filter board
                       </span>
                     </CommandItem>
@@ -3025,15 +3025,15 @@ export function CommandPalette({
                     value="nav-documentation"
                     onSelect={() => {
                       onOpenChange(false);
-                      const docsUrl = "https://getpatchwork.in/documentation/";
+                      const docsUrl = "https://tickets.oddbrick.in/documentation/";
                       const opened = window.open(docsUrl, "_blank", "noopener,noreferrer");
                       if (!opened) window.location.assign(docsUrl);
                     }}
                   >
-                    <BookOpen className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
-                    <span className="font-medium text-[var(--pw-ink)]">Documentation</span>
-                    <span className="ml-auto text-[11px] text-[var(--pw-ink-secondary)]">
-                      getpatchwork.in/documentation
+                    <BookOpen className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
+                    <span className="font-medium text-[var(--ob-ink)]">Documentation</span>
+                    <span className="ml-auto text-[11px] text-[var(--ob-ink-secondary)]">
+                      tickets.oddbrick.in/documentation
                     </span>
                   </CommandItem>
                 </CommandGroup>
@@ -3050,9 +3050,9 @@ export function CommandPalette({
                         onOpenChange(false);
                       }}
                     >
-                      <Tag className="h-3.5 w-3.5 text-[var(--pw-ink-muted)]" />
-                      <span className="font-medium text-[var(--pw-ink)]">{lbl.label}</span>
-                      <span className="ml-auto font-mono text-[10px] text-[var(--pw-ink-muted)]">
+                      <Tag className="h-3.5 w-3.5 text-[var(--ob-ink-muted)]" />
+                      <span className="font-medium text-[var(--ob-ink)]">{lbl.label}</span>
+                      <span className="ml-auto font-mono text-[10px] text-[var(--ob-ink-muted)]">
                         {lbl.count} tickets
                       </span>
                     </CommandItem>
@@ -3067,9 +3067,9 @@ export function CommandPalette({
           <div
             data-testid="command-mobile-accept"
             style={{ bottom: `${keyboardOffset}px` }}
-            className="sm:hidden sticky z-20 flex items-center justify-between gap-2 border-t border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5"
+            className="sm:hidden sticky z-20 flex items-center justify-between gap-2 border-t border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5"
           >
-            <span className="truncate text-[11px] text-[var(--pw-ink-secondary)]">
+            <span className="truncate text-[11px] text-[var(--ob-ink-secondary)]">
               {parsedSlash.isCommand && !parsedSlash.inArgumentMode && matchingCommands[0]
                 ? `/${matchingCommands[0].name}`
                 : argSuggestions[0]?.label || ""}
@@ -3086,28 +3086,28 @@ export function CommandPalette({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-[11px] text-[var(--pw-ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-[11px] text-[var(--ob-ink-muted)]">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1 font-mono text-[10px]">
                 ↑↓
               </kbd>{" "}
               navigate
             </span>
             <span>
-              <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1 font-mono text-[10px]">
                 Enter
               </kbd>{" "}
               select
             </span>
             <span>
-              <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1 font-mono text-[10px]">
                 Tab
               </kbd>{" "}
               complete
             </span>
             <span className="hidden sm:inline">
-              <kbd className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1 font-mono text-[10px]">
                 Shift+Enter
               </kbd>{" "}
               keep open
@@ -3116,7 +3116,7 @@ export function CommandPalette({
           <button
             type="button"
             onClick={() => onHelpModeChange(!helpMode)}
-            className="flex items-center gap-1 hover:text-[var(--pw-ink)]"
+            className="flex items-center gap-1 hover:text-[var(--ob-ink)]"
           >
             <HelpCircle className="h-3 w-3" />
             <span>Help ({formatShortcut(shortcuts.paletteHelp)})</span>

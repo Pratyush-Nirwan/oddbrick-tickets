@@ -11,7 +11,7 @@ import {
 import { checkVersionConsistency } from "./check-version.mjs";
 import { renderReadme } from "./docs/readme.mjs";
 
-const REPO_URL = "https://github.com/Pratyush-Nirwan/patchwork";
+const REPO_URL = "https://github.com/Pratyush-Nirwan/oddbrick-tickets";
 
 function updateReadmeBadge(repoRoot, displayVersion) {
   const templatePath = path.join(repoRoot, "docs", "README.template.md");
@@ -121,7 +121,7 @@ export function prepareRelease({
   const commands = [
     "git add -A",
     `git commit -m "chore(release): ${info.tag}"`,
-    `git tag -a ${info.tag} -m "Patchwork ${info.tag}"`,
+    `git tag -a ${info.tag} -m "Tickets by Oddbrick ${info.tag}"`,
     `git push && git push origin ${info.tag}`,
   ];
 

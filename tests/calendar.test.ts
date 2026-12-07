@@ -32,7 +32,7 @@ describe("Board Calendar View & Due Date Scheduling", () => {
       .insert(users)
       .values({
         name: "Calendar Tester",
-        email: `calendar-test-${Date.now()}@patchwork.dev`,
+        email: `calendar-test-${Date.now()}@oddbrick.dev`,
         passwordHash: pass,
       })
       .returning();

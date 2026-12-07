@@ -33,7 +33,7 @@ class UserNotificationHub {
 
     this.connecting = (async () => {
       const connectionString =
-        process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+        process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
       const client = new Client({ connectionString });
       client.on("error", () => {
         this.pgClient = null;
@@ -46,7 +46,7 @@ class UserNotificationHub {
         this.scheduleReconnect();
       });
       client.on("notification", (msg) => {
-        if (msg.channel === "patchwork_user_notifications" && msg.payload) {
+        if (msg.channel === "oddbrick_user_notifications" && msg.payload) {
           try {
             const parsed = JSON.parse(msg.payload) as {
               recipientId?: string;
@@ -68,7 +68,7 @@ class UserNotificationHub {
         }
       });
       await client.connect();
-      await client.query("LISTEN patchwork_user_notifications");
+      await client.query("LISTEN oddbrick_user_notifications");
       this.pgClient = client;
       this.connecting = null;
       this.reconnectAttempts = 0;

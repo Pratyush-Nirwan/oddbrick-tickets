@@ -8,7 +8,7 @@ import { checkReadme } from "../scripts/docs/readme-check.mjs";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 
 function createTempRepoFixture() {
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "patchwork-readme-test-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oddbrick-tickets-readme-test-"));
   fs.mkdirSync(path.join(tmpRoot, "docs", "assets", "readme"), { recursive: true });
 
   // Copy minimal files needed by renderReadme & checkReadme

@@ -879,23 +879,23 @@ export function SetupWizard() {
 
   if (forbiddenError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--pw-bg)] p-6 text-[var(--pw-ink)]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--ob-bg)] p-6 text-[var(--ob-ink)]">
         <div
           data-testid="setup-forbidden-banner"
-          className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-[var(--pw-shadow)]"
+          className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-[var(--ob-shadow)]"
         >
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--pw-urgent)]">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ob-urgent)]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>Setup Restricted to Administrator</span>
           </div>
-          <p className="mt-2 text-xs text-[var(--pw-ink-secondary)]">
+          <p className="mt-2 text-xs text-[var(--ob-ink-secondary)]">
             {forbiddenError}
           </p>
           <div className="mt-4 flex justify-end">
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+              className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign out and switch account</span>
@@ -907,33 +907,33 @@ export function SetupWizard() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--pw-bg)] text-[var(--pw-ink)] flex flex-col">
+    <div className="min-h-screen bg-[var(--ob-bg)] text-[var(--ob-ink)] flex flex-col">
       {/* Persistent Top Bar + Required Notice Banner */}
-      <header className="border-b border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] text-[var(--pw-rail-ink)]">
+      <header className="border-b border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] text-[var(--ob-rail-ink)]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded bg-[var(--pw-accent)] font-mono text-xs font-bold text-white">
+            <div className="flex h-7 w-7 items-center justify-center rounded bg-[var(--ob-accent)] font-mono text-xs font-bold text-white">
               PW
             </div>
             <h1 className="text-sm font-semibold text-white">
-              Patchwork First-Run Initialization
+              Tickets by Oddbrick First-Run Initialization
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
             <a
-              href={`https://getpatchwork.in/documentation/getting-started/${currentStep === 1 ? "installation" : "setup-wizard"}/`}
+              href={`https://tickets.oddbrick.in/documentation/getting-started/${currentStep === 1 ? "installation" : "setup-wizard"}/`}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="setup-help-link"
-              className="flex items-center gap-1.5 rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2.5 py-1 text-xs text-[var(--pw-rail-ink)] hover:text-white transition"
+              className="flex items-center gap-1.5 rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2.5 py-1 text-xs text-[var(--ob-rail-ink)] hover:text-white transition"
             >
-              <BookOpen className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+              <BookOpen className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
               <span>Need help?</span>
             </a>
             <div
               data-testid="setup-autosave-status"
-              className="flex items-center gap-1.5 rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--pw-rail-muted)]"
+              className="flex items-center gap-1.5 rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--ob-rail-muted)]"
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
@@ -952,7 +952,7 @@ export function SetupWizard() {
                 type="button"
                 data-testid="setup-logout-btn"
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 rounded border border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-2.5 py-1 text-xs text-[var(--pw-rail-ink)] hover:text-white"
+                className="flex items-center gap-1.5 rounded border border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-2.5 py-1 text-xs text-[var(--ob-rail-ink)] hover:text-white"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -963,10 +963,10 @@ export function SetupWizard() {
 
         <div
           data-testid="setup-notice-banner"
-          className="border-t border-[var(--pw-rail-border)] bg-[var(--pw-rail-surface)] px-6 py-2 text-xs text-[var(--pw-rail-ink)]"
+          className="border-t border-[var(--ob-rail-border)] bg-[var(--ob-rail-surface)] px-6 py-2 text-xs text-[var(--ob-rail-ink)]"
         >
           <div className="mx-auto flex max-w-6xl items-center gap-2">
-            <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--pw-accent)]" />
+            <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--ob-accent)]" />
             <span>{SETUP_NOTICE}</span>
           </div>
         </div>
@@ -976,22 +976,22 @@ export function SetupWizard() {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-6 lg:flex-row">
         {/* Left Step List & Progress Bar */}
         <aside className="w-full lg:w-72 shrink-0">
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
             <div className="mb-3 flex items-center justify-between text-xs">
               <span className="font-semibold">Setup Progress</span>
               <span
                 data-testid="setup-progress-pct"
-                className="font-mono text-[11px] tabular-nums text-[var(--pw-ink-secondary)]"
+                className="font-mono text-[11px] tabular-nums text-[var(--ob-ink-secondary)]"
               >
                 {progressPct}%
               </span>
             </div>
             <div
               data-testid="setup-progress-bar"
-              className="mb-4 h-1.5 w-full overflow-hidden rounded bg-[var(--pw-surface-muted)]"
+              className="mb-4 h-1.5 w-full overflow-hidden rounded bg-[var(--ob-surface-muted)]"
             >
               <div
-                className="h-full w-full origin-left bg-[var(--pw-accent)] transition-transform duration-200 ease-out"
+                className="h-full w-full origin-left bg-[var(--ob-accent)] transition-transform duration-200 ease-out"
                 style={{ transform: `scaleX(${progressPct / 100})` }}
               />
             </div>
@@ -1038,10 +1038,10 @@ export function SetupWizard() {
                     onClick={() => handleNavigateStep(s.number)}
                     className={`flex w-full items-center justify-between rounded px-2.5 py-2 text-left text-xs transition ${
                       isCurrent
-                        ? "border border-[var(--pw-accent)] bg-[var(--pw-accent-soft)] font-semibold text-[var(--pw-ink)]"
+                        ? "border border-[var(--ob-accent)] bg-[var(--ob-accent-soft)] font-semibold text-[var(--ob-ink)]"
                         : isDone
-                          ? "hover:bg-[var(--pw-surface-hover)] text-[var(--pw-ink)]"
-                          : "text-[var(--pw-ink-secondary)] disabled:opacity-50"
+                          ? "hover:bg-[var(--ob-surface-hover)] text-[var(--ob-ink)]"
+                          : "text-[var(--ob-ink-secondary)] disabled:opacity-50"
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate">
@@ -1054,10 +1054,10 @@ export function SetupWizard() {
                       data-testid={`setup-step-status-${s.number}`}
                       className={`rounded px-1.5 py-0.5 font-mono text-[10px] uppercase ${
                         isDone
-                          ? "bg-emerald-500/15 text-[var(--pw-merged)]"
+                          ? "bg-emerald-500/15 text-[var(--ob-merged)]"
                           : isCurrent
-                            ? "bg-[var(--pw-accent)] text-white"
-                            : "bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]"
+                            ? "bg-[var(--ob-accent)] text-white"
+                            : "bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]"
                       }`}
                     >
                       {statusLabel}
@@ -1071,29 +1071,29 @@ export function SetupWizard() {
           {provisionedCreds.length > 0 && (
             <div
               data-testid="setup-generated-credentials"
-              className="mt-4 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4"
+              className="mt-4 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4"
             >
               <div className="flex items-center gap-1.5 text-xs font-semibold">
-                <KeyRound className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+                <KeyRound className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
                 <span>Provisioned Temporary Passwords</span>
               </div>
-              <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+              <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                 Save these credentials now. Each employee must change their password on first login.
               </p>
               <div className="mt-2 space-y-1.5 max-h-48 overflow-y-auto">
                 {provisionedCreds.map((c) => (
                   <div
                     key={c.email}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 font-mono text-[11px]"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 font-mono text-[11px]"
                   >
                     <div className="font-semibold">{c.email}</div>
-                    <div className="text-[var(--pw-ink-secondary)]">
+                    <div className="text-[var(--ob-ink-secondary)]">
                       Role: {c.role} · Team: {c.teamSlug}
                     </div>
                     {c.temporaryPassword && (
                       <div
                         data-testid={`generated-pass-${c.email}`}
-                        className="mt-0.5 text-[var(--pw-accent)]"
+                        className="mt-0.5 text-[var(--ob-accent)]"
                       >
                         Temp Password: {c.temporaryPassword}
                       </div>
@@ -1107,11 +1107,11 @@ export function SetupWizard() {
 
         {/* Right Active Step Panel */}
         <main className="flex-1">
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-[var(--pw-shadow)]">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-[var(--ob-shadow)]">
             {bannerError && (
               <div
                 data-testid="setup-error-banner"
-                className="mb-4 flex items-center gap-2 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-[var(--pw-urgent)]"
+                className="mb-4 flex items-center gap-2 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-[var(--ob-urgent)]"
               >
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>{bannerError}</span>
@@ -1124,7 +1124,7 @@ export function SetupWizard() {
                 <h2 className="text-lg font-semibold">
                   Sign in as Administrator to Resume Setup
                 </h2>
-                <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                   Step 1 (Admin account) is already registered. Sign in with your administrator credentials to resume on Step {currentStep}. Registration is closed to other users until setup completes.
                 </p>
 
@@ -1133,7 +1133,7 @@ export function SetupWizard() {
                   className="mt-5 max-w-md space-y-4"
                 >
                   <div>
-                    <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                    <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                       Admin Email
                     </label>
                     <input
@@ -1143,11 +1143,11 @@ export function SetupWizard() {
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       placeholder="admin@org.dev"
-                      className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                      className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                    <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                       Password
                     </label>
                     <input
@@ -1157,14 +1157,14 @@ export function SetupWizard() {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                      className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={submitting}
                     data-testid="setup-login-submit"
-                    className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                    className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                   >
                     {submitting ? "Signing in..." : "Resume Setup"}
                   </button>
@@ -1173,29 +1173,29 @@ export function SetupWizard() {
             ) : finishedSummary ? (
               /* Final Completed Summary View */
               <div data-testid="setup-completed-screen" className="space-y-5">
-                <div className="flex items-center gap-2 text-lg font-semibold text-[var(--pw-merged)]">
+                <div className="flex items-center gap-2 text-lg font-semibold text-[var(--ob-merged)]">
                   <CheckCircle2 className="h-5 w-5" />
                   <h2>Workspace Setup Complete</h2>
                 </div>
-                <p className="text-xs text-[var(--pw-ink-secondary)]">
-                  Patchwork is initialized and /setup is now locked. Review your workspace summary below:
+                <p className="text-xs text-[var(--ob-ink-secondary)]">
+                  Tickets by Oddbrick is initialized and /setup is now locked. Review your workspace summary below:
                 </p>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3">
                     <div className="text-xs font-semibold">Organization</div>
                     <div className="mt-1 font-mono text-xs">
                       {finishedSummary.org?.name} ({finishedSummary.org?.slug})
                     </div>
                   </div>
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3">
                     <div className="text-xs font-semibold">Teams & Members</div>
                     <div className="mt-1 font-mono text-xs tabular-nums">
                       {finishedSummary.teams.length} teams ·{" "}
                       {finishedSummary.employees.length + 1} users
                     </div>
                   </div>
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3">
                     <div className="text-xs font-semibold">Projects & Boards</div>
                     <div className="mt-1 font-mono text-xs tabular-nums">
                       {finishedSummary.projects.length} projects ·{" "}
@@ -1211,7 +1211,7 @@ export function SetupWizard() {
                     onClick={() => {
                       window.location.href = "/";
                     }}
-                    className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+                    className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
                   >
                     <span>Open Workspace Dashboard</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1237,14 +1237,14 @@ export function SetupWizard() {
                   <h2 className="text-lg font-semibold">
                     Step 1: Administrator Account
                   </h2>
-                  <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                  <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                     The first account registered becomes the organization administrator. Enter the one-time setup token generated by the CLI installer. Public registration remains closed to everyone else until setup completes.
                   </p>
                 </div>
 
                 {!hasAdmin && (
                   <div>
-                    <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                    <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                       Setup Token
                     </label>
                     <input
@@ -1254,12 +1254,12 @@ export function SetupWizard() {
                       value={adminSetupToken}
                       onChange={(e) => setAdminSetupToken(e.target.value)}
                       placeholder="32-character CLI setup token"
-                      className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 font-mono text-sm"
+                      className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 font-mono text-sm"
                     />
                     {fieldErrors.setupToken && (
                       <p
                         data-testid="error-admin-token"
-                        className="mt-1 text-xs text-[var(--pw-urgent)]"
+                        className="mt-1 text-xs text-[var(--ob-urgent)]"
                       >
                         {fieldErrors.setupToken}
                       </p>
@@ -1268,7 +1268,7 @@ export function SetupWizard() {
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Full Name
                   </label>
                   <input
@@ -1277,12 +1277,12 @@ export function SetupWizard() {
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
                     placeholder="Grace Hopper"
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
                   />
                   {fieldErrors.name && (
                     <p
                       data-testid="error-admin-name"
-                      className="mt-1 text-xs text-[var(--pw-urgent)]"
+                      className="mt-1 text-xs text-[var(--ob-urgent)]"
                     >
                       {fieldErrors.name}
                     </p>
@@ -1290,7 +1290,7 @@ export function SetupWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Work Email
                   </label>
                   <input
@@ -1299,12 +1299,12 @@ export function SetupWizard() {
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
                     placeholder="grace.hopper@orbital.dev"
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
                   />
                   {fieldErrors.email && (
                     <p
                       data-testid="error-admin-email"
-                      className="mt-1 text-xs text-[var(--pw-urgent)]"
+                      className="mt-1 text-xs text-[var(--ob-urgent)]"
                     >
                       {fieldErrors.email}
                     </p>
@@ -1312,7 +1312,7 @@ export function SetupWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Password {hasAdmin ? "(leave blank to keep existing)" : "(8+ characters)"}
                   </label>
                   <input
@@ -1321,12 +1321,12 @@ export function SetupWizard() {
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
                   />
                   {fieldErrors.password && (
                     <p
                       data-testid="error-admin-password"
-                      className="mt-1 text-xs text-[var(--pw-urgent)]"
+                      className="mt-1 text-xs text-[var(--ob-urgent)]"
                     >
                       {fieldErrors.password}
                     </p>
@@ -1338,7 +1338,7 @@ export function SetupWizard() {
                     type="submit"
                     disabled={submitting}
                     data-testid="setup-step-1-submit"
-                    className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                   >
                     <span>
                       {hasAdmin
@@ -1367,13 +1367,13 @@ export function SetupWizard() {
                   <h2 className="text-lg font-semibold">
                     Step 2: Organization Details
                   </h2>
-                  <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                  <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                     Configure your top-level engineering organization name, URL slug, and optional description.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Organization Name
                   </label>
                   <input
@@ -1388,12 +1388,12 @@ export function SetupWizard() {
                       }
                     }}
                     placeholder="Orbital Systems"
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-sm"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-sm"
                   />
                   {fieldErrors.name && (
                     <p
                       data-testid="error-org-name"
-                      className="mt-1 text-xs text-[var(--pw-urgent)]"
+                      className="mt-1 text-xs text-[var(--ob-urgent)]"
                     >
                       {fieldErrors.name}
                     </p>
@@ -1401,7 +1401,7 @@ export function SetupWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Organization Slug
                   </label>
                   <input
@@ -1413,12 +1413,12 @@ export function SetupWizard() {
                       setOrgSlug(slugifyClient(e.target.value));
                     }}
                     placeholder="orbital-systems"
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 font-mono text-xs"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 font-mono text-xs"
                   />
                   {fieldErrors.slug && (
                     <p
                       data-testid="error-org-slug"
-                      className="mt-1 text-xs text-[var(--pw-urgent)]"
+                      className="mt-1 text-xs text-[var(--ob-urgent)]"
                     >
                       {fieldErrors.slug}
                     </p>
@@ -1426,7 +1426,7 @@ export function SetupWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Description (optional)
                   </label>
                   <textarea
@@ -1435,7 +1435,7 @@ export function SetupWizard() {
                     value={orgDesc}
                     onChange={(e) => setOrgDesc(e.target.value)}
                     placeholder="Avionics, propulsion, and flight telemetry engineering teams."
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-xs"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-xs"
                   />
                 </div>
 
@@ -1443,7 +1443,7 @@ export function SetupWizard() {
                   <button
                     type="button"
                     onClick={() => handleNavigateStep(1)}
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back</span>
@@ -1452,7 +1452,7 @@ export function SetupWizard() {
                     type="submit"
                     disabled={submitting}
                     data-testid="setup-step-2-submit"
-                    className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                   >
                     <span>Save Organization & Continue</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1474,7 +1474,7 @@ export function SetupWizard() {
                     <h2 className="text-lg font-semibold">
                       Step 3: Engineering Teams
                     </h2>
-                    <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                    <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                       Create one or more teams. You can assign a Team Lead email now or return after adding employees in Step 4.
                     </p>
                   </div>
@@ -1487,7 +1487,7 @@ export function SetupWizard() {
                         { name: "", slug: "", description: "", leadEmail: "" },
                       ])
                     }
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Team</span>
@@ -1498,10 +1498,10 @@ export function SetupWizard() {
                   {teamsDraft.map((team, idx) => (
                     <div
                       key={idx}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5 space-y-2.5"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5 space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-[var(--pw-ink-secondary)]">
+                        <span className="font-mono text-[11px] font-semibold text-[var(--ob-ink-secondary)]">
                           TEAM #{idx + 1}
                         </span>
                         {teamsDraft.length > 1 && (
@@ -1512,7 +1512,7 @@ export function SetupWizard() {
                                 prev.filter((_, i) => i !== idx)
                               )
                             }
-                            className="text-[var(--pw-ink-muted)] hover:text-[var(--pw-urgent)]"
+                            className="text-[var(--ob-ink-muted)] hover:text-[var(--ob-urgent)]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1521,7 +1521,7 @@ export function SetupWizard() {
 
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                         <div>
-                          <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                          <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                             Team Name
                           </label>
                           <input
@@ -1543,12 +1543,12 @@ export function SetupWizard() {
                               );
                             }}
                             placeholder="Flight Control"
-                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                          <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                             Slug
                           </label>
                           <input
@@ -1564,12 +1564,12 @@ export function SetupWizard() {
                               );
                             }}
                             placeholder="flight-control"
-                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 font-mono text-xs"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                          <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                             Team Lead Email (optional)
                           </label>
                           <input
@@ -1586,7 +1586,7 @@ export function SetupWizard() {
                               );
                             }}
                             placeholder="lead@orbital.dev"
-                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                           />
                         </div>
                       </div>
@@ -1605,7 +1605,7 @@ export function SetupWizard() {
                             );
                           }}
                           placeholder="Team description (optional)"
-                          className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                          className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                         />
                       </div>
                     </div>
@@ -1624,7 +1624,7 @@ export function SetupWizard() {
                   <button
                     type="button"
                     onClick={() => handleNavigateStep(2)}
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back</span>
@@ -1633,7 +1633,7 @@ export function SetupWizard() {
                     type="submit"
                     disabled={submitting}
                     data-testid="setup-step-3-submit"
-                    className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                   >
                     <span>Save Teams & Continue</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1648,7 +1648,7 @@ export function SetupWizard() {
                     <h2 className="text-lg font-semibold">
                       Step 4: Employees & Roles (Optional)
                     </h2>
-                    <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                    <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                       Add users manually or bulk import via CSV. System-generated name-derived passwords are assigned automatically; users must change them on first login.
                     </p>
                   </div>
@@ -1658,7 +1658,7 @@ export function SetupWizard() {
                         type="button"
                         data-testid="setup-columns-menu-btn"
                         onClick={() => setColumnsMenuOpen((p) => !p)}
-                        className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                        className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                       >
                         <SlidersHorizontal className="h-3.5 w-3.5" />
                         <span>Columns</span>
@@ -1667,41 +1667,41 @@ export function SetupWizard() {
                       {columnsMenuOpen && (
                         <div
                           data-testid="setup-columns-menu"
-                          className="absolute right-0 top-full z-30 mt-1 w-56 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 shadow-lg space-y-1 text-xs"
+                          className="absolute right-0 top-full z-30 mt-1 w-56 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 shadow-lg space-y-1 text-xs"
                         >
-                          <div className="px-1 py-0.5 text-[10px] font-mono uppercase text-[var(--pw-ink-muted)]">
+                          <div className="px-1 py-0.5 text-[10px] font-mono uppercase text-[var(--ob-ink-muted)]">
                             Toggle Columns
                           </div>
-                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--pw-ink-muted)]">
+                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--ob-ink-muted)]">
                             <span className="flex items-center gap-1.5">
                               <Lock className="h-3 w-3" />
                               <span>Name (required)</span>
                             </span>
                             <input type="checkbox" checked disabled />
                           </div>
-                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--pw-ink-muted)]">
+                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--ob-ink-muted)]">
                             <span className="flex items-center gap-1.5">
                               <Lock className="h-3 w-3" />
                               <span>Email (required)</span>
                             </span>
                             <input type="checkbox" checked disabled />
                           </div>
-                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--pw-ink-muted)]">
+                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--ob-ink-muted)]">
                             <span className="flex items-center gap-1.5">
                               <Lock className="h-3 w-3" />
                               <span>Role (required)</span>
                             </span>
                             <input type="checkbox" checked disabled />
                           </div>
-                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--pw-ink-muted)]">
+                          <div className="flex items-center justify-between px-1.5 py-1 text-[var(--ob-ink-muted)]">
                             <span className="flex items-center gap-1.5">
                               <Lock className="h-3 w-3" />
                               <span>Password (required)</span>
                             </span>
                             <input type="checkbox" checked disabled />
                           </div>
-                          <hr className="border-[var(--pw-border)] my-1" />
-                          <label className="flex items-center justify-between px-1.5 py-1 cursor-pointer hover:bg-[var(--pw-surface-hover)] rounded">
+                          <hr className="border-[var(--ob-border)] my-1" />
+                          <label className="flex items-center justify-between px-1.5 py-1 cursor-pointer hover:bg-[var(--ob-surface-hover)] rounded">
                             <span>Team</span>
                             <input
                               data-testid="toggle-col-team"
@@ -1718,7 +1718,7 @@ export function SetupWizard() {
                               }}
                             />
                           </label>
-                          <label className="flex items-center justify-between px-1.5 py-1 cursor-pointer hover:bg-[var(--pw-surface-hover)] rounded">
+                          <label className="flex items-center justify-between px-1.5 py-1 cursor-pointer hover:bg-[var(--ob-surface-hover)] rounded">
                             <span>Projects</span>
                             <input
                               data-testid="toggle-col-projects"
@@ -1735,7 +1735,7 @@ export function SetupWizard() {
                               }}
                             />
                           </label>
-                          <label className="flex items-center justify-between px-1.5 py-1 cursor-pointer hover:bg-[var(--pw-surface-hover)] rounded">
+                          <label className="flex items-center justify-between px-1.5 py-1 cursor-pointer hover:bg-[var(--ob-surface-hover)] rounded">
                             <span>Role notes</span>
                             <input
                               data-testid="toggle-col-role-notes"
@@ -1758,9 +1758,9 @@ export function SetupWizard() {
 
                     <a
                       href="/api/setup/csv-template"
-                      download="patchwork-employees-template.csv"
+                      download="oddbrick-tickets-employees-template.csv"
                       data-testid="setup-csv-template-link"
-                      className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                      className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download CSV Template</span>
@@ -1771,7 +1771,7 @@ export function SetupWizard() {
                 {rowErrors.length > 0 && (
                   <div
                     data-testid="setup-csv-errors"
-                    className="rounded border border-red-500/40 bg-red-500/10 p-3 text-xs text-[var(--pw-urgent)] space-y-1"
+                    className="rounded border border-red-500/40 bg-red-500/10 p-3 text-xs text-[var(--ob-urgent)] space-y-1"
                   >
                     <div className="font-semibold">
                       Validation Errors ({rowErrors.length} invalid row
@@ -1799,7 +1799,7 @@ export function SetupWizard() {
                       <button
                         type="button"
                         onClick={() => setCsvSkippedRows([])}
-                        className="text-[10px] text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] underline"
+                        className="text-[10px] text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] underline"
                       >
                         Dismiss
                       </button>
@@ -1807,7 +1807,7 @@ export function SetupWizard() {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left font-mono text-[11px]">
                         <thead>
-                          <tr className="border-b border-amber-500/20 text-[var(--pw-ink-muted)]">
+                          <tr className="border-b border-amber-500/20 text-[var(--ob-ink-muted)]">
                             <th className="py-1 pr-3">Line</th>
                             <th className="py-1 pr-3">Email</th>
                             <th className="py-1">Reason</th>
@@ -1829,13 +1829,13 @@ export function SetupWizard() {
                   </div>
                 )}
 
-                <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5 space-y-2.5">
+                <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-semibold">
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+                      <FileSpreadsheet className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
                       <span>Bulk Import via CSV</span>
                     </span>
-                    <label className="flex cursor-pointer items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--pw-surface-hover)]">
+                    <label className="flex cursor-pointer items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--ob-surface-hover)]">
                       <Upload className="h-3.5 w-3.5" />
                       <span>Upload .csv File</span>
                       <input
@@ -1863,7 +1863,7 @@ export function SetupWizard() {
                     placeholder={
                       "name,email,role,team,password\nAlan Shepard,alan@orbital.dev,team lead,flight-control,\nMargaret Hamilton,margaret@orbital.dev,member,flight-control,"
                     }
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 font-mono text-xs"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 font-mono text-xs"
                   />
 
                   <div className="flex justify-end">
@@ -1872,7 +1872,7 @@ export function SetupWizard() {
                       disabled={submitting}
                       data-testid="setup-csv-import-btn"
                       onClick={() => handleImportCsv(csvText)}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--pw-surface-hover)]"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--ob-surface-hover)]"
                     >
                       Import CSV Rows
                     </button>
@@ -1906,14 +1906,14 @@ export function SetupWizard() {
                               setSelectedEmployees(new Set());
                             }
                           }}
-                          className="rounded border-[var(--pw-border)]"
+                          className="rounded border-[var(--ob-border)]"
                         />
                         <span>Select All</span>
                       </label>
 
                       {selectedEmployees.size > 0 && (
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] text-[var(--pw-ink-secondary)]">
+                          <span className="font-mono text-[11px] text-[var(--ob-ink-secondary)]">
                             {selectedEmployees.size} selected:
                           </span>
                           <button
@@ -1933,7 +1933,7 @@ export function SetupWizard() {
                                 )
                               );
                             }}
-                            className="flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-xs hover:bg-[var(--pw-surface-hover)]"
+                            className="flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-xs hover:bg-[var(--ob-surface-hover)]"
                           >
                             <RefreshCw className="h-3 w-3" />
                             <span>Reset to system password</span>
@@ -1955,7 +1955,7 @@ export function SetupWizard() {
                                 )
                               );
                             }}
-                            className="flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-xs hover:bg-[var(--pw-surface-hover)]"
+                            className="flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-xs hover:bg-[var(--ob-surface-hover)]"
                           >
                             <Sparkles className="h-3 w-3" />
                             <span>Generate random password</span>
@@ -1981,7 +1981,7 @@ export function SetupWizard() {
                           },
                         ])
                       }
-                      className="flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                      className="flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Employee Row</span>
@@ -1992,7 +1992,7 @@ export function SetupWizard() {
                     {employeesDraft.map((emp, idx) => (
                       <div
                         key={idx}
-                        className="flex flex-col gap-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3"
+                        className="flex flex-col gap-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3"
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <input
@@ -2007,7 +2007,7 @@ export function SetupWizard() {
                                 return next;
                               });
                             }}
-                            className="rounded border-[var(--pw-border)] mr-1"
+                            className="rounded border-[var(--ob-border)] mr-1"
                           />
 
                           {/* Name (Required, locked) */}
@@ -2029,7 +2029,7 @@ export function SetupWizard() {
                               );
                             }}
                             placeholder="Full name"
-                            className="flex-1 min-w-[130px] rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                            className="flex-1 min-w-[130px] rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                           />
 
                           {/* Email (Required, locked) */}
@@ -2049,10 +2049,10 @@ export function SetupWizard() {
                                 debouncedValidateEmployeeEmail(idx, val);
                               }}
                               placeholder="user@orbital.dev"
-                              className={`w-full rounded border bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs ${
+                              className={`w-full rounded border bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs ${
                                 employeeEmailErrors[idx]
                                   ? "border-red-500 focus:border-red-500"
-                                  : "border-[var(--pw-border)]"
+                                  : "border-[var(--ob-border)]"
                               }`}
                             />
                             {employeeEmailErrors[idx] && (
@@ -2078,7 +2078,7 @@ export function SetupWizard() {
                                 )
                               );
                             }}
-                            className="w-28 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 font-mono text-xs"
+                            className="w-28 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 font-mono text-xs"
                           >
                             <option value="admin">admin</option>
                             <option value="lead">team lead</option>
@@ -2099,7 +2099,7 @@ export function SetupWizard() {
                                   )
                                 );
                               }}
-                              className="w-32 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 font-mono text-xs"
+                              className="w-32 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 font-mono text-xs"
                             >
                               {availableTeams.map((t) => (
                                 <option key={t.slug} value={t.slug}>
@@ -2127,7 +2127,7 @@ export function SetupWizard() {
                                 );
                               }}
                               placeholder="Projects (semicolon-separated)"
-                              className="flex-1 min-w-[130px] rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                              className="flex-1 min-w-[130px] rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                             />
                           )}
 
@@ -2146,7 +2146,7 @@ export function SetupWizard() {
                                 );
                               }}
                               placeholder="Role notes"
-                              className="flex-1 min-w-[120px] rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                              className="flex-1 min-w-[120px] rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                             />
                           )}
 
@@ -2165,7 +2165,7 @@ export function SetupWizard() {
                                 );
                               }}
                               placeholder="Password"
-                              className="w-28 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 font-mono text-xs"
+                              className="w-28 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 font-mono text-xs"
                             />
 
                             <button
@@ -2182,7 +2182,7 @@ export function SetupWizard() {
                                   [idx]: !prev[idx],
                                 }))
                               }
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1.5 text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1.5 text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                             >
                               {revealedPasswords[idx] ? (
                                 <EyeOff className="h-3.5 w-3.5" />
@@ -2204,7 +2204,7 @@ export function SetupWizard() {
                                   setTimeout(() => setCopiedIdx(null), 1500);
                                 }
                               }}
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1.5 text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1.5 text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                             >
                               {copiedIdx === idx ? (
                                 <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -2225,7 +2225,7 @@ export function SetupWizard() {
                                   )
                                 );
                               }}
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1.5 text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1.5 text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                             >
                               <RefreshCw className="h-3.5 w-3.5" />
                             </button>
@@ -2242,7 +2242,7 @@ export function SetupWizard() {
                                   )
                                 );
                               }}
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1.5 text-[var(--pw-ink-muted)] hover:text-[var(--pw-accent)] hover:bg-[var(--pw-surface-hover)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1.5 text-[var(--ob-ink-muted)] hover:text-[var(--ob-accent)] hover:bg-[var(--ob-surface-hover)]"
                             >
                               <Sparkles className="h-3.5 w-3.5" />
                             </button>
@@ -2261,7 +2261,7 @@ export function SetupWizard() {
                                     return next;
                                   });
                                 }}
-                                className="rounded p-1 text-[var(--pw-ink-muted)] hover:text-[var(--pw-urgent)] ml-1"
+                                className="rounded p-1 text-[var(--ob-ink-muted)] hover:text-[var(--ob-urgent)] ml-1"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -2276,7 +2276,7 @@ export function SetupWizard() {
                     <button
                       type="button"
                       onClick={() => handleNavigateStep(3)}
-                      className="flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                      className="flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                       <span>Back</span>
@@ -2287,7 +2287,7 @@ export function SetupWizard() {
                         disabled={submitting}
                         data-testid="setup-step-4-skip"
                         onClick={() => submitStep(4, { skip: true })}
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                       >
                         Skip for now
                       </button>
@@ -2295,7 +2295,7 @@ export function SetupWizard() {
                         type="submit"
                         disabled={submitting}
                         data-testid="setup-step-4-submit"
-                        className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                        className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                       >
                         <span>Save Employees & Continue</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -2319,7 +2319,7 @@ export function SetupWizard() {
                     <h2 className="text-lg font-semibold">
                       Step 5: Projects (Optional)
                     </h2>
-                    <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                    <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                       Create projects under your teams. Each project has a unique uppercase ticket key prefix (e.g. TELE).
                     </p>
                   </div>
@@ -2337,7 +2337,7 @@ export function SetupWizard() {
                         },
                       ])
                     }
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Project</span>
@@ -2348,11 +2348,11 @@ export function SetupWizard() {
                   {projectsDraft.map((proj, idx) => (
                     <div
                       key={idx}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5 space-y-2.5"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5 space-y-2.5"
                     >
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                         <div>
-                          <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                          <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                             Team
                           </label>
                           <select
@@ -2366,7 +2366,7 @@ export function SetupWizard() {
                                 )
                               );
                             }}
-                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 font-mono text-xs"
                           >
                             {availableTeams.map((t) => (
                               <option key={t.slug} value={t.slug}>
@@ -2377,7 +2377,7 @@ export function SetupWizard() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                          <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                             Project Name
                           </label>
                           <input
@@ -2407,12 +2407,12 @@ export function SetupWizard() {
                               );
                             }}
                             placeholder="Telemetry Core"
-                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                          <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                             Ticket Key Prefix
                           </label>
                           <input
@@ -2431,7 +2431,7 @@ export function SetupWizard() {
                               );
                             }}
                             placeholder="TELE"
-                            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 font-mono text-xs uppercase"
+                            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 font-mono text-xs uppercase"
                           />
                         </div>
                       </div>
@@ -2449,7 +2449,7 @@ export function SetupWizard() {
                           );
                         }}
                         placeholder="Project description (optional)"
-                        className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                        className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                       />
                     </div>
                   ))}
@@ -2459,7 +2459,7 @@ export function SetupWizard() {
                   <button
                     type="button"
                     onClick={() => handleNavigateStep(4)}
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back</span>
@@ -2470,7 +2470,7 @@ export function SetupWizard() {
                       disabled={submitting}
                       data-testid="setup-step-5-skip"
                       onClick={() => submitStep(5, { skip: true })}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                     >
                       Skip for now
                     </button>
@@ -2478,7 +2478,7 @@ export function SetupWizard() {
                       type="submit"
                       disabled={submitting}
                       data-testid="setup-step-5-submit"
-                      className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                      className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                     >
                       <span>Save Projects & Continue</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -2501,7 +2501,7 @@ export function SetupWizard() {
                     <h2 className="text-lg font-semibold">
                       Step 6: Kanban Boards & Columns (Optional)
                     </h2>
-                    <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                    <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                       Create boards under your projects. Default columns (Backlog, In Progress, Review, Done) can be customized below.
                     </p>
                   </div>
@@ -2520,7 +2520,7 @@ export function SetupWizard() {
                           },
                         ])
                       }
-                      className="flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                      className="flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Board</span>
@@ -2529,7 +2529,7 @@ export function SetupWizard() {
                 </div>
 
                 {availableProjects.length === 0 ? (
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-4 text-xs text-[var(--pw-ink-secondary)]">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-4 text-xs text-[var(--ob-ink-secondary)]">
                     No projects were created in Step 5. You can go back to Step 5 to add a project or skip Step 6 and create boards later from the workspace.
                   </div>
                 ) : (
@@ -2537,11 +2537,11 @@ export function SetupWizard() {
                     {boardsDraft.map((board, bIdx) => (
                       <div
                         key={bIdx}
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-4 space-y-3"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-4 space-y-3"
                       >
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                            <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                               Project
                             </label>
                             <select
@@ -2561,7 +2561,7 @@ export function SetupWizard() {
                                   )
                                 );
                               }}
-                              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 font-mono text-xs"
+                              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 font-mono text-xs"
                             >
                               {availableProjects.map((p) => (
                                 <option key={p.key} value={p.key}>
@@ -2572,7 +2572,7 @@ export function SetupWizard() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-[var(--pw-ink-secondary)] mb-1">
+                            <label className="block text-xs font-medium text-[var(--ob-ink-secondary)] mb-1">
                               Board Name
                             </label>
                             <input
@@ -2597,14 +2597,14 @@ export function SetupWizard() {
                                 );
                               }}
                               placeholder="Mission Board"
-                              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs"
+                              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs"
                             />
                           </div>
                         </div>
 
                         <div>
                           <div className="mb-1.5 flex items-center justify-between">
-                            <span className="font-mono text-[11px] font-semibold text-[var(--pw-ink-secondary)]">
+                            <span className="font-mono text-[11px] font-semibold text-[var(--ob-ink-secondary)]">
                               COLUMNS (EDITABLE)
                             </span>
                             <button
@@ -2628,7 +2628,7 @@ export function SetupWizard() {
                                   )
                                 )
                               }
-                              className="font-mono text-[11px] text-[var(--pw-accent)] hover:underline"
+                              className="font-mono text-[11px] text-[var(--ob-accent)] hover:underline"
                             >
                               + Add Column
                             </button>
@@ -2715,7 +2715,7 @@ export function SetupWizard() {
                   <button
                     type="button"
                     onClick={() => handleNavigateStep(5)}
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back</span>
@@ -2726,7 +2726,7 @@ export function SetupWizard() {
                       disabled={submitting}
                       data-testid="setup-step-6-skip"
                       onClick={() => submitStep(6, { skip: true })}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                     >
                       Skip for now
                     </button>
@@ -2735,7 +2735,7 @@ export function SetupWizard() {
                         type="submit"
                         disabled={submitting}
                         data-testid="setup-step-6-submit"
-                        className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                        className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                       >
                         <span>Save Boards & Continue</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -2751,20 +2751,20 @@ export function SetupWizard() {
                   <h2 className="text-lg font-semibold">
                     Step 7: Review and Finish
                   </h2>
-                  <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                  <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                     Review everything created so far. You can click any completed step on the left to make edits, or click Complete setup to lock initialization and launch your workspace.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5">
                     <div className="text-xs font-semibold">1. Admin Account</div>
                     <div className="mt-1 font-mono text-xs">
                       {summary?.admin?.name} ({summary?.admin?.email})
                     </div>
                   </div>
 
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5">
                     <div className="text-xs font-semibold">2. Organization</div>
                     <div className="mt-1 font-mono text-xs">
                       {summary?.org?.name || "Not created"} (
@@ -2772,7 +2772,7 @@ export function SetupWizard() {
                     </div>
                   </div>
 
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5">
                     <div className="text-xs font-semibold">
                       3. Teams ({summary?.teams.length || 0})
                     </div>
@@ -2786,7 +2786,7 @@ export function SetupWizard() {
                     </div>
                   </div>
 
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5">
                     <div className="text-xs font-semibold">
                       4. Employees ({summary?.employees.length || 0})
                     </div>
@@ -2807,7 +2807,7 @@ export function SetupWizard() {
                                   {emp.teamName} · {roleLabel}
                                 </span>
                               ) : (
-                                <span className="text-[10px] text-[var(--pw-ink-tertiary)] italic">
+                                <span className="text-[10px] text-[var(--ob-ink-tertiary)] italic">
                                   No team
                                 </span>
                               )}
@@ -2816,13 +2816,13 @@ export function SetupWizard() {
                         })}
                       </div>
                     ) : (
-                      <div className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                      <div className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                         Skipped (can be added later in workspace)
                       </div>
                     )}
                   </div>
 
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5">
                     <div className="text-xs font-semibold">
                       5. Projects ({summary?.projects.length || 0})
                     </div>
@@ -2835,13 +2835,13 @@ export function SetupWizard() {
                         ))}
                       </div>
                     ) : (
-                      <div className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                      <div className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                         Skipped (can be created later in workspace)
                       </div>
                     )}
                   </div>
 
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5">
                     <div className="text-xs font-semibold">
                       6. Boards ({summary?.boards.length || 0})
                     </div>
@@ -2854,7 +2854,7 @@ export function SetupWizard() {
                         ))}
                       </div>
                     ) : (
-                      <div className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                      <div className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                         Skipped (can be created later in workspace)
                       </div>
                     )}
@@ -2866,10 +2866,10 @@ export function SetupWizard() {
                   <div className="flex items-start gap-2.5">
                     <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
                     <div className="space-y-1">
-                      <h3 className="text-xs font-semibold text-[var(--pw-ink)]">
+                      <h3 className="text-xs font-semibold text-[var(--ob-ink)]">
                         Download Member Credentials
                       </h3>
-                      <p className="text-xs text-[var(--pw-ink-secondary)]">
+                      <p className="text-xs text-[var(--ob-ink-secondary)]">
                         This file contains passwords. Store it securely and delete it after distributing credentials. Passwords can&apos;t be downloaded again after setup is completed.
                       </p>
                     </div>
@@ -2878,23 +2878,23 @@ export function SetupWizard() {
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-500/20">
                     <a
                       href="/api/setup/csv"
-                      download={`patchwork-members-${new Date().toISOString().slice(0, 10)}.csv`}
+                      download={`oddbrick-tickets-members-${new Date().toISOString().slice(0, 10)}.csv`}
                       data-testid="setup-download-members-csv-btn"
                       onClick={() => setDownloadedMembersCsv(true)}
-                      className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--pw-accent-hover)]"
+                      className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--ob-accent-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download members CSV</span>
                     </a>
 
                     <div className="flex items-center gap-4 text-xs">
-                      <label className="flex items-center gap-2 cursor-pointer font-medium text-[var(--pw-ink)]">
+                      <label className="flex items-center gap-2 cursor-pointer font-medium text-[var(--ob-ink)]">
                         <input
                           data-testid="setup-confirm-csv-downloaded-checkbox"
                           type="checkbox"
                           checked={downloadedMembersCsv}
                           onChange={(e) => setDownloadedMembersCsv(e.target.checked)}
-                          className="rounded border-[var(--pw-border)]"
+                          className="rounded border-[var(--ob-border)]"
                         />
                         <span>I have downloaded the members CSV</span>
                       </label>
@@ -2903,10 +2903,10 @@ export function SetupWizard() {
                         type="button"
                         data-testid="setup-skip-csv-download-btn"
                         onClick={() => setSkippedMembersCsv(true)}
-                        className={`text-xs underline hover:text-[var(--pw-ink)] ${
+                        className={`text-xs underline hover:text-[var(--ob-ink)] ${
                           skippedMembersCsv
-                            ? "text-[var(--pw-ink)] font-semibold"
-                            : "text-[var(--pw-ink-muted)]"
+                            ? "text-[var(--ob-ink)] font-semibold"
+                            : "text-[var(--ob-ink-muted)]"
                         }`}
                       >
                         {skippedMembersCsv ? "CSV download skipped" : "Skip"}
@@ -2919,7 +2919,7 @@ export function SetupWizard() {
                   <button
                     type="button"
                     onClick={() => handleNavigateStep(6)}
-                    className="flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+                    className="flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-2 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back</span>
@@ -2929,7 +2929,7 @@ export function SetupWizard() {
                     disabled={submitting || (!downloadedMembersCsv && !skippedMembersCsv)}
                     data-testid="setup-complete-btn"
                     onClick={handleCompleteSetup}
-                    className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     <span>{submitting ? "Completing..." : "Complete setup"}</span>

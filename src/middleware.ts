@@ -5,11 +5,11 @@ export async function middleware(req: NextRequest) {
 
   if (
     process.env.NODE_ENV !== "production" &&
-    process.env.PATCHWORK_TEST_LATENCY_MS &&
+    process.env.ODDBRICK_TEST_LATENCY_MS &&
     pathname.startsWith("/api/") &&
-    req.headers.get("x-patchwork-internal") !== "1"
+    req.headers.get("x-oddbrick-tickets-internal") !== "1"
   ) {
-    const ms = Number(process.env.PATCHWORK_TEST_LATENCY_MS);
+    const ms = Number(process.env.ODDBRICK_TEST_LATENCY_MS);
     if (Number.isFinite(ms) && ms > 0) {
       await new Promise((resolve) => setTimeout(resolve, Math.min(ms, 5000)));
     }
@@ -33,7 +33,7 @@ export async function middleware(req: NextRequest) {
     const res = await fetch(statusUrl, {
       cache: "no-store",
       headers: {
-        "x-patchwork-internal": "1",
+        "x-oddbrick-tickets-internal": "1",
       },
     });
     if (res.ok) {

@@ -1,6 +1,6 @@
 # Git and Developer Integrations Plan (`v1.0.0`)
 
-This plan covers the final three `v1.0.0` features in `patchwork`:
+This plan covers the final three `v1.0.0` features in `oddbrick-tickets`:
 1. **Inbound GitHub and GitLab webhooks**
 2. **Email-to-ticket and public intake form**
 3. **Personal API tokens**
@@ -51,8 +51,8 @@ Latest migration is `0020_saved_views.sql`. New migrations (`0021`–`0023`) use
 - `id`: `uuid primary key default gen_random_uuid()`
 - `user_id`: `uuid not null references users(id) on delete cascade`
 - `name`: `text not null`
-- `token_prefix`: `text not null` (first 12 chars for display, e.g. `pw_pat_a1b2c`)
-- `token_hash`: `text not null unique` (SHA-256 of raw `pw_pat_...` token)
+- `token_prefix`: `text not null` (first 12 chars for display, e.g. `ob_pat_a1b2c`)
+- `token_hash`: `text not null unique` (SHA-256 of raw `ob_pat_...` token)
 - `scopes`: `text[] not null default '{read}'` (`read` | `write`)
 - `last_used_at`: `timestamptz`
 - `expires_at`: `timestamptz`
@@ -80,8 +80,8 @@ Latest migration is `0020_saved_views.sql`. New migrations (`0021`–`0023`) use
 ---
 
 ## 4. Personal API Tokens
-- Tokens use format `pw_pat_<32 hex chars>`, stored as `SHA-256(token)` in `personal_access_tokens`, and revealed once on `POST /api/auth/tokens`.
-- `requireRequestAuth` (`src/lib/http.ts`) checks `Authorization: Bearer pw_pat_...`:
+- Tokens use format `ob_pat_<32 hex chars>`, stored as `SHA-256(token)` in `personal_access_tokens`, and revealed once on `POST /api/auth/tokens`.
+- `requireRequestAuth` (`src/lib/http.ts`) checks `Authorization: Bearer ob_pat_...`:
   - Hashes token, verifies row exists, `expires_at` is null or future, and `users.isDeactivated === false`.
   - Enforces scope: `read` allows `GET`/`HEAD` only (`403 INSUFFICIENT_TOKEN_SCOPE` on mutations); `write` allows `GET`/`HEAD`/`POST`/`PUT`/`PATCH`/`DELETE`.
   - Skips CSRF check for Bearer PAT requests (cookies are not used).

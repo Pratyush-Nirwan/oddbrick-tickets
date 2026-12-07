@@ -249,7 +249,7 @@ describe("System Configuration & Registration Removal", () => {
 
     it("redacts credentials and tokens in error diagnostics", async () => {
       const sampleError =
-        "Failed connection to postgres://postgres:mysecretpass@localhost:5432/patchwork with Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 and token=super_secret_token";
+        "Failed connection to postgres://postgres:mysecretpass@localhost:5432/oddbrick with Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 and token=super_secret_token";
       const sanitized = redactSecrets(sampleError);
       expect(sanitized).not.toContain("mysecretpass");
       expect(sanitized).not.toContain("super_secret_token");

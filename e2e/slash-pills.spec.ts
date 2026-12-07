@@ -9,7 +9,7 @@ import { COMMAND_REGISTRY } from "../src/lib/commands/registry";
 dotenv.config({ path: ".env.test" });
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 const AFTER_DIR = path.join(process.cwd(), "docs", "screenshots", "slash-pills", "after");
 
 async function loginAsAdmin(page: Page) {

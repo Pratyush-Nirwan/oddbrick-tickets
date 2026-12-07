@@ -61,9 +61,9 @@ export function AddUserModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
         data-testid="add-user-modal"
-        className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-xl"
+        className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-xl"
       >
-        <h3 className="text-sm font-semibold text-[var(--pw-ink)] mb-4">
+        <h3 className="text-sm font-semibold text-[var(--ob-ink)] mb-4">
           Add New User
         </h3>
 
@@ -75,7 +75,7 @@ export function AddUserModal({
 
         <form onSubmit={handleSubmit} className="space-y-3 text-xs">
           <div>
-            <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
               Full Name
             </label>
             <input
@@ -85,12 +85,12 @@ export function AddUserModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Priya Sharma"
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 text-[var(--pw-ink)]"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 text-[var(--ob-ink)]"
             />
           </div>
 
           <div>
-            <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
               Work Email
             </label>
             <input
@@ -100,19 +100,19 @@ export function AddUserModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="priya@example.com"
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 text-[var(--pw-ink)]"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 text-[var(--ob-ink)]"
             />
           </div>
 
           <div>
-            <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
               Organization Role
             </label>
             <select
               data-testid="add-user-role"
               value={role}
               onChange={(e) => setRole(e.target.value as "admin" | "member")}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 text-[var(--pw-ink)]"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 text-[var(--ob-ink)]"
             >
               <option value="member">Member</option>
               <option value="admin">Administrator</option>
@@ -120,7 +120,7 @@ export function AddUserModal({
           </div>
 
           <div>
-            <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
               Initial Password Strategy
             </label>
             <div className="space-y-1.5 pt-1">
@@ -148,16 +148,16 @@ export function AddUserModal({
                 </span>
               </label>
             </div>
-            <p className="mt-2 text-[11px] text-[var(--pw-ink-tertiary)]">
+            <p className="mt-2 text-[11px] text-[var(--ob-ink-tertiary)]">
               All new users are flagged with <code>must_change_password = true</code>.
             </p>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[var(--pw-border)]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[var(--ob-border)]">
             <button
               type="button"
               onClick={onClose}
-              className="rounded px-3 py-1.5 text-xs text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+              className="rounded px-3 py-1.5 text-xs text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
             >
               Cancel
             </button>
@@ -165,7 +165,7 @@ export function AddUserModal({
               type="submit"
               disabled={pending}
               data-testid="add-user-submit"
-              className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+              className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
             >
               {pending ? "Adding..." : "Add User"}
             </button>
@@ -252,9 +252,9 @@ export function EditUserModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
         data-testid="edit-user-modal"
-        className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-xl"
+        className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-xl"
       >
-        <h3 className="text-sm font-semibold text-[var(--pw-ink)] mb-4">
+        <h3 className="text-sm font-semibold text-[var(--ob-ink)] mb-4">
           Edit User: {user.name}
         </h3>
 
@@ -266,7 +266,7 @@ export function EditUserModal({
 
         <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div>
-            <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
               Name
             </label>
             <input
@@ -275,12 +275,12 @@ export function EditUserModal({
               data-testid="edit-user-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 text-[var(--pw-ink)]"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 text-[var(--ob-ink)]"
             />
           </div>
 
           <div>
-            <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
               Email
             </label>
             <input
@@ -289,38 +289,38 @@ export function EditUserModal({
               data-testid="edit-user-email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 text-[var(--pw-ink)]"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 text-[var(--ob-ink)]"
             />
           </div>
 
           {/* Organization Admin Toggle */}
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-1">
-            <label className="flex items-center gap-2 cursor-pointer font-medium text-[var(--pw-ink)]">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-1">
+            <label className="flex items-center gap-2 cursor-pointer font-medium text-[var(--ob-ink)]">
               <input
                 type="checkbox"
                 data-testid="edit-user-admin-toggle"
                 checked={role === "admin"}
                 onChange={(e) => setRole(e.target.checked ? "admin" : "member")}
-                className="rounded border-[var(--pw-border)]"
+                className="rounded border-[var(--ob-border)]"
               />
               <span className="font-semibold text-xs">Organization Administrator</span>
             </label>
-            <p className="text-[11px] text-[var(--pw-ink-secondary)] pl-5">
+            <p className="text-[11px] text-[var(--ob-ink-secondary)] pl-5">
               Admin access across all teams, projects, and system configuration. Overrides team roles.
             </p>
           </div>
 
           {/* Team Memberships Section */}
           <div className="space-y-1.5">
-            <label className="block font-semibold text-[var(--pw-ink)] text-xs">
+            <label className="block font-semibold text-[var(--ob-ink)] text-xs">
               Team Memberships & Roles
             </label>
             {availableTeams.length === 0 ? (
-              <div className="text-[11px] text-[var(--pw-ink-secondary)] italic">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)] italic">
                 No teams configured in organization.
               </div>
             ) : (
-              <div className="space-y-1.5 max-h-44 overflow-y-auto rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2">
+              <div className="space-y-1.5 max-h-44 overflow-y-auto rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2">
                 {availableTeams.map((team) => {
                   const isMember = userTeams.has(team.id);
                   const currentTeamData = userTeams.get(team.id);
@@ -329,9 +329,9 @@ export function EditUserModal({
                   return (
                     <div
                       key={team.id}
-                      className="flex items-center justify-between gap-2 p-1.5 rounded hover:bg-[var(--pw-surface)]"
+                      className="flex items-center justify-between gap-2 p-1.5 rounded hover:bg-[var(--ob-surface)]"
                     >
-                      <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[var(--pw-ink)]">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[var(--ob-ink)]">
                         <input
                           type="checkbox"
                           data-testid={`team-checkbox-${team.id}`}
@@ -345,7 +345,7 @@ export function EditUserModal({
                             }
                             setUserTeams(next);
                           }}
-                          className="rounded border-[var(--pw-border)]"
+                          className="rounded border-[var(--ob-border)]"
                         />
                         <span>{team.name}</span>
                       </label>
@@ -364,7 +364,7 @@ export function EditUserModal({
                               });
                               setUserTeams(next);
                             }}
-                            className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-0.5 text-[11px] font-medium"
+                            className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-0.5 text-[11px] font-medium"
                           >
                             <option value="lead">Lead</option>
                             <option value="member">Member</option>
@@ -383,7 +383,7 @@ export function EditUserModal({
                                 });
                                 setUserTeams(next);
                               }}
-                              className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--pw-ink-secondary)]"
+                              className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--ob-ink-secondary)]"
                             >
                               <option value="developer">Developer</option>
                               <option value="tester">Tester</option>
@@ -402,23 +402,23 @@ export function EditUserModal({
           </div>
 
           <div>
-            <label className="flex items-center gap-2 cursor-pointer font-medium text-[var(--pw-ink)]">
+            <label className="flex items-center gap-2 cursor-pointer font-medium text-[var(--ob-ink)]">
               <input
                 type="checkbox"
                 data-testid="edit-user-deactivated"
                 checked={isDeactivated}
                 onChange={(e) => setIsDeactivated(e.target.checked)}
-                className="rounded border-[var(--pw-border)]"
+                className="rounded border-[var(--ob-border)]"
               />
               <span>Deactivate account (blocks login immediately)</span>
             </label>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[var(--pw-border)]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[var(--ob-border)]">
             <button
               type="button"
               onClick={onClose}
-              className="rounded px-3 py-1.5 text-xs text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+              className="rounded px-3 py-1.5 text-xs text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
             >
               Cancel
             </button>
@@ -426,7 +426,7 @@ export function EditUserModal({
               type="submit"
               disabled={pending}
               data-testid="edit-user-submit"
-              className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+              className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
             >
               {pending ? "Saving..." : "Save Changes"}
             </button>
@@ -501,9 +501,9 @@ export function DeleteUserModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
         data-testid="delete-user-modal"
-        className="w-full max-w-md rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-xl text-xs"
+        className="w-full max-w-md rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-xl text-xs"
       >
-        <h3 className="text-sm font-semibold text-[var(--pw-ink)] mb-2">
+        <h3 className="text-sm font-semibold text-[var(--ob-ink)] mb-2">
           Deactivate or Delete: {user.name}
         </h3>
 
@@ -514,8 +514,8 @@ export function DeleteUserModal({
         )}
 
         {dependencies && (
-          <div className="mb-3 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2.5 text-[11px] text-[var(--pw-ink-secondary)] space-y-1">
-            <div className="font-semibold text-[var(--pw-ink)]">Dependent Items:</div>
+          <div className="mb-3 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2.5 text-[11px] text-[var(--ob-ink-secondary)] space-y-1">
+            <div className="font-semibold text-[var(--ob-ink)]">Dependent Items:</div>
             <div>Assigned tickets: {dependencies.assignedTicketsCount}</div>
             <div>Comments: {dependencies.commentsCount} (preserved as &quot;Deleted user&quot;)</div>
             <div>Attachments: {dependencies.attachmentsCount}</div>
@@ -523,7 +523,7 @@ export function DeleteUserModal({
         )}
 
         <div className="space-y-2 mb-4">
-          <label className="flex items-start gap-2 cursor-pointer p-2 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+          <label className="flex items-start gap-2 cursor-pointer p-2 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)]">
             <input
               type="radio"
               name="deleteMode"
@@ -532,10 +532,10 @@ export function DeleteUserModal({
               className="mt-0.5"
             />
             <div>
-              <div className="font-semibold text-[var(--pw-ink)]">
+              <div className="font-semibold text-[var(--ob-ink)]">
                 Deactivate User (Recommended)
               </div>
-              <div className="text-[11px] text-[var(--pw-ink-secondary)]">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)]">
                 Blocks login immediately, keeps ticket history and attribution completely intact.
               </div>
             </div>
@@ -553,7 +553,7 @@ export function DeleteUserModal({
               <div className="font-semibold text-red-600 dark:text-red-400">
                 Permanently Delete User
               </div>
-              <div className="text-[11px] text-[var(--pw-ink-secondary)]">
+              <div className="text-[11px] text-[var(--ob-ink-secondary)]">
                 Removes user row. Unassigns tickets. Requires typing email to confirm.
               </div>
             </div>
@@ -562,7 +562,7 @@ export function DeleteUserModal({
 
         {mode === "hard" && (
           <div className="space-y-1 mb-4">
-            <label className="block font-medium text-[var(--pw-ink-secondary)]">
+            <label className="block font-medium text-[var(--ob-ink-secondary)]">
               Type user email <code className="font-mono text-red-600">{user.email}</code> to confirm:
             </label>
             <input
@@ -571,16 +571,16 @@ export function DeleteUserModal({
               value={confirmEmail}
               onChange={(e) => setConfirmEmail(e.target.value)}
               placeholder={user.email}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2 text-xs text-[var(--pw-ink)]"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2 text-xs text-[var(--ob-ink)]"
             />
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-[var(--pw-border)]">
+        <div className="flex justify-end gap-2 pt-3 border-t border-[var(--ob-border)]">
           <button
             type="button"
             onClick={onClose}
-            className="rounded px-3 py-1.5 text-xs text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+            className="rounded px-3 py-1.5 text-xs text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
           >
             Cancel
           </button>
@@ -642,9 +642,9 @@ export function ResetPasswordModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
         data-testid="reset-password-modal"
-        className="w-full max-w-sm rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-xl text-xs space-y-4"
+        className="w-full max-w-sm rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-xl text-xs space-y-4"
       >
-        <h3 className="text-sm font-semibold text-[var(--pw-ink)]">
+        <h3 className="text-sm font-semibold text-[var(--ob-ink)]">
           Reset Password: {user.name}
         </h3>
 
@@ -669,15 +669,15 @@ export function ResetPasswordModal({
           </label>
         </div>
 
-        <p className="text-[11px] text-[var(--pw-ink-tertiary)]">
+        <p className="text-[11px] text-[var(--ob-ink-tertiary)]">
           All active sessions for this user will be terminated immediately.
         </p>
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-[var(--pw-border)]">
+        <div className="flex justify-end gap-2 pt-2 border-t border-[var(--ob-border)]">
           <button
             type="button"
             onClick={onClose}
-            className="rounded px-3 py-1.5 text-xs text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+            className="rounded px-3 py-1.5 text-xs text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
           >
             Cancel
           </button>
@@ -686,7 +686,7 @@ export function ResetPasswordModal({
             disabled={pending}
             data-testid="confirm-reset-pass-submit"
             onClick={handleReset}
-            className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+            className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
           >
             {pending ? "Resetting..." : "Reset Password"}
           </button>
@@ -747,9 +747,9 @@ export function ImportCsvModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
         data-testid="import-csv-modal"
-        className="w-full max-w-lg rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-xl text-xs space-y-4"
+        className="w-full max-w-lg rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-xl text-xs space-y-4"
       >
-        <h3 className="text-sm font-semibold text-[var(--pw-ink)]">
+        <h3 className="text-sm font-semibold text-[var(--ob-ink)]">
           Import Users from CSV
         </h3>
 
@@ -758,18 +758,18 @@ export function ImportCsvModal({
             <div className="rounded bg-amber-500/10 border border-amber-500/30 p-2 text-xs text-amber-700 dark:text-amber-400">
               Valid rows were imported. The following {skipped.length} duplicate rows were skipped:
             </div>
-            <div className="max-h-48 overflow-y-auto rounded border border-[var(--pw-border)] p-2 divide-y divide-[var(--pw-border)] text-[11px]">
+            <div className="max-h-48 overflow-y-auto rounded border border-[var(--ob-border)] p-2 divide-y divide-[var(--ob-border)] text-[11px]">
               {skipped.map((s, idx) => (
                 <div key={idx} className="py-1 flex justify-between">
                   <span>Line {s.row}: <strong>{s.email}</strong></span>
-                  <span className="text-[var(--pw-ink-tertiary)]">{s.reason}</span>
+                  <span className="text-[var(--ob-ink-tertiary)]">{s.reason}</span>
                 </div>
               ))}
             </div>
             <button
               type="button"
               onClick={() => onSuccess({ importedCount: 0, skippedRows: skipped })}
-              className="w-full rounded bg-[var(--pw-accent)] p-2 text-xs font-semibold text-white"
+              className="w-full rounded bg-[var(--ob-accent)] p-2 text-xs font-semibold text-white"
             >
               Done
             </button>
@@ -777,7 +777,7 @@ export function ImportCsvModal({
         ) : (
           <>
             <div>
-              <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
                 Paste CSV content:
               </label>
               <textarea
@@ -786,15 +786,15 @@ export function ImportCsvModal({
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 placeholder="Name,Email,Role,Teams&#10;Ada Lovelace,ada@acme.dev,admin,Core&#10;Charles Babbage,charles@acme.dev,member,Core"
-                className="w-full font-mono text-[11px] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2"
+                className="w-full font-mono text-[11px] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--pw-border)]">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--ob-border)]">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded px-3 py-1.5 text-xs text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+                className="rounded px-3 py-1.5 text-xs text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
               >
                 Cancel
               </button>
@@ -803,7 +803,7 @@ export function ImportCsvModal({
                 disabled={pending || !csvText.trim()}
                 data-testid="import-csv-submit"
                 onClick={handleImport}
-                className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
               >
                 {pending ? "Importing..." : "Import Users"}
               </button>

@@ -1,6 +1,6 @@
 # Security, Audit, and Operations Plan (`v1.0.0`, excluding 2FA & OIDC SSO)
 
-This plan covers the **Security, Audit, and Operations** `v1.0.0` features in `patchwork` (excluding TOTP 2FA and OIDC SSO):
+This plan covers the **Security, Audit, and Operations** `v1.0.0` features in `oddbrick-tickets` (excluding TOTP 2FA and OIDC SSO):
 1. **Audit log viewer**
 2. **Passkeys (WebAuthn)**
 3. **Scheduled backup and restore UI**

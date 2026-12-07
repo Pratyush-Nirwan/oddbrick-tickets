@@ -72,8 +72,8 @@ export default function PublicIntakePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--pw-bg)] text-[var(--pw-ink)] flex items-center justify-center p-4">
-      <div className="w-full max-w-lg rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 shadow-[var(--pw-shadow)] space-y-4">
+    <div className="min-h-screen bg-[var(--ob-bg)] text-[var(--ob-ink)] flex items-center justify-center p-4">
+      <div className="w-full max-w-lg rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 shadow-[var(--ob-shadow)] space-y-4">
         {error && (
           <div className="rounded border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
             <span>{error}</span>
@@ -101,10 +101,10 @@ export default function PublicIntakePage() {
         >
           {form && (
             <>
-              <div className="border-b border-[var(--pw-border)] pb-3">
-                <h1 className="text-base font-bold text-[var(--pw-ink)]">{form.title}</h1>
+              <div className="border-b border-[var(--ob-border)] pb-3">
+                <h1 className="text-base font-bold text-[var(--ob-ink)]">{form.title}</h1>
                 {form.description && (
-                  <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+                  <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
                     {form.description}
                   </p>
                 )}
@@ -127,7 +127,7 @@ export default function PublicIntakePage() {
 
               <form onSubmit={handleSubmit} className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Intake Token
                   </label>
                   <input
@@ -136,13 +136,13 @@ export default function PublicIntakePage() {
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
                     placeholder="pw_in_..."
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 font-mono text-xs text-[var(--pw-ink)]"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 font-mono text-xs text-[var(--ob-ink)]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+                    <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
                       Your Name
                     </label>
                     <input
@@ -150,11 +150,11 @@ export default function PublicIntakePage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ada Lovelace"
-                      className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs text-[var(--pw-ink)]"
+                      className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs text-[var(--ob-ink)]"
                     />
                   </div>
                   <div>
-                    <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+                    <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
                       Your Email
                     </label>
                     <input
@@ -162,13 +162,13 @@ export default function PublicIntakePage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="ada@example.com"
-                      className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs text-[var(--pw-ink)]"
+                      className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs text-[var(--ob-ink)]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Summary
                   </label>
                   <input
@@ -177,12 +177,12 @@ export default function PublicIntakePage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Short description of the issue or request"
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs text-[var(--pw-ink)]"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs text-[var(--ob-ink)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-[var(--pw-ink-secondary)] mb-1">
+                  <label className="block font-medium text-[var(--ob-ink-secondary)] mb-1">
                     Details
                   </label>
                   <textarea
@@ -190,14 +190,14 @@ export default function PublicIntakePage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Steps to reproduce, expected behavior, or context..."
-                    className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2.5 text-xs text-[var(--pw-ink)]"
+                    className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2.5 text-xs text-[var(--ob-ink)]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                 >
                   <Send className="h-3.5 w-3.5" />
                   {submitting ? "Submitting" : "Submit Request"}

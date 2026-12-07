@@ -46,7 +46,7 @@ interface SlashPillRowProps {
 }
 
 const PILL_SURFACE_CLASS =
-  "inline-flex items-center rounded border border-[var(--pw-border)] bg-[var(--pw-surface-muted)] px-2 py-0.5 text-sm leading-5 font-normal text-[var(--pw-ghost-active)] forced-colors:border-[ButtonText] max-sm:min-h-[44px]";
+  "inline-flex items-center rounded border border-[var(--ob-border)] bg-[var(--ob-surface-muted)] px-2 py-0.5 text-sm leading-5 font-normal text-[var(--ob-ghost-active)] forced-colors:border-[ButtonText] max-sm:min-h-[44px]";
 
 function PillInput({
   pill,
@@ -111,12 +111,12 @@ function PillInput({
         localInputRef.current?.focus();
       }}
       className={`${PILL_SURFACE_CLASS} group/pill relative max-w-full cursor-text transition-opacity ${
-        isActive ? "ring-2 ring-[var(--pw-accent)]/75" : ""
+        isActive ? "ring-2 ring-[var(--ob-accent)]/75" : ""
       } ${isInvalid ? "border-b-2 border-b-amber-500/80" : ""}`}
     >
       <span
         data-testid={`command-pill-label-${pill.key}`}
-        className="select-none whitespace-pre text-sm leading-5 font-normal text-[var(--pw-ghost-active)]"
+        className="select-none whitespace-pre text-sm leading-5 font-normal text-[var(--ob-ghost-active)]"
       >
         {pill.label}:{" "}
       </span>
@@ -160,7 +160,7 @@ function PillInput({
           onKeyDown(e, composingRef.current);
         }}
         onPaste={onPaste}
-        className="pw-pill-input min-w-[16px] max-w-[260px] sm:max-w-[360px] bg-transparent text-sm leading-5 font-normal text-[var(--pw-ghost-active)] placeholder:text-[var(--pw-ghost-active)] outline-none"
+        className="ob-pill-input min-w-[16px] max-w-[260px] sm:max-w-[360px] bg-transparent text-sm leading-5 font-normal text-[var(--ob-ghost-active)] placeholder:text-[var(--ob-ghost-active)] outline-none"
       />
 
       {onRemove && (
@@ -238,10 +238,10 @@ export function SlashPillRow({
 
   return (
     <div
-      className="flex items-center gap-2 border-b border-[var(--pw-border)] px-3.5 py-2.5"
+      className="flex items-center gap-2 border-b border-[var(--ob-border)] px-3.5 py-2.5"
       cmdk-input-wrapper=""
     >
-      <Search className="h-4 w-4 shrink-0 text-[var(--pw-ink-muted)]" />
+      <Search className="h-4 w-4 shrink-0 text-[var(--ob-ink-muted)]" />
 
       <div
         ref={groupRef}
@@ -252,7 +252,7 @@ export function SlashPillRow({
       >
         <span
           data-testid="command-pill-cmd"
-          className="shrink-0 select-none text-sm leading-7 text-[var(--pw-ink)]"
+          className="shrink-0 select-none text-sm leading-7 text-[var(--ob-ink)]"
         >
           /{command.name}
         </span>
@@ -300,7 +300,7 @@ export function SlashPillRow({
         {readyToRun && (
           <span
             data-testid="command-ghost-run"
-            className="inline-flex items-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1 py-0 font-mono text-[10px] leading-4 text-[var(--pw-ghost-rest)]"
+            className="inline-flex items-center rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1 py-0 font-mono text-[10px] leading-4 text-[var(--ob-ghost-rest)]"
           >
             ↵ Run
           </span>
@@ -314,7 +314,7 @@ export function SlashPillRow({
       {showTabHint && (
         <kbd
           data-testid="command-tab-hint"
-          className="hidden sm:inline-flex shrink-0 items-center rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-ink-muted)]"
+          className="hidden sm:inline-flex shrink-0 items-center rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ob-ink-muted)]"
         >
           Tab
         </kbd>
@@ -324,7 +324,7 @@ export function SlashPillRow({
         type="button"
         onClick={onClear}
         aria-label="Clear command input"
-        className="rounded p-1 text-[var(--pw-ink-muted)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)] max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:flex max-sm:items-center max-sm:justify-center"
+        className="rounded p-1 text-[var(--ob-ink-muted)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)] max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:flex max-sm:items-center max-sm:justify-center"
       >
         <X className="h-3.5 w-3.5" />
       </button>

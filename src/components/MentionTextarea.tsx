@@ -177,7 +177,7 @@ export function MentionTextarea({
           role="listbox"
           aria-label="Mentionable team members"
           data-testid="mention-picker"
-          className="absolute left-0 bottom-full z-50 mb-1 max-h-48 w-64 overflow-y-auto rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-1 shadow-[var(--pw-shadow)]"
+          className="absolute left-0 bottom-full z-50 mb-1 max-h-48 w-64 overflow-y-auto rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-1 shadow-[var(--ob-shadow)]"
         >
           {loading && candidates.length === 0 ? (
             <div className="space-y-1 p-1" aria-busy="true" aria-label="Loading mentionable members">
@@ -189,7 +189,7 @@ export function MentionTextarea({
               ))}
             </div>
           ) : candidates.length === 0 ? (
-            <div className="px-2.5 py-2 text-xs text-[var(--pw-ink-muted)]">
+            <div className="px-2.5 py-2 text-xs text-[var(--ob-ink-muted)]">
               No matching members with access
             </div>
           ) : (
@@ -208,11 +208,11 @@ export function MentionTextarea({
                   }}
                   className={`flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-xs transition ${
                     active
-                      ? "bg-[var(--pw-accent-soft)] text-[var(--pw-accent)] font-medium"
-                      : "text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                      ? "bg-[var(--ob-accent-soft)] text-[var(--ob-accent)] font-medium"
+                      : "text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                   }`}
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--pw-surface-muted)] font-mono text-[10px] font-semibold">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--ob-surface-muted)] font-mono text-[10px] font-semibold">
                     {c.name.slice(0, 2).toUpperCase()}
                   </span>
                   <span className="truncate">{c.name}</span>

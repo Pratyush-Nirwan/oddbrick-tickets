@@ -63,7 +63,7 @@ export async function performBackup({
   fs.mkdirSync(backupsDir, { recursive: true });
 
   if (backupDb && databaseUrl) {
-    const sqlPath = path.join(backupsDir, `patchwork-${timestamp}.sql`);
+    const sqlPath = path.join(backupsDir, `oddbrick-tickets-${timestamp}.sql`);
     const pgDumpBin =
       getEmbeddedPgToolPath("pg_dump", { projectDir }) ||
       "pg_dump";
@@ -78,7 +78,7 @@ export async function performBackup({
       // Fallback SQL snapshot if pg_dump is unavailable
       fs.writeFileSync(
         sqlPath,
-        `-- Patchwork backup snapshot created at ${new Date(timestamp).toISOString()}\n`,
+        `-- Tickets by Oddbrick backup snapshot created at ${new Date(timestamp).toISOString()}\n`,
         "utf8"
       );
       result.dbBackupPath = sqlPath;
@@ -109,8 +109,8 @@ export async function runEasyInstall(options = {}) {
   });
 
   const dbPort = Number(options.dbPort || (await findFreeHighPort(15432, "127.0.0.1")));
-  const dbName = options.dbName || "patchwork";
-  const dbUser = options.dbUser || "patchwork";
+  const dbName = options.dbName || "oddbrick";
+  const dbUser = options.dbUser || "oddbrick";
   const dbPassword = options.dbPassword || generateStrongPassword(20);
 
   const appPort = Number(options.appPort || process.env.SETUP_APP_PORT || 3000);
@@ -124,9 +124,9 @@ export async function runEasyInstall(options = {}) {
   const s3Endpoint = `http://${s3BindHost}:${s3Port}`;
   const minioPublicUrl = options.minioPublicUrl || `http://localhost:${s3Port}`;
   const s3Region = options.s3Region || "us-east-1";
-  const s3AccessKey = options.s3AccessKey || "patchwork";
+  const s3AccessKey = options.s3AccessKey || "oddbrick-tickets";
   const s3SecretKey = options.s3SecretKey || generateStrongPassword(24);
-  const s3Bucket = options.s3Bucket || "patchwork";
+  const s3Bucket = options.s3Bucket || "oddbrick-tickets";
 
   const tokenEncryptionKey =
     options.tokenEncryptionKey || generateTokenEncryptionKeyHex();
@@ -209,7 +209,7 @@ export async function runEasyInstall(options = {}) {
       s3SecretKey,
       s3Bucket,
       extraValues: {
-        PATCHWORK_INSTALL_MODE: "easy",
+        ODDBRICK_INSTALL_MODE: "easy",
         MINIO_CONSOLE_PORT: String(s3ConsolePort),
         MINIO_BIND_HOST: s3BindHost,
         SESSION_SECRET: generateRandomSecret(32),
@@ -271,8 +271,8 @@ export async function runFreshInstall(options = {}) {
 
   const dbHost = options.dbHost || process.env.SETUP_DB_HOST || "localhost";
   const dbPort = Number(options.dbPort || process.env.SETUP_DB_PORT || 5432);
-  const dbName = options.dbName || process.env.SETUP_DB_NAME || "patchwork";
-  const dbUser = options.dbUser || process.env.SETUP_DB_USER || "patchwork";
+  const dbName = options.dbName || process.env.SETUP_DB_NAME || "oddbrick";
+  const dbUser = options.dbUser || process.env.SETUP_DB_USER || "oddbrick";
   const dbPassword =
     options.dbPassword ||
     process.env.SETUP_DB_PASSWORD ||
@@ -298,7 +298,7 @@ export async function runFreshInstall(options = {}) {
   const s3SecretKey =
     options.s3SecretKey || process.env.SETUP_S3_SECRET_KEY || "minioadmin";
   const s3Bucket =
-    options.s3Bucket || process.env.SETUP_S3_BUCKET || "patchwork";
+    options.s3Bucket || process.env.SETUP_S3_BUCKET || "oddbrick-tickets";
 
   // 1. Provision DB & role
   const dbRes = await provisionDatabase({
@@ -404,13 +404,13 @@ export async function runReset(options = {}) {
   const existingDbUrl =
     options.databaseUrl ||
     envParsed.values.DATABASE_URL ||
-    "postgres://patchwork:patchwork@localhost:5432/patchwork";
+    "postgres://oddbrick-tickets:oddbrick-tickets@localhost:5432/oddbrick";
 
   const parsedDb = new URL(existingDbUrl);
   const targetDbName =
     options.dbName ||
     decodeURIComponent(parsedDb.pathname.replace(/^\//, "")) ||
-    "patchwork";
+    "oddbrick-tickets";
 
   // Enforce typed confirmation of database name + second boolean confirmation
   if (options.typedConfirmation !== targetDbName) {
@@ -525,14 +525,14 @@ export async function runReset(options = {}) {
     } catch { }
   }
 
-  const pidPath = path.join(projectDir, ".patchwork.pid");
+  const pidPath = path.join(projectDir, ".oddbrick-tickets.pid");
   if (fs.existsSync(pidPath)) {
     try {
       fs.unlinkSync(pidPath);
     } catch { }
   }
 
-  // Drop target database (and patchwork_test only if it was created in dev mode)
+  // Drop target database (and oddbrick_test only if it was created in dev mode)
   const adminPool = new pg.Pool({
     connectionString: superuserUrl,
     connectionTimeoutMillis: 4000,
@@ -545,11 +545,11 @@ export async function runReset(options = {}) {
     );
     await adminClient.query(`DROP DATABASE IF EXISTS ${quoteIdent(targetDbName)}`);
 
-    if (wasDevMode && targetDbName !== "patchwork_test") {
+    if (wasDevMode && targetDbName !== "oddbrick_test") {
       await adminClient.query(
-        `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'patchwork_test' AND pid <> pg_backend_pid()`
+        `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'oddbrick_test' AND pid <> pg_backend_pid()`
       );
-      await adminClient.query(`DROP DATABASE IF EXISTS "patchwork_test"`);
+      await adminClient.query(`DROP DATABASE IF EXISTS "oddbrick_test"`);
     }
   } finally {
     adminClient.release();
@@ -566,7 +566,7 @@ export async function runReset(options = {}) {
   const s3SecretKey =
     options.s3SecretKey || envParsed.values.S3_SECRET_KEY || "minioadmin";
   const s3Bucket =
-    options.s3Bucket || envParsed.values.S3_BUCKET || "patchwork";
+    options.s3Bucket || envParsed.values.S3_BUCKET || "oddbrick-tickets";
 
   await emptyAndRemoveMinioBucket({
     endpoint: s3Endpoint,

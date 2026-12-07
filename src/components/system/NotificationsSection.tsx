@@ -299,17 +299,17 @@ export function NotificationsSection({
 
   return (
     <div className="space-y-6" data-testid="system-notifications-section">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--pw-border)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ob-border)] pb-4">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Notifications, Email & Webhooks
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             Configure digest time zone, retention, optional SMTP delivery, presence privacy, and outbound webhooks.
           </p>
         </div>
 
-        <div className="flex gap-1 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1">
+        <div className="flex gap-1 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1">
           {(
             [
               { id: "general", label: "General & Privacy", icon: Bell },
@@ -327,8 +327,8 @@ export function NotificationsSection({
               }}
               className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition ${
                 subTab === id
-                  ? "bg-[var(--pw-surface)] text-[var(--pw-ink)] shadow-xs"
-                  : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                  ? "bg-[var(--ob-surface)] text-[var(--ob-ink)] shadow-xs"
+                  : "text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -340,21 +340,21 @@ export function NotificationsSection({
 
       {subTab === "general" && (
         <form onSubmit={handleSaveSettings} className="space-y-4 text-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
             <label className="space-y-1">
-              <span className="font-medium text-[var(--pw-ink)]">Org default time zone (for digests)</span>
+              <span className="font-medium text-[var(--ob-ink)]">Org default time zone (for digests)</span>
               <input
                 type="text"
                 data-testid="notif-timezone-input"
                 value={settings.defaultTimezone}
                 onChange={(e) => setSettings({ ...settings, defaultTimezone: e.target.value })}
                 placeholder="UTC or America/New_York"
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-xs"
               />
             </label>
 
             <label className="space-y-1">
-              <span className="font-medium text-[var(--pw-ink)]">Read notification retention (days)</span>
+              <span className="font-medium text-[var(--ob-ink)]">Read notification retention (days)</span>
               <input
                 type="number"
                 min={1}
@@ -363,12 +363,12 @@ export function NotificationsSection({
                 onChange={(e) =>
                   setSettings({ ...settings, retentionReadDays: Number(e.target.value) || 90 })
                 }
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-xs"
               />
             </label>
 
             <label className="space-y-1">
-              <span className="font-medium text-[var(--pw-ink)]">Unread notifications cap per user</span>
+              <span className="font-medium text-[var(--ob-ink)]">Unread notifications cap per user</span>
               <input
                 type="number"
                 min={50}
@@ -377,12 +377,12 @@ export function NotificationsSection({
                 onChange={(e) =>
                   setSettings({ ...settings, retentionUnreadCap: Number(e.target.value) || 500 })
                 }
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-xs"
               />
             </label>
 
             <label className="space-y-1">
-              <span className="font-medium text-[var(--pw-ink)]">Delivery log retention (days)</span>
+              <span className="font-medium text-[var(--ob-ink)]">Delivery log retention (days)</span>
               <input
                 type="number"
                 min={1}
@@ -391,16 +391,16 @@ export function NotificationsSection({
                 onChange={(e) =>
                   setSettings({ ...settings, deliveryLogRetentionDays: Number(e.target.value) || 30 })
                 }
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-xs"
               />
             </label>
           </div>
 
-          <div className="space-y-2 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
+          <div className="space-y-2 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <div>
-                <div className="font-medium text-[var(--pw-ink)]">Enable real-time presence and typing indicators</div>
-                <div className="text-[11px] text-[var(--pw-ink-muted)]">
+                <div className="font-medium text-[var(--ob-ink)]">Enable real-time presence and typing indicators</div>
+                <div className="text-[11px] text-[var(--ob-ink-muted)]">
                   When disabled, no viewer avatars or typing indicators are broadcast anywhere.
                 </div>
               </div>
@@ -412,10 +412,10 @@ export function NotificationsSection({
               />
             </label>
 
-            <label className="flex items-center justify-between gap-3 cursor-pointer border-t border-[var(--pw-border)] pt-2">
+            <label className="flex items-center justify-between gap-3 cursor-pointer border-t border-[var(--ob-border)] pt-2">
               <div>
-                <div className="font-medium text-[var(--pw-ink)]">Include ticket text snippets in emails</div>
-                <div className="text-[11px] text-[var(--pw-ink-muted)]">
+                <div className="font-medium text-[var(--ob-ink)]">Include ticket text snippets in emails</div>
+                <div className="text-[11px] text-[var(--ob-ink-muted)]">
                   Off by default for stricter privacy; emails include only ticket key, title, and link.
                 </div>
               </div>
@@ -428,9 +428,9 @@ export function NotificationsSection({
               />
             </label>
 
-            <label className="flex items-center justify-between gap-3 cursor-pointer border-t border-[var(--pw-border)] pt-2">
+            <label className="flex items-center justify-between gap-3 cursor-pointer border-t border-[var(--ob-border)] pt-2">
               <div>
-                <div className="font-medium text-[var(--pw-ink)]">
+                <div className="font-medium text-[var(--ob-ink)]">
                   Allow webhooks to private network addresses
                 </div>
                 <div className="text-[11px] text-amber-800 dark:text-amber-400">
@@ -453,14 +453,14 @@ export function NotificationsSection({
               type="submit"
               disabled={saving}
               data-testid="save-notif-settings-btn"
-              className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+              className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
             >
               {saving ? "Saving..." : "Save settings"}
             </button>
             <button
               type="button"
               onClick={handleResetSettings}
-              className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-1.5 text-xs hover:bg-[var(--pw-surface-hover)]"
+              className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-1.5 text-xs hover:bg-[var(--ob-surface-hover)]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset defaults</span>
@@ -471,9 +471,9 @@ export function NotificationsSection({
 
       {subTab === "email" && (
         <div className="space-y-6 text-xs">
-          <form onSubmit={handleSaveSettings} className="space-y-4 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
+          <form onSubmit={handleSaveSettings} className="space-y-4 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
             <label className="flex items-center justify-between">
-              <span className="font-semibold text-[var(--pw-ink)]">Enable outbound SMTP email</span>
+              <span className="font-semibold text-[var(--ob-ink)]">Enable outbound SMTP email</span>
               <input
                 type="checkbox"
                 data-testid="smtp-enabled-toggle"
@@ -498,7 +498,7 @@ export function NotificationsSection({
                     setSettings({ ...settings, smtp: { ...settings.smtp, host: e.target.value } })
                   }
                   placeholder="smtp.example.com"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
               </label>
               <label className="space-y-1">
@@ -513,7 +513,7 @@ export function NotificationsSection({
                       smtp: { ...settings.smtp, port: Number(e.target.value) || 587 },
                     })
                   }
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
               </label>
               <label className="space-y-1">
@@ -530,7 +530,7 @@ export function NotificationsSection({
                       },
                     })
                   }
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5"
                 >
                   <option value="none">None (local relay)</option>
                   <option value="starttls">STARTTLS (587)</option>
@@ -548,7 +548,7 @@ export function NotificationsSection({
                       smtp: { ...settings.smtp, username: e.target.value },
                     })
                   }
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
               </label>
               <label className="space-y-1">
@@ -558,7 +558,7 @@ export function NotificationsSection({
                   value={smtpPassword}
                   onChange={(e) => setSmtpPassword(e.target.value)}
                   placeholder={settings.smtp.hasPassword ? "••••••••" : "Optional"}
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
               </label>
               <label className="space-y-1">
@@ -572,7 +572,7 @@ export function NotificationsSection({
                       smtp: { ...settings.smtp, fromName: e.target.value },
                     })
                   }
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5"
                 />
               </label>
               <label className="space-y-1">
@@ -588,7 +588,7 @@ export function NotificationsSection({
                     })
                   }
                   placeholder="notifications@example.com"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
               </label>
               <label className="space-y-1">
@@ -603,7 +603,7 @@ export function NotificationsSection({
                     })
                   }
                   placeholder="Optional"
-                  className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
               </label>
             </div>
@@ -613,7 +613,7 @@ export function NotificationsSection({
                 type="submit"
                 disabled={saving}
                 data-testid="save-smtp-btn"
-                className="rounded bg-[var(--pw-accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+                className="rounded bg-[var(--ob-accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
               >
                 {saving ? "Saving..." : "Save SMTP settings"}
               </button>
@@ -625,13 +625,13 @@ export function NotificationsSection({
                   value={testEmailTo}
                   onChange={(e) => setTestEmailTo(e.target.value)}
                   placeholder="Recipient (defaults to your email)"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
                 />
                 <button
                   type="button"
                   data-testid="send-test-email-btn"
                   onClick={handleSendTestEmail}
-                  className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 font-medium hover:bg-[var(--pw-surface-hover)]"
+                  className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 font-medium hover:bg-[var(--ob-surface-hover)]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>Send test email</span>
@@ -653,13 +653,13 @@ export function NotificationsSection({
             )}
           </form>
 
-          <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+          <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-[var(--pw-ink)]">Email Delivery Log</h3>
+              <h3 className="font-semibold text-[var(--ob-ink)]">Email Delivery Log</h3>
               <button
                 type="button"
                 onClick={loadEmailLogs}
-                className="inline-flex items-center gap-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                className="inline-flex items-center gap-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Refresh</span>
@@ -678,12 +678,12 @@ export function NotificationsSection({
                 ))}
               </Surface>
             ) : emailLogs.length === 0 ? (
-              <p className="text-[var(--pw-ink-muted)]">No email deliveries recorded yet.</p>
+              <p className="text-[var(--ob-ink-muted)]">No email deliveries recorded yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-muted)]">
+                    <tr className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-muted)]">
                       <th className="py-1.5 pr-3">Recipient</th>
                       <th className="py-1.5 pr-3">Category</th>
                       <th className="py-1.5 pr-3">Status</th>
@@ -691,7 +691,7 @@ export function NotificationsSection({
                       <th className="py-1.5">Last Error</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--pw-border)] font-mono text-[11px]">
+                  <tbody className="divide-y divide-[var(--ob-border)] font-mono text-[11px]">
                     {emailLogs.map((l) => (
                       <tr key={l.id}>
                         <td className="py-1.5 pr-3">{l.recipientMasked}</td>
@@ -716,11 +716,11 @@ export function NotificationsSection({
               data-testid="webhook-secret-reveal"
               className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 space-y-2"
             >
-              <div className="font-semibold text-[var(--pw-ink)]">
+              <div className="font-semibold text-[var(--ob-ink)]">
                 Signing secret (shown once — copy and store it safely):
               </div>
               <div className="flex items-center gap-2">
-                <code className="flex-1 rounded bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono text-[11px]">
+                <code className="flex-1 rounded bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono text-[11px]">
                   {revealedSecret}
                 </code>
                 <button
@@ -730,7 +730,7 @@ export function NotificationsSection({
                     setCopiedSecret(true);
                     setTimeout(() => setCopiedSecret(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5"
+                  className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5"
                 >
                   {copiedSecret ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copiedSecret ? "Copied" : "Copy"}</span>
@@ -748,9 +748,9 @@ export function NotificationsSection({
 
           <form
             onSubmit={handleCreateWebhook}
-            className="space-y-3 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4"
+            className="space-y-3 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4"
           >
-            <h3 className="font-semibold text-[var(--pw-ink)]">Add Webhook Endpoint</h3>
+            <h3 className="font-semibold text-[var(--ob-ink)]">Add Webhook Endpoint</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input
                 type="text"
@@ -759,7 +759,7 @@ export function NotificationsSection({
                 value={newWhName}
                 onChange={(e) => setNewWhName(e.target.value)}
                 placeholder="Endpoint name (e.g. Engineering Slack)"
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5"
               />
               <input
                 type="url"
@@ -768,7 +768,7 @@ export function NotificationsSection({
                 value={newWhUrl}
                 onChange={(e) => setNewWhUrl(e.target.value)}
                 placeholder="https://hooks.example.com/..."
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5 font-mono"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5 font-mono"
               />
               <select
                 data-testid="webhook-format-select"
@@ -776,7 +776,7 @@ export function NotificationsSection({
                 onChange={(e) =>
                   setNewWhFormat(e.target.value as "generic" | "slack" | "discord" | "mattermost")
                 }
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1.5"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1.5"
               >
                 <option value="generic">Generic JSON (v1)</option>
                 <option value="slack">Slack Incoming Webhook</option>
@@ -805,7 +805,7 @@ export function NotificationsSection({
             <button
               type="submit"
               data-testid="create-webhook-btn"
-              className="inline-flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--pw-accent-hover)]"
+              className="inline-flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--ob-accent-hover)]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Create webhook</span>
@@ -817,13 +817,13 @@ export function NotificationsSection({
               <div
                 key={ep.id}
                 data-testid={`webhook-item-${ep.id}`}
-                className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-2"
+                className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[var(--pw-ink)]">{ep.name}</span>
-                      <span className="rounded bg-[var(--pw-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                      <span className="font-semibold text-[var(--ob-ink)]">{ep.name}</span>
+                      <span className="rounded bg-[var(--ob-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
                         {ep.format}
                       </span>
                       <span
@@ -836,7 +836,7 @@ export function NotificationsSection({
                         {ep.enabled ? "Enabled" : "Disabled"}
                       </span>
                     </div>
-                    <div className="mt-0.5 font-mono text-[11px] text-[var(--pw-ink-muted)]">
+                    <div className="mt-0.5 font-mono text-[11px] text-[var(--ob-ink-muted)]">
                       {ep.url}
                     </div>
                     {ep.disabledReason && (
@@ -850,21 +850,21 @@ export function NotificationsSection({
                     <button
                       type="button"
                       onClick={() => handleTestWebhook(ep.id)}
-                      className="rounded border border-[var(--pw-border)] px-2 py-1 hover:bg-[var(--pw-surface-hover)]"
+                      className="rounded border border-[var(--ob-border)] px-2 py-1 hover:bg-[var(--ob-surface-hover)]"
                     >
                       Send test
                     </button>
                     <button
                       type="button"
                       onClick={() => loadDeliveries(ep.id)}
-                      className="rounded border border-[var(--pw-border)] px-2 py-1 hover:bg-[var(--pw-surface-hover)]"
+                      className="rounded border border-[var(--ob-border)] px-2 py-1 hover:bg-[var(--ob-surface-hover)]"
                     >
                       Delivery log
                     </button>
                     <button
                       type="button"
                       onClick={() => handleRotateSecret(ep.id)}
-                      className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 hover:bg-[var(--pw-surface-hover)]"
+                      className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 hover:bg-[var(--ob-surface-hover)]"
                     >
                       <KeyRound className="h-3 w-3" />
                       <span>Rotate secret</span>
@@ -872,7 +872,7 @@ export function NotificationsSection({
                     <button
                       type="button"
                       onClick={() => handleToggleEndpoint(ep)}
-                      className="rounded border border-[var(--pw-border)] px-2 py-1 hover:bg-[var(--pw-surface-hover)]"
+                      className="rounded border border-[var(--ob-border)] px-2 py-1 hover:bg-[var(--ob-surface-hover)]"
                     >
                       {ep.enabled ? "Disable" : "Enable"}
                     </button>
@@ -888,27 +888,27 @@ export function NotificationsSection({
                 </div>
 
                 {selectedEndpointId === ep.id && (
-                  <div className="mt-3 border-t border-[var(--pw-border)] pt-3 space-y-2">
-                    <div className="font-semibold text-[11px] text-[var(--pw-ink)]">
+                  <div className="mt-3 border-t border-[var(--ob-border)] pt-3 space-y-2">
+                    <div className="font-semibold text-[11px] text-[var(--ob-ink)]">
                       Recent Deliveries
                     </div>
                     {deliveriesLoading && deliveries.length === 0 ? (
                       <Surface variant="surface" className="space-y-1.5" aria-busy="true" aria-label="Loading webhook deliveries">
                         {[0, 1, 2].map((i) => (
-                          <Surface key={i} variant="card" className="flex items-center justify-between gap-2 rounded bg-[var(--pw-bg)] px-2.5 py-2">
+                          <Surface key={i} variant="card" className="flex items-center justify-between gap-2 rounded bg-[var(--ob-bg)] px-2.5 py-2">
                             <Skeleton className="h-3 w-48" />
                             <Skeleton className="h-3 w-14" />
                           </Surface>
                         ))}
                       </Surface>
                     ) : deliveries.length === 0 ? (
-                      <p className="text-[11px] text-[var(--pw-ink-muted)]">No deliveries yet.</p>
+                      <p className="text-[11px] text-[var(--ob-ink-muted)]">No deliveries yet.</p>
                     ) : (
                       <div className="space-y-1 font-mono text-[11px]">
                         {deliveries.map((del) => (
                           <div
                             key={del.id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded bg-[var(--pw-bg)] px-2.5 py-1.5"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded bg-[var(--ob-bg)] px-2.5 py-1.5"
                           >
                             <span>
                               {del.eventType} · {del.status}
@@ -923,7 +923,7 @@ export function NotificationsSection({
                                 <button
                                   type="button"
                                   onClick={() => handleRetryDelivery(ep.id, del.id)}
-                                  className="underline text-[var(--pw-accent)]"
+                                  className="underline text-[var(--ob-accent)]"
                                 >
                                   Retry
                                 </button>

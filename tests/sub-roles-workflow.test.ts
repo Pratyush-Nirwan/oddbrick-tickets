@@ -15,7 +15,7 @@ import { createTicket, moveTicket } from "../src/lib/tickets";
 import { POST as moveTicketRoute } from "../src/app/api/tickets/[ticketId]/move/route";
 
 const DB_URL =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 const pool = new pg.Pool({ connectionString: DB_URL });
 

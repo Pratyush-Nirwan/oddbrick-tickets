@@ -118,12 +118,12 @@ export function IntegrationsSection({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[var(--pw-border)] pb-4 flex items-center justify-between">
+      <div className="border-b border-[var(--ob-border)] pb-4 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Forge Integrations (GitHub & GitLab)
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             Configure allowed forge hosts and credentials for PR/MR status synchronization.
           </p>
         </div>
@@ -131,7 +131,7 @@ export function IntegrationsSection({
 
       <form onSubmit={handleSave} className="max-w-xl space-y-4 text-xs">
         <div>
-          <label className="block font-medium text-[var(--pw-ink)] mb-1">
+          <label className="block font-medium text-[var(--ob-ink)] mb-1">
             Allowed Forge Hosts (comma-separated, supports self-hosted GitLab)
           </label>
           <input
@@ -147,14 +147,14 @@ export function IntegrationsSection({
                   .filter(Boolean)
               )
             }
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs font-mono"
           />
         </div>
 
         {/* GitHub Token */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5 space-y-2">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-xs text-[var(--pw-ink)] flex items-center gap-2">
+            <span className="font-semibold text-xs text-[var(--ob-ink)] flex items-center gap-2">
               <span>GitHub Personal Access Token</span>
               {hasGithubToken && (
                 <span className="text-[10px] font-normal text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
@@ -167,7 +167,7 @@ export function IntegrationsSection({
               data-testid="test-github-connection-btn"
               disabled={testingProvider === "github"}
               onClick={() => handleTestConnection("github")}
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--pw-surface-muted)]"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--ob-surface-muted)]"
             >
               {testingProvider === "github" ? "Testing..." : "Test Connection"}
             </button>
@@ -178,17 +178,17 @@ export function IntegrationsSection({
             value={githubToken}
             onChange={(e) => setGithubToken(e.target.value)}
             placeholder="ghp_••••••••••••••••••••••••••••••••••••"
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs font-mono"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs font-mono"
           />
-          <div className="text-[11px] text-[var(--pw-ink-tertiary)]">
+          <div className="text-[11px] text-[var(--ob-ink-tertiary)]">
             Stored write-only, encrypted with AES-256-GCM. Never returned in plaintext.
           </div>
         </div>
 
         {/* GitLab Token */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5 space-y-2">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-xs text-[var(--pw-ink)] flex items-center gap-2">
+            <span className="font-semibold text-xs text-[var(--ob-ink)] flex items-center gap-2">
               <span>GitLab Personal Access Token</span>
               {hasGitlabToken && (
                 <span className="text-[10px] font-normal text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
@@ -201,7 +201,7 @@ export function IntegrationsSection({
               data-testid="test-gitlab-connection-btn"
               disabled={testingProvider === "gitlab"}
               onClick={() => handleTestConnection("gitlab")}
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--pw-surface-muted)]"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--ob-surface-muted)]"
             >
               {testingProvider === "gitlab" ? "Testing..." : "Test Connection"}
             </button>
@@ -212,12 +212,12 @@ export function IntegrationsSection({
             value={gitlabToken}
             onChange={(e) => setGitlabToken(e.target.value)}
             placeholder="glpat-••••••••••••••••••••"
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs font-mono"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs font-mono"
           />
         </div>
 
         <div>
-          <label className="block font-medium text-[var(--pw-ink)] mb-1">
+          <label className="block font-medium text-[var(--ob-ink)] mb-1">
             Status Cache TTL (seconds)
           </label>
           <input
@@ -228,7 +228,7 @@ export function IntegrationsSection({
             data-testid="integrations-cache-ttl"
             value={cacheDurationSec}
             onChange={(e) => setCacheDurationSec(parseInt(e.target.value, 10))}
-            className="w-28 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+            className="w-28 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs font-mono"
           />
         </div>
 
@@ -236,7 +236,7 @@ export function IntegrationsSection({
           type="submit"
           disabled={pending}
           data-testid="save-integrations-btn"
-          className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+          className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
         >
           {pending ? "Saving..." : "Save Integrations"}
         </button>

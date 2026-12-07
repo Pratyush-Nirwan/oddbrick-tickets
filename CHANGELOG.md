@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Patchwork are documented in this file. Read the scannable release pages in the [Patchwork Changelog docs](https://getpatchwork.in/documentation/changelog/) or check the [v1.0.0 Roadmap](website/src/content/docs/documentation/project/roadmap.mdx) for upcoming work.
+All notable changes to Tickets by Oddbrick are documented in this file. Read the scannable release pages in the [Tickets by Oddbrick Changelog docs](https://tickets.oddbrick.in/documentation/changelog/) or check the [v1.0.0 Roadmap](website/src/content/docs/documentation/project/roadmap.mdx) for upcoming work.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html), with a bold product scope tag at the start of every entry.
 
@@ -9,8 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [v0.9.0-beta] - 2026-12-03
 
 ### Highlights
-- **Feature-complete for v1.0.0:** `v0.9.0-beta` includes every feature planned for `v1.0.0`; the only remaining step before `v1.0.0` is real-world testing across live systems and organizations. Try it on your own system and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/patchwork/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
-- Patchwork now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
+- **Feature-complete for v1.0.0:** `v0.9.0-beta` includes every feature planned for `v1.0.0`; the only remaining step before `v1.0.0` is real-world testing across live systems and organizations. Try it on your own system and report any issues on [GitHub Issues](https://github.com/Pratyush-Nirwan/oddbrick-tickets/issues) or [LinkedIn](https://www.linkedin.com/in/pratyush-nirwan/).
+- Tickets by Oddbrick now ships List/Table views, My Work, Board & Org Analytics, Sprints, Dependencies & Subtasks, Templates & Recurring Tickets, Bulk Actions, and Saved Views.
 - Security and operations now include WebAuthn passkeys, scoped Personal API Tokens, an Audit Log viewer, and scheduled Backup & Restore UI.
 - External intake is now supported via HMAC-verified inbound GitHub/GitLab webhooks, `/intake/[slug]` public forms, and `/api/intake/email`.
 
@@ -28,7 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **System Configuration:** Added append-only security audit logging, `/api/system/audit-logs`, and a filterable CSV-exportable Audit Log viewer.
 - **System Configuration:** Added organization timezone setting and default column workflow categories in Appearance settings.
 - **System Configuration:** Added scheduled PostgreSQL and MinIO backup archives, SHA-256 verification, download, and guarded restore UI.
-- **Security:** Added scoped personal access tokens (`pw_pat_...`) with Bearer auth and Account Settings UI.
+- **Security:** Added scoped personal access tokens (`ob_pat_...`) with Bearer auth and Account Settings UI.
 - **Security:** Added WebAuthn passkey registration, management, and passwordless sign-in alongside email and password.
 - **Webhooks:** Added HMAC/token-verified inbound GitHub & GitLab webhooks for auto-linking PRs/commits and transitions.
 - **Interface:** Added custom `404` and `500` error boundary pages with retry and workspace recovery actions.
@@ -43,7 +43,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Highlights
 - Patchwork now has a new angled ticket logo across the website header, footer, favicons, and Open Graph previews.
-- Every public page on `getpatchwork.in` now ships per-section Open Graph cards, JSON-LD structured data, and sitemap indexing.
+- Every public page on `tickets.oddbrick.in` now ships per-section Open Graph cards, JSON-LD structured data, and sitemap indexing.
 - The website now features a streamlined header, a multi-column footer with a Made in India tribute, and mobile tap-target fixes.
 
 ### Added
@@ -51,7 +51,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Documentation:** Added per-section Open Graph images, sitemap defaults, and JSON-LD SEO metadata ([docs](/introduction/overview/)).
 
 ### Changed
-- **Documentation:** Moved the website and docs to `patchwork-website` (`getpatchwork.in`) and linked in-app docs externally.
+- **Documentation:** Moved the website and docs to `oddbrick-tickets-website` (`tickets.oddbrick.in`) and linked in-app docs externally.
 - **Documentation:** Replaced the generic grid mark with an angled ticket logo across headers, favicons, and Open Graph cards.
 - **Documentation:** Streamlined the site header with borderless controls, a GitHub Star link, and mobile responsiveness.
 ## [v0.8.0-beta] - 2026-11-24
@@ -125,9 +125,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Documentation:** Added the Astro Starlight documentation site with generated references, coverage checks, and automated screenshots ([docs](/introduction/overview/)).
 - **Performance:** Added shared UI motion primitives, geometry-matched skeleton loaders, error boundaries, and a Reduce motion toggle ([docs](/user-guide/shortcuts-and-themes/)).
 
-[Unreleased]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.9.0-beta...HEAD
-[v0.9.0-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.1-beta...v0.9.0-beta
-[v0.8.1-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.8.0-beta...v0.8.1-beta
-[v0.8.0-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.7.1-beta...v0.8.0-beta
-[v0.7.1-beta]: https://github.com/Pratyush-Nirwan/patchwork/compare/v0.7.0-beta...v0.7.1-beta
-[v0.7.0-beta]: https://github.com/Pratyush-Nirwan/patchwork/releases/tag/v0.7.0-beta
+[Unreleased]: https://github.com/Pratyush-Nirwan/oddbrick-tickets/compare/v0.9.0-beta...HEAD
+[v0.9.0-beta]: https://github.com/Pratyush-Nirwan/oddbrick-tickets/compare/v0.8.1-beta...v0.9.0-beta
+[v0.8.1-beta]: https://github.com/Pratyush-Nirwan/oddbrick-tickets/compare/v0.8.0-beta...v0.8.1-beta
+[v0.8.0-beta]: https://github.com/Pratyush-Nirwan/oddbrick-tickets/compare/v0.7.1-beta...v0.8.0-beta
+[v0.7.1-beta]: https://github.com/Pratyush-Nirwan/oddbrick-tickets/compare/v0.7.0-beta...v0.7.1-beta
+[v0.7.0-beta]: https://github.com/Pratyush-Nirwan/oddbrick-tickets/releases/tag/v0.7.0-beta

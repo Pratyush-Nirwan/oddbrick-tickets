@@ -192,8 +192,8 @@ export function formatWebhookBody(
   const ticketTitle = String(ticket.title || "");
   const ticketUrl = String(ticket.url || "");
   const summaryText = ticketKey
-    ? `[Patchwork] ${actorName} · ${event} · ${ticketKey}: ${ticketTitle}`
-    : `[Patchwork] ${actorName} · ${event}`;
+    ? `[Tickets by Oddbrick] ${actorName} · ${event} · ${ticketKey}: ${ticketTitle}`
+    : `[Tickets by Oddbrick] ${actorName} · ${event}`;
 
   let obj: unknown;
   if (format === "slack") {
@@ -215,7 +215,7 @@ export function formatWebhookBody(
     };
   } else if (format === "mattermost") {
     obj = {
-      username: "Patchwork",
+      username: "Tickets by Oddbrick",
       text: ticketUrl
         ? `**[${ticketKey}](${ticketUrl})** ${ticketTitle} — *${event}* by ${actorName}`.slice(
             0,
@@ -541,10 +541,10 @@ export async function deliverSingleWebhook(
     body,
     headers: {
       "Content-Type": "application/json",
-      "X-Patchwork-Event": delivery.eventType,
-      "X-Patchwork-Delivery": delivery.id,
-      "X-Patchwork-Timestamp": String(ts),
-      "X-Patchwork-Signature": sig,
+      "X-Oddbrick-Tickets-Event": delivery.eventType,
+      "X-Oddbrick-Tickets-Delivery": delivery.id,
+      "X-Oddbrick-Tickets-Timestamp": String(ts),
+      "X-Oddbrick-Tickets-Signature": sig,
     },
   });
 }
@@ -693,7 +693,7 @@ export async function sendTestWebhook(endpointId: string, orgId: string) {
     timestamp: new Date().toISOString(),
     data: {
       orgId,
-      message: "Patchwork test webhook delivery",
+      message: "Tickets by Oddbrick test webhook delivery",
     },
   };
 

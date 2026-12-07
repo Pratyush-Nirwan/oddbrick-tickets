@@ -19,7 +19,7 @@ import { invalidateOrgAnalyticsCache } from "@/lib/analytics/org-analytics";
 
 function makeReq(url: string, sessionId?: string, etag?: string) {
   const headers = new Headers();
-  if (sessionId) headers.set("cookie", `patchwork_session=${sessionId}`);
+  if (sessionId) headers.set("cookie", `oddbrick_session=${sessionId}`);
   if (etag) headers.set("if-none-match", etag);
   return new NextRequest(url, { method: "GET", headers });
 }

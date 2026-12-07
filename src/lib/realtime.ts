@@ -55,7 +55,7 @@ class RealtimeHub {
 
     this.connecting = (async () => {
       const connectionString =
-        process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+        process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
       const client = new Client({ connectionString });
       client.on("error", () => {
         this.pgClient = null;
@@ -68,7 +68,7 @@ class RealtimeHub {
         this.scheduleReconnect();
       });
       client.on("notification", (msg) => {
-        if (msg.channel === "patchwork_events" && msg.payload) {
+        if (msg.channel === "oddbrick_events" && msg.payload) {
           try {
             const event = JSON.parse(msg.payload) as RealtimeEvent;
             for (const listener of this.listeners) {
@@ -84,7 +84,7 @@ class RealtimeHub {
         }
       });
       await client.connect();
-      await client.query("LISTEN patchwork_events");
+      await client.query("LISTEN oddbrick_events");
       this.pgClient = client;
       this.connecting = null;
       this.reconnectAttempts = 0;
@@ -118,7 +118,7 @@ class RealtimeHub {
       timestamp: new Date().toISOString(),
     };
     const json = JSON.stringify(fullEvent);
-    await pool.query("SELECT pg_notify('patchwork_events', $1)", [json]);
+    await pool.query("SELECT pg_notify('oddbrick_events', $1)", [json]);
     return fullEvent;
   }
 

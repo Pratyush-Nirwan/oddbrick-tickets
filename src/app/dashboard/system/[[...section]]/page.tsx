@@ -45,15 +45,15 @@ export default async function SystemConfigPage({
   if (adminMembership.length === 0) {
     // Defense-in-depth: If reached without admin role, forbidden
     return (
-      <div className="flex h-screen items-center justify-center bg-[var(--pw-bg)] text-[var(--pw-ink)] p-4">
+      <div className="flex h-screen items-center justify-center bg-[var(--ob-bg)] text-[var(--ob-ink)] p-4">
         <div className="rounded border border-red-500/30 bg-red-500/10 p-6 text-center max-w-md">
           <h1 className="text-base font-bold text-red-600 mb-2">403 - Forbidden</h1>
-          <p className="text-xs text-[var(--pw-ink-secondary)] mb-4">
+          <p className="text-xs text-[var(--ob-ink-secondary)] mb-4">
             Organization administrator privileges are required to access System Configuration.
           </p>
           <Link
             href="/"
-            className="rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white inline-block"
+            className="rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white inline-block"
           >
             Return to Workspace
           </Link>

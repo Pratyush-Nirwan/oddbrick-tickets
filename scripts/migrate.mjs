@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env" });
 
 const connectionString =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 async function migrate() {
   const pool = new pg.Pool({ connectionString });

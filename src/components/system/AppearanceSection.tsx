@@ -128,12 +128,12 @@ export function AppearanceSection({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[var(--pw-border)] pb-4 flex items-center justify-between">
+      <div className="border-b border-[var(--ob-border)] pb-4 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Appearance & Workspace Defaults
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             Configure system themes, priority color palettes, global labels, and default kanban columns.
           </p>
         </div>
@@ -142,14 +142,14 @@ export function AppearanceSection({
       <form onSubmit={handleSave} className="max-w-xl space-y-6 text-xs">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block font-medium text-[var(--pw-ink)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink)] mb-1">
               Default Theme
             </label>
             <select
               data-testid="appearance-default-theme"
               value={defaultTheme}
               onChange={(e) => setDefaultTheme(e.target.value)}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs"
             >
               <option value="system">System Preference</option>
               <option value="light">Light Theme</option>
@@ -158,14 +158,14 @@ export function AppearanceSection({
           </div>
 
           <div>
-            <label className="block font-medium text-[var(--pw-ink)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink)] mb-1">
               Date & Time Format
             </label>
             <select
               data-testid="appearance-date-format"
               value={dateTimeFormat}
               onChange={(e) => setDateTimeFormat(e.target.value)}
-              className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+              className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs font-mono"
             >
               <option value="YYYY-MM-DD HH:mm">YYYY-MM-DD HH:mm (ISO-24h)</option>
               <option value="MM/DD/YYYY hh:mm A">MM/DD/YYYY hh:mm A (US-12h)</option>
@@ -174,7 +174,7 @@ export function AppearanceSection({
           </div>
 
           <div className="col-span-2">
-            <label className="block font-medium text-[var(--pw-ink)] mb-1">
+            <label className="block font-medium text-[var(--ob-ink)] mb-1">
               Organization Timezone (Analytics &amp; Due Dates)
             </label>
             <div className="flex gap-2">
@@ -184,7 +184,7 @@ export function AppearanceSection({
                 onChange={(e) => {
                   if (e.target.value !== "__custom") setTimezone(e.target.value);
                 }}
-                className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+                className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs font-mono"
               >
                 {COMMON_TIMEZONES.map((tz) => (
                   <option key={tz} value={tz}>
@@ -202,7 +202,7 @@ export function AppearanceSection({
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
                 placeholder="IANA timezone (e.g. UTC)"
-                className="w-48 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs font-mono"
+                className="w-48 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs font-mono"
               />
             </div>
           </div>
@@ -210,8 +210,8 @@ export function AppearanceSection({
 
         {/* Default Columns */}
         {defaultColumns.length > 0 && (
-          <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-            <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+          <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+            <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
               Default Board Columns &amp; Workflow Categories
             </h3>
             <div className="space-y-2">
@@ -225,7 +225,7 @@ export function AppearanceSection({
                       next[idx] = { ...next[idx], name: e.target.value };
                       setDefaultColumns(next);
                     }}
-                    className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+                    className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs"
                   />
                   <select
                     aria-label={`Workflow category for ${col.name}`}
@@ -238,7 +238,7 @@ export function AppearanceSection({
                       };
                       setDefaultColumns(next);
                     }}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs"
                   >
                     <option value="todo">Todo</option>
                     <option value="active">Active</option>
@@ -251,8 +251,8 @@ export function AppearanceSection({
         )}
 
         {/* Priorities palette */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-          <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+          <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
             Priority Badges & Colors
           </h3>
           <div className="space-y-2">
@@ -266,12 +266,12 @@ export function AppearanceSection({
                     next[idx].color = e.target.value;
                     setPriorities(next);
                   }}
-                  className="h-6 w-8 rounded border border-[var(--pw-border)] p-0 cursor-pointer"
+                  className="h-6 w-8 rounded border border-[var(--ob-border)] p-0 cursor-pointer"
                 />
-                <span className="font-medium text-[var(--pw-ink)] capitalize w-20">
+                <span className="font-medium text-[var(--ob-ink)] capitalize w-20">
                   {p.label}
                 </span>
-                <span className="font-mono text-[11px] text-[var(--pw-ink-tertiary)]">
+                <span className="font-mono text-[11px] text-[var(--ob-ink-tertiary)]">
                   {p.color}
                 </span>
               </div>
@@ -280,8 +280,8 @@ export function AppearanceSection({
         </div>
 
         {/* Labels Editor */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-          <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+          <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
             Global Labels
           </h3>
           <div className="flex flex-wrap gap-1.5">
@@ -303,24 +303,24 @@ export function AppearanceSection({
             ))}
           </div>
 
-          <div className="flex items-center gap-2 pt-2 border-t border-[var(--pw-border)]">
+          <div className="flex items-center gap-2 pt-2 border-t border-[var(--ob-border)]">
             <input
               type="text"
               placeholder="New label name..."
               value={newLabelName}
               onChange={(e) => setNewLabelName(e.target.value)}
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs flex-1"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs flex-1"
             />
             <input
               type="color"
               value={newLabelColor}
               onChange={(e) => setNewLabelColor(e.target.value)}
-              className="h-7 w-8 rounded border border-[var(--pw-border)] p-0 cursor-pointer"
+              className="h-7 w-8 rounded border border-[var(--ob-border)] p-0 cursor-pointer"
             />
             <button
               type="button"
               onClick={handleAddLabel}
-              className="rounded bg-[var(--pw-surface-muted)] border border-[var(--pw-border)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--pw-border)]"
+              className="rounded bg-[var(--ob-surface-muted)] border border-[var(--ob-border)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--ob-border)]"
             >
               Add Label
             </button>
@@ -331,7 +331,7 @@ export function AppearanceSection({
           type="submit"
           disabled={pending}
           data-testid="save-appearance-btn"
-          className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+          className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
         >
           {pending ? "Saving..." : "Save Appearance Defaults"}
         </button>

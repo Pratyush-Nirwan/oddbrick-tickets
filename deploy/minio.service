@@ -1,5 +1,5 @@
 [Unit]
-Description=MinIO S3-Compatible Object Storage for Patchwork
+Description=MinIO S3-Compatible Object Storage for Tickets by Oddbrick
 After=network-online.target
 Wants=network-online.target
 

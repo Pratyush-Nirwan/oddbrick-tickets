@@ -44,12 +44,12 @@ export function TeamsHierarchySection({
 
   return (
     <div className="space-y-4">
-      <div className="border-b border-[var(--pw-border)] pb-4 flex items-center justify-between">
+      <div className="border-b border-[var(--ob-border)] pb-4 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Teams, Projects & Boards
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             Manage engineering hierarchy, project team ownership, and board column configurations.
           </p>
         </div>
@@ -58,12 +58,12 @@ export function TeamsHierarchySection({
       {loading ? (
         <SystemSectionSkeleton variant="hierarchy" />
       ) : teamsData.length === 0 ? (
-        <div className="text-xs text-[var(--pw-ink-secondary)]">No teams configured yet.</div>
+        <div className="text-xs text-[var(--ob-ink-secondary)]">No teams configured yet.</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Teams list */}
           <div className="space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--pw-ink-secondary)]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ob-ink-secondary)]">
               Teams ({teamsData.length})
             </div>
             {teamsData.map((t) => (
@@ -73,13 +73,13 @@ export function TeamsHierarchySection({
                 onClick={() => setActiveTeamId(t.id)}
                 className={`w-full text-left rounded border p-3 text-xs transition ${
                   activeTeam?.id === t.id
-                    ? "border-[var(--pw-accent)] bg-[var(--pw-surface)] shadow-xs"
-                    : "border-[var(--pw-border)] bg-[var(--pw-surface)] hover:border-[var(--pw-accent)]"
+                    ? "border-[var(--ob-accent)] bg-[var(--ob-surface)] shadow-xs"
+                    : "border-[var(--ob-border)] bg-[var(--ob-surface)] hover:border-[var(--ob-accent)]"
                 }`}
               >
-                <div className="font-semibold text-[var(--pw-ink)]">{t.name}</div>
-                <div className="text-[11px] text-[var(--pw-ink-secondary)] font-mono">/{t.slug}</div>
-                <div className="mt-2 flex items-center gap-3 text-[10px] text-[var(--pw-ink-tertiary)]">
+                <div className="font-semibold text-[var(--ob-ink)]">{t.name}</div>
+                <div className="text-[11px] text-[var(--ob-ink-secondary)] font-mono">/{t.slug}</div>
+                <div className="mt-2 flex items-center gap-3 text-[10px] text-[var(--ob-ink-tertiary)]">
                   <span>{t.dependencies?.projectsCount || 0} projects</span>
                   <span>{t.dependencies?.boardsCount || 0} boards</span>
                   <span>{t.dependencies?.ticketsCount || 0} tickets</span>
@@ -91,45 +91,45 @@ export function TeamsHierarchySection({
           {/* Active Team Detail & Projects */}
           {activeTeam && (
             <div className="md:col-span-2 space-y-4">
-              <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-4">
+              <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-sm text-[var(--pw-ink)]">
+                  <h3 className="font-semibold text-sm text-[var(--ob-ink)]">
                     Team: {activeTeam.name}
                   </h3>
-                  <span className="text-[11px] text-[var(--pw-ink-secondary)]">
+                  <span className="text-[11px] text-[var(--ob-ink-secondary)]">
                     Lead: {activeTeam.leads?.map((l: { id: string; name: string }) => l.name).join(", ") || "Unassigned"}
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-[var(--pw-ink-secondary)]">
+                  <div className="text-xs font-semibold text-[var(--ob-ink-secondary)]">
                     Projects under {activeTeam.name}:
                   </div>
                   {activeTeam.projects?.length === 0 ? (
-                    <div className="text-xs text-[var(--pw-ink-tertiary)] italic">
+                    <div className="text-xs text-[var(--ob-ink-tertiary)] italic">
                       No projects in this team.
                     </div>
                   ) : (
                     activeTeam.projects?.map((p) => (
                       <div
                         key={p.id}
-                        className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 text-xs flex items-center justify-between"
+                        className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 text-xs flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-medium text-[var(--pw-ink)] flex items-center gap-1.5">
-                            <span className="font-mono bg-[var(--pw-surface)] px-1 rounded border border-[var(--pw-border)]">
+                          <div className="font-medium text-[var(--ob-ink)] flex items-center gap-1.5">
+                            <span className="font-mono bg-[var(--ob-surface)] px-1 rounded border border-[var(--ob-border)]">
                               {p.key}
                             </span>
                             <span>{p.name}</span>
                           </div>
-                          <div className="text-[11px] text-[var(--pw-ink-tertiary)] mt-1">
+                          <div className="text-[11px] text-[var(--ob-ink-tertiary)] mt-1">
                             {p.boards?.length || 0} boards ({p.boards?.map((b: { id: string; name: string }) => b.name).join(", ")})
                           </div>
                         </div>
 
                         {/* Move project select */}
                         <div className="flex items-center gap-2">
-                          <label className="text-[11px] text-[var(--pw-ink-secondary)]">
+                          <label className="text-[11px] text-[var(--ob-ink-secondary)]">
                             Move team:
                           </label>
                           <select
@@ -160,7 +160,7 @@ export function TeamsHierarchySection({
                                 showToast(err instanceof Error ? err.message : "Move failed", "error");
                               }
                             }}
-                            className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-xs"
+                            className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-xs"
                           >
                             {teamsData.map((t) => (
                               <option key={t.id} value={t.id}>

@@ -33,7 +33,7 @@ describe("Scheduled Backup & Restore", () => {
   beforeAll(async () => {
     await ensureMigrated();
     origBackupDir = process.env.BACKUP_DIR;
-    tmpBackupDir = fs.mkdtempSync(path.join(os.tmpdir(), "pw-backup-test-"));
+    tmpBackupDir = fs.mkdtempSync(path.join(os.tmpdir(), "ob-backup-test-"));
     process.env.BACKUP_DIR = tmpBackupDir;
 
     const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;

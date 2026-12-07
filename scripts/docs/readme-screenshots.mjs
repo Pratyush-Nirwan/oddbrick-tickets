@@ -80,17 +80,17 @@ async function main() {
     APP_URL: BASE_URL,
     DATABASE_URL:
       process.env.DATABASE_URL ||
-      "postgres://postgres:postgres@127.0.0.1:5432/patchwork_test",
+      "postgres://postgres:postgres@127.0.0.1:5432/oddbrick_test",
     S3_ENDPOINT: process.env.S3_ENDPOINT || "http://127.0.0.1:9000",
     MINIO_PUBLIC_URL: process.env.MINIO_PUBLIC_URL || "http://127.0.0.1:9000",
     S3_REGION: process.env.S3_REGION || "us-east-1",
     S3_ACCESS_KEY: process.env.S3_ACCESS_KEY || "minioadmin",
     S3_SECRET_KEY: process.env.S3_SECRET_KEY || "minioadmin",
-    S3_BUCKET: process.env.S3_BUCKET || "patchwork-test",
+    S3_BUCKET: process.env.S3_BUCKET || "oddbrick-tickets-test",
     SESSION_SECRET:
-      process.env.SESSION_SECRET || "patchwork-docs-session-secret-32-bytes-min",
+      process.env.SESSION_SECRET || "oddbrick-tickets-docs-session-secret-32-bytes-min",
     CSRF_SECRET:
-      process.env.CSRF_SECRET || "patchwork-docs-csrf-secret-32-bytes-minimum",
+      process.env.CSRF_SECRET || "oddbrick-tickets-docs-csrf-secret-32-bytes-minimum",
     TOKEN_ENCRYPTION_KEY:
       process.env.TOKEN_ENCRYPTION_KEY ||
       "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -141,7 +141,7 @@ async function main() {
         });
 
         await page.evaluate((t) => {
-          localStorage.setItem("patchwork-theme", t);
+          localStorage.setItem("oddbrick-tickets-theme", t);
           document.documentElement.classList.toggle("dark", t === "dark");
         }, theme);
         await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
@@ -220,7 +220,7 @@ async function main() {
           waitUntil: "networkidle",
         });
         await page.evaluate((t) => {
-          localStorage.setItem("patchwork-theme", t);
+          localStorage.setItem("oddbrick-tickets-theme", t);
           document.documentElement.classList.toggle("dark", t === "dark");
         }, theme);
         await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });

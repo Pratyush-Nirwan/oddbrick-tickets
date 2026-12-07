@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
 
       const csv = formatAuditLogsCsv(result.logs);
       const stamp = new Date().toISOString().slice(0, 10);
-      const filename = sanitizeFilename(`patchwork-audit-logs-${stamp}.csv`, "audit-logs.csv");
+      const filename = sanitizeFilename(`oddbrick-tickets-audit-logs-${stamp}.csv`, "audit-logs.csv");
 
       return new NextResponse(csv, {
         status: 200,

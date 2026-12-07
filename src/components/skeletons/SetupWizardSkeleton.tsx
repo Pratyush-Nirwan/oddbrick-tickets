@@ -10,13 +10,13 @@ export function SetupWizardSkeleton() {
       data-testid="setup-wizard-skeleton"
       aria-label="Loading setup wizard"
       aria-busy="true"
-      className="flex min-h-screen flex-col bg-[var(--pw-bg)] text-[var(--pw-ink)]"
+      className="flex min-h-screen flex-col bg-[var(--ob-bg)] text-[var(--ob-ink)]"
     >
       <Surface
         as="header"
         variant="rail"
         aria-hidden="true"
-        className="border-b border-[var(--pw-rail-border)] bg-[var(--pw-rail-bg)] px-6 py-3"
+        className="border-b border-[var(--ob-rail-border)] bg-[var(--ob-rail-bg)] px-6 py-3"
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-3">
@@ -36,7 +36,7 @@ export function SetupWizardSkeleton() {
         <Surface
           as="main"
           variant="surface"
-          className="flex-1 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 space-y-4"
+          className="flex-1 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 space-y-4"
         >
           <Skeleton className="h-6 w-56" />
           <SkeletonText lines={2} lineHeightClass="h-3" />

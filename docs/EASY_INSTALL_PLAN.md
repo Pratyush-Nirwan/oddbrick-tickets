@@ -1,4 +1,4 @@
-# Patchwork Easy Install Plan (Step 0 Audit & Verification)
+# Tickets by Oddbrick Easy Install Plan (Step 0 Audit & Verification)
 
 ## 1. Step 0 Verification Results
 
@@ -39,7 +39,7 @@ Tested in a clean temporary directory on **Windows x64** with **Node.js v26.5.0*
 
 ## 2. Current Codebase Gaps (What Is Missing)
 
-- **Installer modes (`scripts/setup.mjs`)**: Only supports system PostgreSQL (`localhost:5432`) and pre-installed MinIO (`./bin/minio` or `/usr/local/bin/minio`). No Easy vs Advanced selector, no `--easy` / `--advanced` flags, no "Only me vs Other people" MinIO exposure prompt, no root-user `patchwork` handling on Linux.
+- **Installer modes (`scripts/setup.mjs`)**: Only supports system PostgreSQL (`localhost:5432`) and pre-installed MinIO (`./bin/minio` or `/usr/local/bin/minio`). No Easy vs Advanced selector, no `--easy` / `--advanced` flags, no "Only me vs Other people" MinIO exposure prompt, no root-user `oddbrick-tickets` handling on Linux.
 - **Database provisioning (`scripts/setup/db.mjs`)**: Connects to an existing Postgres server; does not initialize `./data/postgres`, pick a free high port, or manage an embedded Postgres process.
 - **MinIO download & cache (`scripts/setup/minio.mjs`, `scripts/lib/platform.mjs`)**: Points to retired `dl.min.io` URLs and does not download, verify SHA-256 checksums, cache in `./data/cache`, handle proxies/offline mode, or spawn MinIO.
 - **Process supervisor (`scripts/supervisor.mjs`)**: Missing. `npm run start` runs `next start` directly; `npm run stop` only stops the Next.js PID file; no `npm run status`, no crash-restart backoff for Postgres/MinIO, no unified shutdown.
@@ -50,7 +50,7 @@ Tested in a clean temporary directory on **Windows x64** with **Node.js v26.5.0*
 
 - **MinIO binary retirement**: Pinning `RELEASE.2025-09-07T16-13-09Z` from GitHub Releases restores verified SHA-256 downloads while awaiting user confirmation.
 - **Windows antivirus / `EBUSY` locks**: Retry file locks briefly after stopping processes; surface actionable Antivirus/permission guidance if `./bin/minio.exe` is blocked.
-- **Root execution on Linux**: PostgreSQL `initdb`/`postgres` refuses to run as `root`; detect `process.getuid() === 0` in platform helper and offer explicit `patchwork` user setup.
+- **Root execution on Linux**: PostgreSQL `initdb`/`postgres` refuses to run as `root`; detect `process.getuid() === 0` in platform helper and offer explicit `oddbrick-tickets` user setup.
 - **Major-version PG upgrades**: Pin `embedded-postgres` version in `package.json` and record PG major version in `./data/postgres/PG_VERSION` so upgrades never auto-run across major versions.
 
 ## 4. Clean-Environment Walkthrough Timing

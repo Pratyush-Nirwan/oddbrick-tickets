@@ -34,14 +34,14 @@ export function NotificationBell({
   useEffect(() => {
     fetchUnreadCount();
     const onOpenCmd = () => setOpen(true);
-    window.addEventListener("patchwork:open-notifications", onOpenCmd);
-    return () => window.removeEventListener("patchwork:open-notifications", onOpenCmd);
+    window.addEventListener("oddbrick-tickets:open-notifications", onOpenCmd);
+    return () => window.removeEventListener("oddbrick-tickets:open-notifications", onOpenCmd);
   }, [fetchUnreadCount]);
 
   // Cross-tab BroadcastChannel sync
   useEffect(() => {
     if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") return;
-    const ch = new BroadcastChannel("patchwork_notifications");
+    const ch = new BroadcastChannel("oddbrick_notifications");
     ch.onmessage = () => {
       fetchUnreadCount();
       setRefreshSignal((s) => s + 1);
@@ -135,13 +135,13 @@ export function NotificationBell({
           unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"
         }
         onClick={() => setOpen((v) => !v)}
-        className={`relative inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
+        className={`relative inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
       >
         <Bell className="h-4 w-4" aria-hidden="true" />
         {unreadCount > 0 && (
           <span
             data-testid="notification-unread-badge"
-            className="absolute -top-1.5 -right-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--pw-accent)] px-1 font-mono text-[10px] font-bold leading-none text-white tabular-nums"
+            className="absolute -top-1.5 -right-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--ob-accent)] px-1 font-mono text-[10px] font-bold leading-none text-white tabular-nums"
           >
             {badgeText}
           </span>
@@ -167,7 +167,7 @@ export function NotificationBell({
                 transitionDuration: `${reduced ? 0 : MOTION_DURATIONS.base}ms`,
                 transitionTimingFunction: visible ? MOTION_EASINGS.out : MOTION_EASINGS.in,
               }}
-              className="fixed inset-0 z-50 flex flex-col bg-[var(--pw-surface)] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[440px] sm:rounded-xl sm:border sm:border-[var(--pw-border)] sm:shadow-[var(--pw-shadow)] sm:origin-top-right"
+              className="fixed inset-0 z-50 flex flex-col bg-[var(--ob-surface)] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[440px] sm:rounded-xl sm:border sm:border-[var(--ob-border)] sm:shadow-[var(--ob-shadow)] sm:origin-top-right"
             >
               <RegionErrorBoundary regionName="Notifications">
                 <NotificationInbox

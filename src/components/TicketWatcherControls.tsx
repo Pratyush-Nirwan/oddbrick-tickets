@@ -9,7 +9,7 @@ import { Skeleton, SkeletonCircle, Surface } from "@/components/ui/skeleton";
 
 function getCsrfFromCookie(): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const match = document.cookie.match(/(?:^|;\s*)patchwork_csrf=([^;]+)/);
+  const match = document.cookie.match(/(?:^|;\s*)oddbrick_csrf=([^;]+)/);
   return match ? decodeURIComponent(match[1]) : undefined;
 }
 
@@ -137,8 +137,8 @@ export function TicketWatcherControls({
       <div
         className={`inline-flex items-stretch overflow-hidden rounded border ${
           status.watching
-            ? "border-[var(--pw-accent)] bg-[var(--pw-accent-soft)] text-[var(--pw-accent)]"
-            : "border-[var(--pw-border)] bg-[var(--pw-bg)] text-[var(--pw-ink-secondary)]"
+            ? "border-[var(--ob-accent)] bg-[var(--ob-accent-soft)] text-[var(--ob-accent)]"
+            : "border-[var(--ob-border)] bg-[var(--ob-bg)] text-[var(--ob-ink-secondary)]"
         }`}
       >
         <button
@@ -151,8 +151,8 @@ export function TicketWatcherControls({
           title={status.watching ? "Watching (click to stop watching)" : "Watch ticket"}
           className={`inline-flex min-h-[44px] sm:min-h-[30px] items-center justify-center px-2 py-1 text-xs font-medium ${
             status.watching
-              ? "hover:bg-[var(--pw-accent)]/10"
-              : "hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+              ? "hover:bg-[var(--ob-accent)]/10"
+              : "hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
           }`}
         >
           {status.watching ? (
@@ -170,8 +170,8 @@ export function TicketWatcherControls({
           onClick={() => setPopoverOpen((v) => !v)}
           className={`inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1 border-l px-2 py-1 font-mono text-xs tabular-nums ${
             status.watching
-              ? "border-[var(--pw-accent)]/30 hover:bg-[var(--pw-accent)]/10"
-              : "border-[var(--pw-border)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+              ? "border-[var(--ob-accent)]/30 hover:bg-[var(--ob-accent)]/10"
+              : "border-[var(--ob-border)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
           }`}
         >
           <span>{status.watcherCount}</span>
@@ -202,15 +202,15 @@ export function TicketWatcherControls({
                 transitionDuration: `${reduced ? 0 : MOTION_DURATIONS.base}ms`,
                 transitionTimingFunction: visible ? MOTION_EASINGS.out : MOTION_EASINGS.in,
               }}
-              className="absolute right-0 top-full z-40 mt-1.5 w-64 origin-top-right rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3 shadow-[var(--pw-shadow)]"
+              className="absolute right-0 top-full z-40 mt-1.5 w-64 origin-top-right rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3 shadow-[var(--ob-shadow)]"
             >
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-semibold text-[var(--pw-ink)]">
+                <span className="text-xs font-semibold text-[var(--ob-ink)]">
                   Watchers ({status.watcherCount})
                 </span>
               </div>
               {status.watchers.length === 0 ? (
-                <p className="text-xs text-[var(--pw-ink-muted)]">No one is watching this ticket yet.</p>
+                <p className="text-xs text-[var(--ob-ink-muted)]">No one is watching this ticket yet.</p>
               ) : (
                 <ul className="max-h-56 space-y-1.5 overflow-y-auto">
                   {status.watchers.map((w) => (
@@ -221,14 +221,14 @@ export function TicketWatcherControls({
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--pw-accent-soft)] font-mono text-[10px] font-semibold text-[var(--pw-accent)]"
+                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--ob-accent-soft)] font-mono text-[10px] font-semibold text-[var(--ob-accent)]"
                         >
                           {getInitials(w.name)}
                         </span>
-                        <span className="truncate text-[var(--pw-ink)]">{w.name}</span>
+                        <span className="truncate text-[var(--ob-ink)]">{w.name}</span>
                       </div>
                       {w.muted && (
-                        <span className="shrink-0 text-[10px] text-[var(--pw-ink-muted)]">muted</span>
+                        <span className="shrink-0 text-[10px] text-[var(--ob-ink-muted)]">muted</span>
                       )}
                     </li>
                   ))}
@@ -248,7 +248,7 @@ export function TicketWatcherControls({
                 <button
                   type="button"
                   onClick={handleLoadMore}
-                  className="mt-2 w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                  className="mt-2 w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                 >
                   Load more
                 </button>

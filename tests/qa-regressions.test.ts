@@ -14,7 +14,7 @@ describe("QA Regression Suite", () => {
   });
 
   it("requires currentPassword when mustChangePassword is false", async () => {
-    const email = `qa-pw-${Date.now()}@example.com`;
+    const email = `qa-ob-${Date.now()}@example.com`;
     const auth = await registerUser({
       email,
       password: "InitialPassword123!",

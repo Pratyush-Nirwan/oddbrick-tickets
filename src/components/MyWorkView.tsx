@@ -58,7 +58,7 @@ function MyWorkSkeleton() {
         <Surface
           key={i}
           variant="card"
-          className="flex items-center justify-between gap-4 rounded-lg border border-[var(--pw-border)] p-3.5"
+          className="flex items-center justify-between gap-4 rounded-lg border border-[var(--ob-border)] p-3.5"
         >
           <div className="space-y-2 flex-1">
             <div className="flex items-center gap-2">
@@ -96,8 +96,8 @@ class MyWorkErrorBoundary extends React.Component<
           data-testid="my-work-error"
           className="flex flex-col items-center justify-center rounded-lg border border-red-500/30 bg-red-500/5 p-8 text-center"
         >
-          <AlertCircle className="mb-2 h-6 w-6 text-[var(--pw-urgent)]" />
-          <p className="text-sm font-medium text-[var(--pw-ink)]">
+          <AlertCircle className="mb-2 h-6 w-6 text-[var(--ob-urgent)]" />
+          <p className="text-sm font-medium text-[var(--ob-ink)]">
             Something went wrong rendering My Work.
           </p>
           <button
@@ -106,7 +106,7 @@ class MyWorkErrorBoundary extends React.Component<
               this.setState({ hasError: false });
               this.props.onRetry();
             }}
-            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -307,10 +307,10 @@ function MyWorkViewInner({
 
   return (
     <div className="w-full p-4 sm:p-6 space-y-5" data-testid="my-work-view">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--pw-border)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ob-border)] pb-4">
         <div>
-          <h1 className="text-lg font-semibold text-[var(--pw-ink)]">My Work</h1>
-          <p className="mt-1 text-xs text-[var(--pw-ink-secondary)]">
+          <h1 className="text-lg font-semibold text-[var(--ob-ink)]">My Work</h1>
+          <p className="mt-1 text-xs text-[var(--ob-ink-secondary)]">
             Cross-board personal workspace scoped to your accessible teams · Timezone:{" "}
             <span className="font-mono">{timezone}</span>
           </p>
@@ -319,7 +319,7 @@ function MyWorkViewInner({
         <button
           type="button"
           onClick={() => void fetchMyWork(0, false)}
-          className="inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+          className="inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Refresh
@@ -329,7 +329,7 @@ function MyWorkViewInner({
       <div
         role="tablist"
         aria-label="My Work categories"
-        className="flex flex-wrap gap-1.5 border-b border-[var(--pw-border)] pb-3"
+        className="flex flex-wrap gap-1.5 border-b border-[var(--ob-border)] pb-3"
       >
         {tabs.map((t) => {
           const active = tab === t.id;
@@ -343,8 +343,8 @@ function MyWorkViewInner({
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium transition ${
                 active
-                  ? "bg-[var(--pw-accent)] text-white"
-                  : "border border-[var(--pw-border)] bg-[var(--pw-surface)] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                  ? "bg-[var(--ob-accent)] text-white"
+                  : "border border-[var(--ob-border)] bg-[var(--ob-surface)] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
               }`}
             >
               {t.icon}
@@ -354,8 +354,8 @@ function MyWorkViewInner({
                   active
                     ? "bg-white/20 text-white"
                     : t.id === "overdue" && t.count > 0
-                    ? "bg-red-500/15 text-[var(--pw-urgent)] font-bold"
-                    : "bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]"
+                    ? "bg-red-500/15 text-[var(--ob-urgent)] font-bold"
+                    : "bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]"
                 }`}
               >
                 {t.count}
@@ -370,12 +370,12 @@ function MyWorkViewInner({
           data-testid="my-work-error"
           className="flex flex-col items-center justify-center rounded-lg border border-red-500/30 bg-red-500/5 p-8 text-center"
         >
-          <AlertCircle className="mb-2 h-6 w-6 text-[var(--pw-urgent)]" />
-          <p className="text-sm font-medium text-[var(--pw-ink)]">{errorMsg}</p>
+          <AlertCircle className="mb-2 h-6 w-6 text-[var(--ob-urgent)]" />
+          <p className="text-sm font-medium text-[var(--ob-ink)]">{errorMsg}</p>
           <button
             type="button"
             onClick={() => void fetchMyWork(0, false)}
-            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)]"
+            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -394,10 +394,10 @@ function MyWorkViewInner({
           {rows.length === 0 ? (
             <div
               data-testid="my-work-empty"
-              className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--pw-border)] bg-[var(--pw-surface)] p-10 text-center"
+              className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--ob-border)] bg-[var(--ob-surface)] p-10 text-center"
             >
-              <Inbox className="mb-2 h-7 w-7 text-[var(--pw-ink-tertiary)]" />
-              <p className="text-sm font-medium text-[var(--pw-ink)]">
+              <Inbox className="mb-2 h-7 w-7 text-[var(--ob-ink-tertiary)]" />
+              <p className="text-sm font-medium text-[var(--ob-ink)]">
                 {emptyMessage[tab]}
               </p>
             </div>
@@ -411,24 +411,24 @@ function MyWorkViewInner({
                   <div
                     key={item.id}
                     data-testid={`my-work-row-${item.key}`}
-                    className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3.5 hover:bg-[var(--pw-surface-hover)] transition ${
+                    className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3.5 hover:bg-[var(--ob-surface-hover)] transition ${
                       busy ? "opacity-60" : ""
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--pw-ink-secondary)]">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--ob-ink-secondary)]">
                         {onSelectTicket ? (
                           <button
                             type="button"
                             onClick={() => onSelectTicket(item.boardId, item.id)}
-                            className="font-mono font-semibold text-[var(--pw-accent)] hover:underline"
+                            className="font-mono font-semibold text-[var(--ob-accent)] hover:underline"
                           >
                             {item.key}
                           </button>
                         ) : (
                           <Link
                             href={`/?boardId=${item.boardId}&ticketId=${item.id}`}
-                            className="font-mono font-semibold text-[var(--pw-accent)] hover:underline"
+                            className="font-mono font-semibold text-[var(--ob-accent)] hover:underline"
                           >
                             {item.key}
                           </Link>
@@ -438,7 +438,7 @@ function MyWorkViewInner({
                           {item.projectName} / {item.boardName}
                         </span>
                         {item.isOverdue && (
-                          <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--pw-urgent)]">
+                          <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ob-urgent)]">
                             <AlertTriangle className="h-3 w-3" />
                             Overdue
                           </span>
@@ -454,14 +454,14 @@ function MyWorkViewInner({
                         <button
                           type="button"
                           onClick={() => onSelectTicket(item.boardId, item.id)}
-                          className="block truncate text-left text-sm font-medium text-[var(--pw-ink)] hover:underline"
+                          className="block truncate text-left text-sm font-medium text-[var(--ob-ink)] hover:underline"
                         >
                           {item.title}
                         </button>
                       ) : (
                         <Link
                           href={`/?boardId=${item.boardId}&ticketId=${item.id}`}
-                          className="block truncate text-sm font-medium text-[var(--pw-ink)] hover:underline"
+                          className="block truncate text-sm font-medium text-[var(--ob-ink)] hover:underline"
                         >
                           {item.title}
                         </Link>
@@ -469,7 +469,7 @@ function MyWorkViewInner({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded bg-[var(--pw-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--pw-ink)]">
+                      <span className="inline-flex items-center gap-1.5 rounded bg-[var(--ob-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--ob-ink)]">
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: item.columnColor }}
@@ -488,7 +488,7 @@ function MyWorkViewInner({
                               e.target.value as TicketItem["priority"]
                             )
                           }
-                          className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-xs text-[var(--pw-ink)]"
+                          className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-xs text-[var(--ob-ink)]"
                         >
                           <option value="urgent">Urgent</option>
                           <option value="high">High</option>
@@ -505,7 +505,7 @@ function MyWorkViewInner({
                       )}
 
                       {item.dueDate && (
-                        <span className="font-mono text-[11px] text-[var(--pw-ink-secondary)]">
+                        <span className="font-mono text-[11px] text-[var(--ob-ink-secondary)]">
                           {new Date(item.dueDate).toISOString().slice(0, 10)}
                         </span>
                       )}
@@ -515,7 +515,7 @@ function MyWorkViewInner({
                           type="button"
                           disabled={busy}
                           onClick={() => void handleUnwatch(item.id)}
-                          className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                          className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                         >
                           <EyeOff className="h-3 w-3" />
                           Unwatch
@@ -526,7 +526,7 @@ function MyWorkViewInner({
                 );
               })}
 
-              <div className="flex items-center justify-between pt-2 text-xs text-[var(--pw-ink-secondary)]">
+              <div className="flex items-center justify-between pt-2 text-xs text-[var(--ob-ink-secondary)]">
                 <span>
                   Showing {rows.length} of {total} ticket{total === 1 ? "" : "s"}
                 </span>
@@ -534,7 +534,7 @@ function MyWorkViewInner({
                   <button
                     type="button"
                     onClick={() => void fetchMyWork(rows.length, true)}
-                    className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                    className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
                   >
                     Load more
                   </button>

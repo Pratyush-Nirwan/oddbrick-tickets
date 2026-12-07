@@ -90,7 +90,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
 
 export function printHelp(write = console.log) {
   write(`
-${BOLD}Patchwork Interactive CLI Installer & System Setup${RESET}
+${BOLD}Tickets by Oddbrick Interactive CLI Installer & System Setup${RESET}
 
 Usage:
   npm run setup [-- [options]]
@@ -269,7 +269,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
       writeLine(formatStateTable(detectedState));
       if (detectedState.upgradeAvailable) {
         writeLine(
-          `${YELLOW}Upgrade available: run migrations (npm run db:migrate). See https://getpatchwork.in/documentation/operations/backups-and-upgrades/${RESET}`
+          `${YELLOW}Upgrade available: run migrations (npm run db:migrate). See https://tickets.oddbrick.in/documentation/operations/backups-and-upgrades/${RESET}`
         );
       }
       return {
@@ -296,7 +296,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
         `\n${BOLD}${CYAN}┌──────────────────────────────────────────────────────────────────────────┐${RESET}`
       );
       writeLine(
-        `${BOLD}${CYAN}│  Patchwork ${displayVersion} — Native Server CLI Installer${" ".repeat(Math.max(0, 29 - displayVersion.length))}│${RESET}`
+        `${BOLD}${CYAN}│  Tickets by Oddbrick ${displayVersion} — Native Server CLI Installer${" ".repeat(Math.max(0, 29 - displayVersion.length))}│${RESET}`
       );
       writeLine(
         `${BOLD}${CYAN}└──────────────────────────────────────────────────────────────────────────┘${RESET}`
@@ -454,7 +454,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
               ? decodeURIComponent(parsedDbUrl.pathname.replace(/^\//, ""))
               : "") ||
             process.env.SETUP_DB_NAME ||
-            "patchwork";
+            "oddbrick";
 
           const targets = getDeletionTargetsSummary({
             dbName: targetDbName,
@@ -533,7 +533,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
           }
 
           if (!startFresh) {
-            writeLine("Run 'npm run setup' whenever you are ready to configure Patchwork.\n");
+            writeLine("Run 'npm run setup' whenever you are ready to configure Tickets by Oddbrick.\n");
             return {
               exitCode: 0,
               mode: "reset",
@@ -554,11 +554,11 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
 
       if (!installMode) {
         installMode = await sharedInputSession.promptSelect({
-          message: "How do you want to install Patchwork?",
+          message: "How do you want to install Tickets by Oddbrick?",
           options: [
             {
               value: "easy",
-              label: "Easy (recommended) — Patchwork sets up PostgreSQL and MinIO for you inside this folder",
+              label: "Easy (recommended) — Tickets by Oddbrick sets up PostgreSQL and MinIO for you inside this folder",
             },
             {
               value: "advanced",
@@ -580,28 +580,28 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
           let createUser = false;
           if (interactive && isInteractiveTty) {
             createUser = await sharedInputSession.promptConfirm({
-              message: "Create a dedicated 'patchwork' system user and transfer folder ownership?",
+              message: "Create a dedicated 'oddbrick-tickets' system user and transfer folder ownership?",
               initialValue: false,
-              summaryLabel: "Create patchwork user",
+              summaryLabel: "Create oddbrick-tickets user",
               outputStream,
             });
           }
           if (createUser) {
-            execFileSync("useradd", ["--system", "--create-home", "--shell", "/bin/bash", "patchwork"], {
+            execFileSync("useradd", ["--system", "--create-home", "--shell", "/bin/bash", "oddbrick-tickets"], {
               stdio: "inherit",
               shell: false,
             });
-            execFileSync("chown", ["-R", "patchwork:patchwork", projectDir], {
+            execFileSync("chown", ["-R", "oddbrick-tickets:oddbrick-tickets", projectDir], {
               stdio: "inherit",
               shell: false,
             });
             writeLine(
-              `${GREEN}✔ Created 'patchwork' user. Re-run setup as that user:${RESET}\n  sudo -u patchwork npm run setup -- --easy`
+              `${GREEN}✔ Created 'oddbrick-tickets' user. Re-run setup as that user:${RESET}\n  sudo -u oddbrick-tickets npm run setup -- --easy`
             );
             return { exitCode: 0, mode: "root-handoff" };
           }
           throw new Error(
-            "PostgreSQL refuses to run as root. Re-run as a normal user (or create a dedicated 'patchwork' user)."
+            "PostgreSQL refuses to run as root. Re-run as a normal user (or create a dedicated 'oddbrick' user)."
           );
         }
 
@@ -630,7 +630,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
 
         if (interactive && isInteractiveTty) {
           exposure = await sharedInputSession.promptSelect({
-            message: "Will other people reach Patchwork over the network, or only you on this computer?",
+            message: "Will other people reach Tickets by Oddbrick over the network, or only you on this computer?",
             options: [
               { value: "only-me", label: "Only me on this computer (localhost)" },
               { value: "other-people", label: "Other people over the network" },
@@ -685,7 +685,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
             const lanIps = getLanIpAddresses();
             const defaultIp = lanIps[0] || "192.168.1.10";
             const lanIp = await sharedInputSession.promptText({
-              message: "Enter your LAN IP address for Patchwork and MinIO",
+              message: "Enter your LAN IP address for Tickets by Oddbrick and MinIO",
               defaultValue: defaultIp,
               summaryLabel: "LAN IP",
               outputStream,
@@ -746,20 +746,20 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
 
         try {
           fs.writeFileSync(
-            path.join(projectDir, ".patchwork-version.json"),
+            path.join(projectDir, ".oddbrick-tickets-version.json"),
             `${JSON.stringify({ version, displayVersion, installedAt: new Date().toISOString() }, null, 2)}\n`,
             "utf8"
           );
         } catch {}
 
         writeLine(`\n${CYAN}==> [Step 4/5] Installation Summary (${displayVersion}, Easy mode)${RESET}`);
-        writeLine(`  ${GREEN}✔${RESET} Version:          Patchwork ${displayVersion}`);
+        writeLine(`  ${GREEN}✔${RESET} Version:          Tickets by Oddbrick ${displayVersion}`);
         writeLine(`  ${GREEN}✔${RESET} PostgreSQL 18:    ${easyRes.pgDataDir} (port ${easyRes.dbPort})`);
         writeLine(`  ${GREEN}✔${RESET} MinIO Bucket:     ${easyRes.minio.bucket} (${easyRes.minio.publicUrl})`);
         writeLine(`  ${GREEN}✔${RESET} Setup Log:        ${logger.logPath}`);
-        writeLine(`  ${GREEN}✔${RESET} Documentation:    https://getpatchwork.in/documentation/`);
+        writeLine(`  ${GREEN}✔${RESET} Documentation:    https://tickets.oddbrick.in/documentation/`);
 
-        writeLine(`\n${CYAN}==> [Step 5/5] Starting Patchwork supervisor...${RESET}`);
+        writeLine(`\n${CYAN}==> [Step 5/5] Starting Tickets by Oddbrick supervisor...${RESET}`);
         const serverRes = await startApplicationServer({
           projectDir,
           appRootDir: process.cwd(),
@@ -785,7 +785,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
           confirmLinuxSystemd: async () => {
             if (!interactive || !isInteractiveTty) return false;
             return sharedInputSession.promptConfirm({
-              message: "Install, enable, and start patchwork.service (supervises PG + MinIO + App)?",
+              message: "Install, enable, and start oddbrick-tickets.service (supervises PG + MinIO + App)?",
               initialValue: true,
               summaryLabel: "Install systemd service",
               outputStream,
@@ -871,15 +871,15 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
       }
 
       // Step 2: Database configuration
-      // Fix 4: Remove the "Also create 'patchwork_test' database?" prompt from the default flow.
-      // Create patchwork_test only in dev mode (--dev, NODE_ENV=development, or .git + devDependencies + user confirms "Set up a development environment?").
+      // Fix 4: Remove the "Also create 'oddbrick_test' database?" prompt from the default flow.
+      // Create oddbrick_test only in dev mode (--dev, NODE_ENV=development, or .git + devDependencies + user confirms "Set up a development environment?").
       writeLine(
         `\n${CYAN}==> [Step 2/9] Configuring PostgreSQL database...${RESET}`
       );
       let dbHost = process.env.SETUP_DB_HOST || "localhost";
       let dbPort = Number(process.env.SETUP_DB_PORT || 5432);
-      let dbName = process.env.SETUP_DB_NAME || "patchwork";
-      let dbUser = process.env.SETUP_DB_USER || "patchwork";
+      let dbName = process.env.SETUP_DB_NAME || "oddbrick";
+      let dbUser = process.env.SETUP_DB_USER || "oddbrick";
       const dbPassword =
         process.env.SETUP_DB_PASSWORD || generateStrongPassword(20);
 
@@ -966,7 +966,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
         (s3AccessKey === "minioadmin"
           ? "minioadmin"
           : generateStrongPassword(24));
-      const s3Bucket = process.env.SETUP_S3_BUCKET || "patchwork";
+      const s3Bucket = process.env.SETUP_S3_BUCKET || "oddbrick-tickets";
       logger.addSecret(s3SecretKey);
 
       const minioRes = await runInteractiveStepWithRetry(
@@ -1204,7 +1204,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
       // Step 8 & 9: Summary + Automatic Server Start (Fix 3)
       try {
         fs.writeFileSync(
-          path.join(projectDir, ".patchwork-version.json"),
+          path.join(projectDir, ".oddbrick-tickets-version.json"),
           `${JSON.stringify({ version, displayVersion, installedAt: new Date().toISOString() }, null, 2)}\n`,
           "utf8"
         );
@@ -1212,7 +1212,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
         // Best-effort version marker
       }
       writeLine(`\n${CYAN}==> [Step 8/9] Installation Summary (${displayVersion})${RESET}`);
-      writeLine(`  ${GREEN}✔${RESET} Version:          Patchwork ${displayVersion}`);
+      writeLine(`  ${GREEN}✔${RESET} Version:          Tickets by Oddbrick ${displayVersion}`);
       writeLine(`  ${GREEN}✔${RESET} Environment file: ${envPath}`);
       writeLine(
         `  ${GREEN}✔${RESET} Database:         ${dbName} (user: ${dbUser})`
@@ -1222,10 +1222,10 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
       );
       writeLine(`  ${GREEN}✔${RESET} Setup Log:        ${logger.logPath}`);
       writeLine(
-        `  ${GREEN}✔${RESET} Documentation:    https://getpatchwork.in/documentation/`
+        `  ${GREEN}✔${RESET} Documentation:    https://tickets.oddbrick.in/documentation/`
       );
 
-      writeLine(`\n${CYAN}==> [Step 9/9] Starting Patchwork server...${RESET}`);
+      writeLine(`\n${CYAN}==> [Step 9/9] Starting Tickets by Oddbrick server...${RESET}`);
       const serverRes = await startApplicationServer({
         projectDir,
         appRootDir: process.cwd(),
@@ -1251,7 +1251,7 @@ export async function runCliSetup(rawArgs = process.argv.slice(2), io = {}) {
         confirmLinuxSystemd: async () => {
           if (!interactive || !isInteractiveTty) return false;
           return sharedInputSession.promptConfirm({
-            message: "Install, enable, and start patchwork.service via systemd?",
+            message: "Install, enable, and start oddbrick-tickets.service via systemd?",
             initialValue: true,
             summaryLabel: "Install systemd service",
             outputStream,

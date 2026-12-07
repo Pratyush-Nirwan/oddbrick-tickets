@@ -23,7 +23,7 @@ import type { NotificationTab, NotificationViewItem } from "@/lib/notifications"
 
 function getCsrfFromCookie(): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const match = document.cookie.match(/(?:^|;\s*)patchwork_csrf=([^;]+)/);
+  const match = document.cookie.match(/(?:^|;\s*)oddbrick_csrf=([^;]+)/);
   return match ? decodeURIComponent(match[1]) : undefined;
 }
 
@@ -53,7 +53,7 @@ function formatHeadline(n: NotificationViewItem): string {
 export function broadcastNotificationSync(action: { type: string }) {
   if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") return;
   try {
-    const ch = new BroadcastChannel("patchwork_notifications");
+    const ch = new BroadcastChannel("oddbrick_notifications");
     ch.postMessage(action);
     ch.close();
   } catch {
@@ -242,7 +242,7 @@ export function NotificationInbox({
       onKeyDown={handleKeyDown}
       data-testid="notification-inbox"
     >
-      <div className="flex items-center justify-between gap-1.5 border-b border-[var(--pw-border)] px-2.5 py-2">
+      <div className="flex items-center justify-between gap-1.5 border-b border-[var(--ob-border)] px-2.5 py-2">
         <div role="tablist" aria-label="Notification filters" className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto">
           {tabs.map((t) => (
             <button
@@ -252,8 +252,8 @@ export function NotificationInbox({
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
               className={`shrink-0 rounded px-1.5 py-1 min-h-[36px] sm:min-h-[28px] text-xs font-medium ${tab === t.id
-                ? "bg-[var(--pw-accent)] text-white"
-                : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)]"
+                ? "bg-[var(--ob-accent)] text-white"
+                : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)]"
                 }`}
             >
               {t.label}
@@ -267,7 +267,7 @@ export function NotificationInbox({
             aria-label="Close notifications"
             data-testid="close-notifications-btn"
             onClick={onClose}
-            className={`inline-flex shrink-0 min-h-[36px] min-w-[36px] sm:min-h-[28px] sm:min-w-[28px] items-center justify-center rounded p-1 text-[var(--pw-ink-muted)] hover:bg-[var(--pw-surface-hover)] hover:text-[var(--pw-ink)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
+            className={`inline-flex shrink-0 min-h-[36px] min-w-[36px] sm:min-h-[28px] sm:min-w-[28px] items-center justify-center rounded p-1 text-[var(--ob-ink-muted)] hover:bg-[var(--ob-surface-hover)] hover:text-[var(--ob-ink)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -278,7 +278,7 @@ export function NotificationInbox({
         showSkeleton ? (
           <div className="space-y-2 p-3" aria-busy="true" aria-label="Loading notifications">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-start gap-2.5 rounded border border-[var(--pw-border)] p-2.5">
+              <div key={i} className="flex items-start gap-2.5 rounded border border-[var(--ob-border)] p-2.5">
                 <SkeletonCircle size={28} />
                 <div className="flex-1 space-y-1.5">
                   <Skeleton className="h-3 w-3/4" />
@@ -297,7 +297,7 @@ export function NotificationInbox({
             <button
               type="button"
               onClick={() => fetchPage(tab, null, false)}
-              className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--pw-surface-hover)]"
+              className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--ob-surface-hover)]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Retry</span>
@@ -307,8 +307,8 @@ export function NotificationInbox({
       ) : !loading && items.length === 0 ? (
         <Fade duration="fast">
           <div className="p-8 text-center">
-            <p className="text-xs font-medium text-[var(--pw-ink)]">All caught up</p>
-            <p className="mt-1 text-[11px] text-[var(--pw-ink-muted)]">
+            <p className="text-xs font-medium text-[var(--ob-ink)]">All caught up</p>
+            <p className="mt-1 text-[11px] text-[var(--ob-ink-muted)]">
               No {tab === "all" ? "" : `${tab} `}notifications right now.
             </p>
           </div>
@@ -321,7 +321,7 @@ export function NotificationInbox({
             transitionDuration: `${reduced ? 0 : MOTION_DURATIONS.fast}ms`,
             transitionTimingFunction: MOTION_EASINGS.out,
           }}
-          className={compact ? "max-h-[60vh] overflow-y-auto divide-y divide-[var(--pw-border)]" : "divide-y divide-[var(--pw-border)]"}
+          className={compact ? "max-h-[60vh] overflow-y-auto divide-y divide-[var(--ob-border)]" : "divide-y divide-[var(--ob-border)]"}
         >
           {items.map((n, idx) => {
             const unread = !n.readAt;
@@ -334,14 +334,14 @@ export function NotificationInbox({
                 tabIndex={0}
                 data-testid={`notification-row-${n.id}`}
                 onFocus={() => setFocusedIdx(idx)}
-                className={`group flex items-start gap-2.5 px-3 py-2.5 text-xs outline-none focus-visible:ring-2 focus-visible:ring-[var(--pw-accent)] ${unread
-                  ? "border-l-2 border-l-[var(--pw-accent)] bg-[var(--pw-accent-soft)]/30"
-                  : "hover:bg-[var(--pw-surface-hover)]"
+                className={`group flex items-start gap-2.5 px-3 py-2.5 text-xs outline-none focus-visible:ring-2 focus-visible:ring-[var(--ob-accent)] ${unread
+                  ? "border-l-2 border-l-[var(--ob-accent)] bg-[var(--ob-accent-soft)]/30"
+                  : "hover:bg-[var(--ob-surface-hover)]"
                   }`}
               >
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--pw-surface-muted)] font-mono text-[10px] font-semibold text-[var(--pw-ink)]"
+                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ob-surface-muted)] font-mono text-[10px] font-semibold text-[var(--ob-ink)]"
                 >
                   {n.redacted ? "?" : (n.actorName || "SY").slice(0, 2).toUpperCase()}
                 </span>
@@ -351,33 +351,33 @@ export function NotificationInbox({
                     <button
                       type="button"
                       onClick={() => handleOpen(n)}
-                      className={`cursor-pointer text-left hover:underline ${unread ? "font-semibold text-[var(--pw-ink)]" : "text-[var(--pw-ink)]"
+                      className={`cursor-pointer text-left hover:underline ${unread ? "font-semibold text-[var(--ob-ink)]" : "text-[var(--ob-ink)]"
                         }`}
                     >
                       {unread && (
                         <span
                           aria-label="Unread"
-                          className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--pw-accent)] align-middle"
+                          className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--ob-accent)] align-middle"
                         />
                       )}
                       {formatHeadline(n)}
                     </button>
                     <span
                       title={new Date(n.updatedAt).toLocaleString()}
-                      className="shrink-0 text-[10px] text-[var(--pw-ink-muted)]"
+                      className="shrink-0 text-[10px] text-[var(--ob-ink-muted)]"
                     >
                       {formatRelativeTime(n.updatedAt)}
                     </span>
                   </div>
 
                   {!n.redacted && (
-                    <div className="mt-0.5 truncate text-[11px] text-[var(--pw-ink-secondary)]">
+                    <div className="mt-0.5 truncate text-[11px] text-[var(--ob-ink-secondary)]">
                       {n.ticketTitle}
                     </div>
                   )}
 
                   {!n.redacted && n.snippet && (
-                    <p className="mt-1 line-clamp-2 rounded bg-[var(--pw-bg)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)]">
+                    <p className="mt-1 line-clamp-2 rounded bg-[var(--ob-bg)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)]">
                       {n.snippet}
                     </p>
                   )}
@@ -388,7 +388,7 @@ export function NotificationInbox({
                       aria-label={unread ? "Mark read" : "Mark unread"}
                       title={unread ? "Mark read" : "Mark unread"}
                       onClick={() => handleMarkRead(n, unread)}
-                      className={`inline-flex h-7 w-7 items-center justify-center rounded text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
+                      className={`inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
                     >
                       {unread ? (
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -405,7 +405,7 @@ export function NotificationInbox({
                         onClick={() => handleMuteTicket(n)}
                         className={`inline-flex h-7 w-7 items-center justify-center rounded ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"} ${n.ticketMuted
                           ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                          : "text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+                          : "text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
                           }`}
                       >
                         <BellOff className="h-3.5 w-3.5" aria-hidden="true" />
@@ -416,7 +416,7 @@ export function NotificationInbox({
                       aria-label={n.archivedAt ? "Unarchive" : "Archive"}
                       title={n.archivedAt ? "Unarchive" : "Archive"}
                       onClick={() => handleArchive(n, !n.archivedAt)}
-                      className={`inline-flex h-7 w-7 items-center justify-center rounded text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
+                      className={`inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] ${reduced ? "" : "transition-transform duration-[120ms] active:scale-95"}`}
                     >
                       {n.archivedAt ? (
                         <ArchiveRestore className="h-3.5 w-3.5" aria-hidden="true" />
@@ -430,7 +430,7 @@ export function NotificationInbox({
             );
           })}
           {loadingMore && (
-            <div className="divide-y divide-[var(--pw-border)]" aria-busy="true" aria-label="Loading more notifications">
+            <div className="divide-y divide-[var(--ob-border)]" aria-busy="true" aria-label="Loading more notifications">
               {[0, 1].map((i) => (
                 <div key={i} className="flex items-start gap-2.5 px-3 py-2.5">
                   <SkeletonCircle size={28} />
@@ -447,7 +447,7 @@ export function NotificationInbox({
               <button
                 type="button"
                 onClick={() => fetchPage(tab, nextCursor, true)}
-                className="rounded border border-[var(--pw-border)] px-3 py-1 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+                className="rounded border border-[var(--ob-border)] px-3 py-1 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
               >
                 Load more
               </button>

@@ -10,7 +10,7 @@ Do **not** open a public GitHub issue for security vulnerabilities.
 
 Instead, report vulnerabilities privately to the maintainers:
 
-1. Open a private security advisory on GitHub at `https://github.com/owner/patchwork/security/advisories/new`, **or**
+1. Open a private security advisory on GitHub at `https://github.com/owner/oddbrick-tickets/security/advisories/new`, **or**
 2. Email `security@example.com` with:
    - Affected component or route
    - Steps to reproduce or proof of concept

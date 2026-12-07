@@ -242,8 +242,8 @@ interface CollapseProps {
 
 export function Collapse({ open, className = "", children }: CollapseProps) {
   return (
-    <div className={`pw-collapse ${className}`} data-open={open ? "true" : "false"}>
-      <div className="pw-collapse-inner">{children}</div>
+    <div className={`ob-collapse ${className}`} data-open={open ? "true" : "false"}>
+      <div className="ob-collapse-inner">{children}</div>
     </div>
   );
 }
@@ -262,12 +262,12 @@ export function RouteProgressBar({
   if (!active) return null;
   return (
     <div
-      className={`pw-progress-bar-track ${className}`}
+      className={`ob-progress-bar-track ${className}`}
       role="progressbar"
       aria-label={label}
       aria-busy="true"
     >
-      <div className="pw-progress-bar-fill" />
+      <div className="ob-progress-bar-fill" />
     </div>
   );
 }
@@ -310,9 +310,9 @@ export class RegionErrorBoundary extends React.Component<
         <div
           role="alert"
           data-testid="region-error-boundary"
-          className="m-4 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5 text-[var(--pw-ink)] shadow-[var(--pw-shadow)]"
+          className="m-4 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 text-[var(--ob-ink)] shadow-[var(--ob-shadow)]"
         >
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--pw-urgent)]">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ob-urgent)]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>
               {this.props.regionName
@@ -320,13 +320,13 @@ export class RegionErrorBoundary extends React.Component<
                 : "Something went wrong in this section"}
             </span>
           </div>
-          <p className="mt-1.5 text-xs text-[var(--pw-ink-secondary)]">
+          <p className="mt-1.5 text-xs text-[var(--ob-ink-secondary)]">
             {this.state.message}
           </p>
           <button
             type="button"
             onClick={this.handleReset}
-            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)] transition"
+            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)] transition"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Retry</span>

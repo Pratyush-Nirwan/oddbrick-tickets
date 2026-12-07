@@ -68,7 +68,7 @@ export async function emitDomainEvent(
  */
 export async function notifyDomainEventWorker(eventId?: string): Promise<void> {
   try {
-    await pool.query("SELECT pg_notify('patchwork_domain_events', $1)", [
+    await pool.query("SELECT pg_notify('oddbrick_domain_events', $1)", [
       eventId || "wake",
     ]);
   } catch {

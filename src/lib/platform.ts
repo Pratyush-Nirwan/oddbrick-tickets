@@ -36,7 +36,7 @@ export function getPlatformInfo() {
 }
 
 export function defaultMinioDataDir(bucket: string): string {
-  const safeBucket = sanitizeFilename(bucket, "patchwork");
+  const safeBucket = sanitizeFilename(bucket, "oddbrick-tickets");
   return path.join(process.cwd(), ".minio-data", safeBucket);
 }
 

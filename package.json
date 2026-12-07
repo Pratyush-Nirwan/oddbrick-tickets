@@ -1,11 +1,11 @@
 {
-  "name": "patchwork",
+  "name": "oddbrick-tickets",
   "version": "0.9.0-beta",
   "private": true,
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Pratyush-Nirwan/patchwork.git"
+    "url": "git+https://github.com/Pratyush-Nirwan/oddbrick-tickets.git"
   },
   "engines": {
     "node": ">=20"

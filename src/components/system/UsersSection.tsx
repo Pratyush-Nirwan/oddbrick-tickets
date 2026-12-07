@@ -139,12 +139,12 @@ export function UsersSection({
   return (
     <div className="space-y-4">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--pw-border)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ob-border)] pb-4">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Users & Access Management
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             Total {total} users in organization. Manage credentials, status, and permissions.
           </p>
         </div>
@@ -154,7 +154,7 @@ export function UsersSection({
             href="/api/system/users/export"
             download="users.csv"
             data-testid="export-users-csv"
-            className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] transition"
+            className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] transition"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -163,7 +163,7 @@ export function UsersSection({
             type="button"
             data-testid="import-users-csv-btn"
             onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)] transition"
+            className="flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)] transition"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Import CSV</span>
@@ -172,7 +172,7 @@ export function UsersSection({
             type="button"
             data-testid="add-user-btn"
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] transition"
+            className="flex items-center gap-1.5 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] transition"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add User</span>
@@ -184,13 +184,13 @@ export function UsersSection({
       {generatedPasswordNotice && (
         <div
           data-testid="password-generated-banner"
-          className="rounded border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-[var(--pw-ink)] flex items-center justify-between"
+          className="rounded border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-[var(--ob-ink)] flex items-center justify-between"
         >
           <div className="flex items-center gap-2">
             <Key className="h-4 w-4 text-amber-500 shrink-0" />
             <span>
               Initial password for <strong>{generatedPasswordNotice.userName}</strong>:{" "}
-              <code className="font-mono font-semibold bg-[var(--pw-surface)] px-1.5 py-0.5 rounded border border-[var(--pw-border)]">
+              <code className="font-mono font-semibold bg-[var(--ob-surface)] px-1.5 py-0.5 rounded border border-[var(--ob-border)]">
                 {generatedPasswordNotice.password}
               </code>{" "}
               (Copied / reveal once. User will be forced to change it on first login).
@@ -203,14 +203,14 @@ export function UsersSection({
                 navigator.clipboard.writeText(generatedPasswordNotice.password);
                 showToast("Password copied to clipboard");
               }}
-              className="rounded bg-[var(--pw-surface)] px-2 py-1 text-xs font-medium border border-[var(--pw-border)] hover:bg-[var(--pw-surface-muted)]"
+              className="rounded bg-[var(--ob-surface)] px-2 py-1 text-xs font-medium border border-[var(--ob-border)] hover:bg-[var(--ob-surface-muted)]"
             >
               Copy
             </button>
             <button
               type="button"
               onClick={() => setGeneratedPasswordNotice(null)}
-              className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-[var(--pw-ink)]"
+              className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-[var(--ob-ink)]"
             >
               <XCircle className="h-4 w-4" />
             </button>
@@ -219,17 +219,17 @@ export function UsersSection({
       )}
 
       {/* Filter bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-[var(--pw-ink-tertiary)]" />
+            <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-[var(--ob-ink-tertiary)]" />
             <input
               type="text"
               data-testid="users-search-input"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name or email..."
-              className="h-8 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] pl-8 pr-3 text-xs text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)]"
+              className="h-8 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] pl-8 pr-3 text-xs text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)]"
             />
           </div>
 
@@ -237,7 +237,7 @@ export function UsersSection({
             data-testid="users-role-filter"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="h-8 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 text-xs text-[var(--pw-ink)]"
+            className="h-8 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 text-xs text-[var(--ob-ink)]"
           >
             <option value="all">All Roles</option>
             <option value="admin">Admin</option>
@@ -250,7 +250,7 @@ export function UsersSection({
             data-testid="users-team-filter"
             value={teamFilter}
             onChange={(e) => setTeamFilter(e.target.value)}
-            className="h-8 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 text-xs text-[var(--pw-ink)]"
+            className="h-8 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 text-xs text-[var(--ob-ink)]"
           >
             <option value="all">All Teams</option>
             {availableTeams.map((t) => (
@@ -264,7 +264,7 @@ export function UsersSection({
             data-testid="users-status-filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-8 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2 text-xs text-[var(--pw-ink)]"
+            className="h-8 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2 text-xs text-[var(--ob-ink)]"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -275,7 +275,7 @@ export function UsersSection({
         {/* Bulk action buttons */}
         {selectedIds.size > 0 && (
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-medium text-[var(--pw-ink-secondary)]">
+            <span className="font-medium text-[var(--ob-ink-secondary)]">
               {selectedIds.size} selected:
             </span>
             <HoldToConfirmButton
@@ -291,7 +291,7 @@ export function UsersSection({
               type="button"
               data-testid="bulk-signout-btn"
               onClick={() => handleBulkAction("force-signout")}
-              className="rounded bg-[var(--pw-surface-muted)] px-2 py-1 font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-border)]"
+              className="rounded bg-[var(--ob-surface-muted)] px-2 py-1 font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-border)]"
             >
               Force Sign-out
             </button>
@@ -300,16 +300,16 @@ export function UsersSection({
       </div>
 
       {/* Users Table (Dense Jira Style) */}
-      <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] overflow-x-auto">
+      <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-[var(--pw-border)] bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]">
+            <tr className="border-b border-[var(--ob-border)] bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]">
               <th className="py-2 px-3 w-8">
                 <input
                   type="checkbox"
                   checked={users.length > 0 && selectedIds.size === users.length}
                   onChange={toggleSelectAll}
-                  className="rounded border-[var(--pw-border)]"
+                  className="rounded border-[var(--ob-border)]"
                 />
               </th>
               <th className="py-2 px-3 font-semibold">Name</th>
@@ -324,7 +324,7 @@ export function UsersSection({
                     setSortOrder("desc");
                   }
                 }}
-                className="py-2 px-3 font-semibold cursor-pointer select-none hover:text-[var(--pw-ink)]"
+                className="py-2 px-3 font-semibold cursor-pointer select-none hover:text-[var(--ob-ink)]"
               >
                 <div className="flex items-center gap-1">
                   <span>Role</span>
@@ -338,7 +338,7 @@ export function UsersSection({
               <th className="py-2 px-3 font-semibold text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--pw-border)]">
+          <tbody className="divide-y divide-[var(--ob-border)]">
             {loading ? (
               Array.from({ length: 5 }).map((_, rIdx) => (
                 <tr key={rIdx} data-sk-surface="table-row" aria-hidden="true">
@@ -353,7 +353,7 @@ export function UsersSection({
               ))
             ) : users.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-[var(--pw-ink-secondary)]">
+                <td colSpan={7} className="py-8 text-center text-[var(--ob-ink-secondary)]">
                   No users found matching filters.
                 </td>
               </tr>
@@ -362,20 +362,20 @@ export function UsersSection({
                 <tr
                   key={u.id}
                   data-testid={`user-row-${u.email}`}
-                  className="hover:bg-[var(--pw-surface-muted)] transition"
+                  className="hover:bg-[var(--ob-surface-muted)] transition"
                 >
                   <td className="py-2 px-3">
                     <input
                       type="checkbox"
                       checked={selectedIds.has(u.id)}
                       onChange={() => toggleSelect(u.id)}
-                      className="rounded border-[var(--pw-border)]"
+                      className="rounded border-[var(--ob-border)]"
                     />
                   </td>
-                  <td className="py-2 px-3 font-medium text-[var(--pw-ink)]">
+                  <td className="py-2 px-3 font-medium text-[var(--ob-ink)]">
                     {u.name}
                   </td>
-                  <td className="py-2 px-3 font-mono text-[11px] text-[var(--pw-ink-secondary)]">
+                  <td className="py-2 px-3 font-mono text-[11px] text-[var(--ob-ink-secondary)]">
                     {u.email}
                   </td>
                   <td className="py-2 px-3">
@@ -391,7 +391,7 @@ export function UsersSection({
                       {u.status}
                     </span>
                   </td>
-                  <td className="py-2 px-3 text-[var(--pw-ink-tertiary)] font-mono text-[11px]">
+                  <td className="py-2 px-3 text-[var(--ob-ink-tertiary)] font-mono text-[11px]">
                     {u.lastLoginAt
                       ? new Date(u.lastLoginAt).toLocaleDateString()
                       : "Never"}
@@ -404,7 +404,7 @@ export function UsersSection({
                         setEditingUser(u);
                         setShowEditModal(true);
                       }}
-                      className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] hover:text-[var(--pw-ink)]"
+                      className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] hover:text-[var(--ob-ink)]"
                       title="Edit user"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
@@ -416,7 +416,7 @@ export function UsersSection({
                         setPasswordTargetUser(u);
                         setShowPasswordModal(true);
                       }}
-                      className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] hover:text-[var(--pw-ink)]"
+                      className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] hover:text-[var(--ob-ink)]"
                       title="Reset password"
                     >
                       <Key className="h-3.5 w-3.5" />
@@ -425,7 +425,7 @@ export function UsersSection({
                       type="button"
                       data-testid={`signout-user-${u.id}`}
                       onClick={() => handleForceSignOut(u.id)}
-                      className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] hover:text-[var(--pw-ink)]"
+                      className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] hover:text-[var(--ob-ink)]"
                       title="Force sign-out"
                     >
                       <LogOut className="h-3.5 w-3.5" />

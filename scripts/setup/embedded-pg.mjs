@@ -32,8 +32,8 @@ export function checkEmbeddedPgMajorVersion(dataDir) {
   if (major !== EMBEDDED_PG_MAJOR) {
     throw new Error(
       `Existing PostgreSQL data directory at ${dataDir} uses major version ${raw}, ` +
-      `but Patchwork Easy mode expects PostgreSQL ${EMBEDDED_PG_MAJOR}. ` +
-      `Refusing automatic cross-major upgrade. Back up with pg_dump and migrate manually (see https://getpatchwork.in/documentation/operations/backups-and-upgrades/).`
+      `but Tickets by Oddbrick Easy mode expects PostgreSQL ${EMBEDDED_PG_MAJOR}. ` +
+      `Refusing automatic cross-major upgrade. Back up with pg_dump and migrate manually (see https://tickets.oddbrick.in/documentation/operations/backups-and-upgrades/).`
     );
   }
   return { initialized: true, major };
@@ -83,9 +83,9 @@ export async function stopEmbeddedPostgresWithRetry(instance, { retries = 6, del
 export async function startEmbeddedPostgres({
   dataDir,
   port,
-  dbUser = "patchwork",
+  dbUser = "oddbrick",
   dbPassword,
-  dbName = "patchwork",
+  dbName = "oddbrick",
 }) {
   fs.mkdirSync(dataDir, { recursive: true });
   if (isWindows) {

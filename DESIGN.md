@@ -1,5 +1,5 @@
 ---
-name: Patchwork
+name: Tickets by Oddbrick
 description: Self-hosted multi-team engineering ticketing & Kanban dispatch platform
 colors:
   signal-vermilion: "#C84317"
@@ -78,13 +78,13 @@ components:
     padding: "10px"
 ---
 
-# Design System: Patchwork
+# Design System: Tickets by Oddbrick
 
 ## Overview
 
 **Creative North Star: "Precision Engineering Dispatch Ledger"**
 
-Patchwork treats multi-team issue tracking as a high-density operational dispatch board rather than a decorative marketing wall. Inspired by Swiss railway timetables and architectural drafting sheets, every pixel serves scannability: a dark cobalt-slate left navigation rail anchors the `Org -> Team -> Project -> Board` hierarchy, while the warm drafting-paper canvas (`#F6F5F2` in light mode, `#0D1014` in dark mode) holds crisp 1px-bordered columns, tabular ticket keys, and a slide-over detail inspector.
+Tickets by Oddbrick treats multi-team issue tracking as a high-density operational dispatch board rather than a decorative marketing wall. Inspired by Swiss railway timetables and architectural drafting sheets, every pixel serves scannability: a dark cobalt-slate left navigation rail anchors the `Org -> Team -> Project -> Board` hierarchy, while the warm drafting-paper canvas (`#F6F5F2` in light mode, `#0D1014` in dark mode) holds crisp 1px-bordered columns, tabular ticket keys, and a slide-over detail inspector.
 
 **Key Characteristics:**
 - High-signal operational density with 12px (`0.75rem`) base workspace copy and `tabular-nums` alignment on all ticket keys, counts, and WIP gauges.
@@ -134,14 +134,14 @@ The palette pairs warm drafting-paper neutrals and deep control-room slate with 
 
 ## Layout
 
-Patchwork uses a full-viewport application shell (`100vw × 100vh`, `overflow-hidden`) divided into three zones:
+Tickets by Oddbrick uses a full-viewport application shell (`100vw × 100vh`, `overflow-hidden`) divided into three zones:
 1. **Left Navigation Rail (`256px` fixed width, collapsible via `[`)**: Holds Organization switcher, Team list, Project & Board hierarchy tree, user profile, theme toggle, and keyboard shortcut reference.
 2. **Top Dispatch Bar (`48px` height)**: Holds sidebar toggle, `Org / Team / Project / Board` breadcrumb trail, global PostgreSQL GIN full-text search bar (`max-w-md`), live SSE status badge, and primary board actions.
 3. **Kanban Canvas & Slide-Over Inspector**: Horizontal scrolling flex canvas of `304px` (`w-76`) columns with a `576px` (`max-w-xl`) right-hand slide-over detail sheet when a ticket is inspected.
 
 ## Elevation & Depth
 
-Surfaces are flat by default and rely on tonal layering (`--pw-bg` vs `--pw-surface` vs `--pw-surface-muted`) and 1px structural borders. Elevated overlays (search results dropdown, modals, and the slide-over ticket inspector) use a single soft directional shadow.
+Surfaces are flat by default and rely on tonal layering (`--ob-bg` vs `--ob-surface` vs `--ob-surface-muted`) and 1px structural borders. Elevated overlays (search results dropdown, modals, and the slide-over ticket inspector) use a single soft directional shadow.
 
 ### Shadow Vocabulary
 - **Overlay Elevation** (`box-shadow: 0 6px 20px -4px rgba(20, 22, 25, 0.08), 0 2px 6px -1px rgba(20, 22, 25, 0.04)`): Applied exclusively to floating dialogs, search popovers, and the slide-over inspector panel.
@@ -160,18 +160,18 @@ Sharp, technical geometry (`4px` border radius on buttons, inputs, cards, and ba
 ### Cards / Containers
 - **Corner Style:** 4px radius (`rounded`).
 - **Background:** `#F6F5F2` ticket cards nested inside `#FFFFFF` column containers (inverting to `#0D1014` inside `#13181E` in dark mode).
-- **Border:** `1px solid var(--pw-border)`, shifting to `var(--pw-accent)` when selected in the detail inspector.
+- **Border:** `1px solid var(--ob-border)`, shifting to `var(--ob-accent)` when selected in the detail inspector.
 - **Internal Padding:** Compact `10px` (`p-2.5`) card padding.
 
 ### Inputs / Fields
-- **Style:** `1px solid var(--pw-border)` stroke, `var(--pw-bg)` background, 4px radius, `12px` text.
-- **Focus:** `2px solid var(--pw-accent)` outline with `2px` offset.
+- **Style:** `1px solid var(--ob-border)` stroke, `var(--ob-bg)` background, 4px radius, `12px` text.
+- **Focus:** `2px solid var(--ob-accent)` outline with `2px` offset.
 
 ### Navigation
 - **Left Rail:** Deep cobalt-slate (`#141920`) with `#EAEEF3` text, `#9AA6B5` muted labels, and `#C84317` active board highlight.
 
 ### WIP Capacity Gauge (Signature Component)
-- **Behavior:** A 4px-tall horizontal progress track embedded in the header of any Kanban column with a `wipLimit`. Fills proportionally in Signal Vermilion (`--pw-accent`) and shifts to Urgent Crimson (`--pw-urgent`) with a red column border when ticket count exceeds the column's WIP limit.
+- **Behavior:** A 4px-tall horizontal progress track embedded in the header of any Kanban column with a `wipLimit`. Fills proportionally in Signal Vermilion (`--ob-accent`) and shifts to Urgent Crimson (`--ob-urgent`) with a red column border when ticket count exceeds the column's WIP limit.
 
 ## Do's and Don'ts
 

@@ -152,16 +152,16 @@ export function WorkspaceSortableColumnItem({
         }
       }}
       className={`flex w-76 shrink-0 flex-col rounded border max-h-full transition ${isDragging
-        ? "border-dashed border-[var(--pw-accent)] bg-[var(--pw-surface-muted)] opacity-60"
+        ? "border-dashed border-[var(--ob-accent)] bg-[var(--ob-surface-muted)] opacity-60"
         : isJumpDisallowed && draggedTicketId
           ? "border-dashed border-red-500/40 bg-red-500/5 opacity-70 cursor-not-allowed"
           : overWip
-            ? "border-red-500/60 bg-[var(--pw-surface)]"
-            : "border-[var(--pw-border)] bg-[var(--pw-surface)]"
+            ? "border-red-500/60 bg-[var(--ob-surface)]"
+            : "border-[var(--ob-border)] bg-[var(--ob-surface)]"
         }`}
     >
       {/* Column Header */}
-      <div className="border-b border-[var(--pw-border)] p-2.5 space-y-2">
+      <div className="border-b border-[var(--ob-border)] p-2.5 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             {canEditStructure && (
@@ -171,7 +171,7 @@ export function WorkspaceSortableColumnItem({
                 {...listeners}
                 data-testid={`drag-handle-${col.id}`}
                 aria-label={`Drag to reorder column ${col.name}`}
-                className="cursor-grab active:cursor-grabbing p-0.5 text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--pw-accent)] rounded"
+                className="cursor-grab active:cursor-grabbing p-0.5 text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ob-accent)] rounded"
               >
                 <GripVertical className="h-3.5 w-3.5" />
               </button>
@@ -193,8 +193,8 @@ export function WorkspaceSortableColumnItem({
           <div className="flex items-center gap-1 shrink-0">
             <span
               className={`rounded px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${overWip
-                ? "bg-red-500/15 font-bold text-[var(--pw-urgent)]"
-                : "bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]"
+                ? "bg-red-500/15 font-bold text-[var(--ob-urgent)]"
+                : "bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]"
                 }`}
             >
               {col.wipLimit ? `${colTickets.length}/${col.wipLimit}` : colTickets.length}
@@ -209,7 +209,7 @@ export function WorkspaceSortableColumnItem({
                   handleUpdateColumnCategory(col.id, e.target.value as ColumnCategory)
                 }
                 title="Workflow category for analytics"
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-1 py-0.5 text-[10px] text-[var(--pw-ink-secondary)]"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-1 py-0.5 text-[10px] text-[var(--ob-ink-secondary)]"
               >
                 <option value="todo">Todo</option>
                 <option value="active">Active</option>
@@ -224,7 +224,7 @@ export function WorkspaceSortableColumnItem({
                   aria-label="Move column left"
                   disabled={colIdx === 0}
                   onClick={() => handleMoveColumnOrder(colIdx, -1)}
-                  className="rounded p-1 sm:p-0.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] disabled:opacity-30"
+                  className="rounded p-1 sm:p-0.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] disabled:opacity-30"
                   title="Move Column Left"
                 >
                   <ArrowLeft className="h-3 w-3" />
@@ -234,7 +234,7 @@ export function WorkspaceSortableColumnItem({
                   aria-label="Move column right"
                   disabled={colIdx === totalColumns - 1}
                   onClick={() => handleMoveColumnOrder(colIdx, 1)}
-                  className="rounded p-1 sm:p-0.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--pw-ink-muted)] hover:text-[var(--pw-ink)] disabled:opacity-30"
+                  className="rounded p-1 sm:p-0.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--ob-ink-muted)] hover:text-[var(--ob-ink)] disabled:opacity-30"
                   title="Move Column Right"
                 >
                   <ArrowRight className="h-3 w-3" />
@@ -243,7 +243,7 @@ export function WorkspaceSortableColumnItem({
                   type="button"
                   aria-label="Delete column"
                   onClick={() => handleDeleteColumn(col.id)}
-                  className="rounded p-1 sm:p-0.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--pw-ink-muted)] hover:text-[var(--pw-urgent)]"
+                  className="rounded p-1 sm:p-0.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[var(--ob-ink-muted)] hover:text-[var(--ob-urgent)]"
                   title="Delete Column"
                 >
                   <Trash2 className="h-3 w-3" />
@@ -255,9 +255,9 @@ export function WorkspaceSortableColumnItem({
 
         {/* Precision WIP Capacity Gauge */}
         {col.wipLimit !== null && (
-          <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--pw-surface-muted)]">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--ob-surface-muted)]">
             <div
-              className={`h-full transition-all duration-300 ease-out-dispatch ${overWip ? "bg-[var(--pw-urgent)]" : "bg-[var(--pw-accent)]"
+              className={`h-full transition-all duration-300 ease-out-dispatch ${overWip ? "bg-[var(--ob-urgent)]" : "bg-[var(--ob-accent)]"
                 }`}
               style={{
                 width: `${Math.min(
@@ -275,7 +275,7 @@ export function WorkspaceSortableColumnItem({
         tabIndex={0}
         role="region"
         aria-label={`${col.name} tickets`}
-        className="flex-1 overflow-y-auto p-2 space-y-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--pw-accent)]"
+        className="flex-1 overflow-y-auto p-2 space-y-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ob-accent)]"
       >
         {colTickets.map((ticket, idx) => {
           const assignee = boardMembers.find((m) => m.id === ticket.assigneeId);
@@ -315,16 +315,16 @@ export function WorkspaceSortableColumnItem({
                 setSelectedTicketId(ticket.id);
               }}
               className={`group cursor-pointer rounded border p-2.5 transition-[transform,opacity,border-color,background-color] duration-150 ${draggedTicketId === ticket.id ? "opacity-50 scale-[0.98]" : ""
-                } ${rollbackTicketId === ticket.id ? "pw-dnd-rollback border-[var(--pw-urgent)]" : ""} ${
+                } ${rollbackTicketId === ticket.id ? "ob-dnd-rollback border-[var(--ob-urgent)]" : ""} ${
                 selectedTicketIds.includes(ticket.id)
-                  ? "border-[var(--pw-accent)] ring-1 ring-[var(--pw-accent)] bg-[var(--pw-accent-soft)]/30"
+                  ? "border-[var(--ob-accent)] ring-1 ring-[var(--ob-accent)] bg-[var(--ob-accent-soft)]/30"
                   : selectedTicketId === ticket.id
-                  ? "border-[var(--pw-accent)] bg-[var(--pw-surface-hover)]"
-                  : "border-[var(--pw-border)] bg-[var(--pw-bg)] hover:border-[var(--pw-ink-muted)]"
+                  ? "border-[var(--ob-accent)] bg-[var(--ob-surface-hover)]"
+                  : "border-[var(--ob-border)] bg-[var(--ob-bg)] hover:border-[var(--ob-ink-muted)]"
                 }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="font-mono text-[11px] font-semibold text-[var(--pw-accent)] tabular-nums">
+                <span className="font-mono text-[11px] font-semibold text-[var(--ob-accent)] tabular-nums">
                   {ticket.key}
                 </span>
                 <span
@@ -334,7 +334,7 @@ export function WorkspaceSortableColumnItem({
                 </span>
               </div>
 
-              <h4 className="text-xs font-medium leading-snug text-[var(--pw-ink)] mb-2">
+              <h4 className="text-xs font-medium leading-snug text-[var(--ob-ink)] mb-2">
                 {ticket.title}
               </h4>
 
@@ -343,7 +343,7 @@ export function WorkspaceSortableColumnItem({
                   {ticket.labels.map((lbl) => (
                     <span
                       key={lbl}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-ink-secondary)]"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ob-ink-secondary)]"
                     >
                       {lbl}
                     </span>
@@ -351,12 +351,12 @@ export function WorkspaceSortableColumnItem({
                 </div>
               )}
 
-              <div className="flex items-center justify-between pt-1.5 border-t border-[var(--pw-border)]/60 text-[11px] text-[var(--pw-ink-secondary)] gap-2">
+              <div className="flex items-center justify-between pt-1.5 border-t border-[var(--ob-border)]/60 text-[11px] text-[var(--ob-ink-secondary)] gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="truncate font-mono text-[10px]">
                     {assignee ? assignee.name : "Unassigned"}
                   </span>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-[var(--pw-ink-muted)] shrink-0">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-[var(--ob-ink-muted)] shrink-0">
                     <span className="flex items-center gap-0.5" title="Comments">
                       <MessageSquare className="h-2.5 w-2.5" />
                       {ticket.commentCount ?? 0}
@@ -392,7 +392,7 @@ export function WorkspaceSortableColumnItem({
                     {ticket.isWatching && (
                       <span
                         role="img"
-                        className="flex items-center text-[var(--pw-accent)]"
+                        className="flex items-center text-[var(--ob-accent)]"
                         title="Watching"
                         aria-label="Watching"
                         data-testid="card-watching-indicator"
@@ -408,21 +408,21 @@ export function WorkspaceSortableColumnItem({
         })}
 
         {colTickets.length === 0 && (
-          <div className="rounded border border-dashed border-[var(--pw-border)] p-4 text-center text-xs text-[var(--pw-ink-muted)]">
+          <div className="rounded border border-dashed border-[var(--ob-border)] p-4 text-center text-xs text-[var(--ob-ink-muted)]">
             Drop tickets here
           </div>
         )}
       </div>
 
       {canMutateTickets && (
-        <div className="border-t border-[var(--pw-border)] p-2">
+        <div className="border-t border-[var(--ob-border)] p-2">
           <button
             type="button"
             onClick={() => {
               setNewTicketColumnId(col.id);
               setShowNewTicket(true);
             }}
-            className="flex w-full items-center justify-center gap-1 rounded py-1 text-xs font-medium text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)] hover:text-[var(--pw-ink)]"
+            className="flex w-full items-center justify-center gap-1 rounded py-1 text-xs font-medium text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)] hover:text-[var(--ob-ink)]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Ticket</span>

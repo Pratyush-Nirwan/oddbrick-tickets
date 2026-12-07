@@ -1,7 +1,7 @@
 import type { EffectiveRole } from "@/db/schema";
 import { findCommandDefinition, isRoleAllowedForCommand, type CommandDefinition } from "./registry";
 
-const HISTORY_STORAGE_PREFIX = "patchwork_cmd_history_";
+const HISTORY_STORAGE_PREFIX = "oddbrick_cmd_history_";
 const MAX_HISTORY_ENTRIES = 20;
 
 export function shouldRecordCommandHistory(def: CommandDefinition): boolean {

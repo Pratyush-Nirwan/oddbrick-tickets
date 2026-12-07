@@ -10,7 +10,7 @@ const repoRoot = path.resolve(__dirname, "..");
 
 dotenv.config({ path: path.join(repoRoot, ".env") });
 
-const outFile = path.join(repoRoot, ".next", "patchwork-worker.cjs");
+const outFile = path.join(repoRoot, ".next", "oddbrick-tickets-worker.cjs");
 const entryFile = path.join(repoRoot, "src", "lib", "worker-cli.ts");
 
 async function ensureBundle() {

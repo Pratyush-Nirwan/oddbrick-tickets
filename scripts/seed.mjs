@@ -47,7 +47,7 @@ if (process.env.NODE_ENV === "production") {
 const rawDbUrl =
   flags["database-url"] ||
   process.env.DATABASE_URL ||
-  "postgres://postgres:postgres@localhost:5432/patchwork";
+  "postgres://postgres:postgres@localhost:5432/oddbrick";
 
 let parsedDbUrl;
 try {
@@ -62,7 +62,7 @@ const dbPort = parsedDbUrl.port || "5432";
 const dbName = parsedDbUrl.pathname.replace(/^\//, "");
 
 const isLocalhost = ["localhost", "127.0.0.1", "::1"].includes(dbHost);
-const isAllowedDb = ["patchwork", "patchwork_test"].includes(dbName);
+const isAllowedDb = ["oddbrick", "oddbrick-tickets", "oddbrick_test"].includes(dbName);
 
 if (!flags["force-dev"]) {
   if (!isLocalhost) {
@@ -73,7 +73,7 @@ if (!flags["force-dev"]) {
   }
   if (!isAllowedDb) {
     console.error(
-      `Error: Refused to seed database "${dbName}". Allowed dev databases: patchwork, patchwork_test. Use --force-dev to bypass.`
+      `Error: Refused to seed database "${dbName}". Allowed dev databases: oddbrick, oddbrick-tickets, oddbrick_test. Use --force-dev to bypass.`
     );
     process.exit(1);
   }
@@ -88,7 +88,7 @@ if (isTTY) {
   } catch { }
 
   if (clack) {
-    clack.intro("Patchwork Development Database Seeder");
+    clack.intro("Tickets by Oddbrick Development Database Seeder");
     if (flags.reset) {
       const confirmReset = await clack.confirm({
         message: `WARNING: --reset will purge existing seed data in "${dbName}" and MinIO. Continue?`,
@@ -137,9 +137,9 @@ function randInt(min, max) {
 // S3 / MinIO client
 const s3Endpoint = process.env.S3_ENDPOINT || "http://127.0.0.1:9000";
 const s3Region = process.env.S3_REGION || "us-east-1";
-let s3Bucket = process.env.S3_BUCKET || "patchwork";
-if (dbName === "patchwork_test" && (!process.env.S3_BUCKET || process.env.S3_BUCKET === "patchwork")) {
-  s3Bucket = "patchwork-test";
+let s3Bucket = process.env.S3_BUCKET || "oddbrick-tickets";
+if (dbName === "oddbrick_test" && (!process.env.S3_BUCKET || process.env.S3_BUCKET === "oddbrick-tickets")) {
+  s3Bucket = "oddbrick-tickets-test";
 }
 const s3AccessKey = process.env.S3_ACCESS_KEY || "minioadmin";
 const s3SecretKey = process.env.S3_SECRET_KEY || "minioadmin";
@@ -1180,7 +1180,7 @@ try {
         contentType: "application/pdf",
         generator: () =>
           createPdfBuffer(
-            "Patchwork Security & Architecture Audit Report",
+            "Tickets by Oddbrick Security & Architecture Audit Report",
             "Executive Summary: All RBAC hierarchy scopes, argon2 password hashing, and token rate limits meet SOC2 standards."
           ),
       },
@@ -1424,7 +1424,7 @@ try {
       [
         orgId,
         "Sample Webhook (Disabled)",
-        "https://example.com/patchwork-webhook",
+        "https://example.com/oddbrick-tickets-webhook",
         ["ticket.created", "comment.created", "mention"],
         enc.toString("base64"),
         iv.toString("base64"),

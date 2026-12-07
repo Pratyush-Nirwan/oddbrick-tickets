@@ -6,10 +6,10 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env.test" });
 
 const testDbUrl =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 const parsed = new URL(testDbUrl);
-const dbName = parsed.pathname.replace(/^\//, "") || "patchwork_test";
+const dbName = parsed.pathname.replace(/^\//, "") || "oddbrick_test";
 const adminUrl = new URL(testDbUrl);
 adminUrl.pathname = "/postgres";
 

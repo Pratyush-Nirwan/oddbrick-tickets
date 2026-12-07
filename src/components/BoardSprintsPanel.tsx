@@ -224,17 +224,17 @@ export function BoardSprintsModal({
       aria-label="Sprints and cycles"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      <div className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] shadow-xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[var(--pw-border)] px-5 py-3.5">
+      <div className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] shadow-xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--ob-border)] px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-[var(--pw-accent)]" />
-            <h2 className="text-sm font-bold text-[var(--pw-ink)]">Sprints & Cycles</h2>
+            <Calendar className="h-4 w-4 text-[var(--ob-accent)]" />
+            <h2 className="text-sm font-bold text-[var(--ob-ink)]">Sprints & Cycles</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close sprints dialog"
-            className="rounded p-1 text-[var(--pw-ink-secondary)] hover:bg-[var(--pw-surface-muted)]"
+            className="rounded p-1 text-[var(--ob-ink-secondary)] hover:bg-[var(--ob-surface-muted)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -257,9 +257,9 @@ export function BoardSprintsModal({
           {canMutate && (
             <form
               onSubmit={handleCreate}
-              className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3 space-y-2.5"
+              className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3 space-y-2.5"
             >
-              <div className="font-semibold text-[var(--pw-ink)]">Create Sprint</div>
+              <div className="font-semibold text-[var(--ob-ink)]">Create Sprint</div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <input
                   type="text"
@@ -268,21 +268,21 @@ export function BoardSprintsModal({
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Sprint name (e.g. Sprint 14)"
                   data-testid="sprint-name-input"
-                  className="sm:col-span-2 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="sm:col-span-2 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                 />
                 <input
                   type="date"
                   value={newStart}
                   onChange={(e) => setNewStart(e.target.value)}
                   aria-label="Start date"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs text-[var(--ob-ink)]"
                 />
                 <input
                   type="date"
                   value={newEnd}
                   onChange={(e) => setNewEnd(e.target.value)}
                   aria-label="End date"
-                  className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1.5 text-xs text-[var(--ob-ink)]"
                 />
               </div>
               <div className="flex items-center gap-2">
@@ -291,13 +291,13 @@ export function BoardSprintsModal({
                   value={newGoal}
                   onChange={(e) => setNewGoal(e.target.value)}
                   placeholder="Sprint goal (optional)"
-                  className="flex-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                  className="flex-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
                 />
                 <button
                   type="submit"
                   disabled={busy || !newName.trim()}
                   data-testid="create-sprint-btn"
-                  className="inline-flex items-center gap-1 rounded bg-[var(--pw-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded bg-[var(--ob-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Create
@@ -310,19 +310,19 @@ export function BoardSprintsModal({
             isLoading={loading}
             hasData={!loading || Boolean(error)}
             skeleton={
-              <Surface variant="card" className="space-y-3 rounded border border-[var(--pw-border)] p-4" aria-hidden="true">
+              <Surface variant="card" className="space-y-3 rounded border border-[var(--ob-border)] p-4" aria-hidden="true">
                 <Skeleton className="h-4 w-40" />
                 <Skeleton className="h-24 w-full" />
               </Surface>
             }
           >
             {sprints.length === 0 ? (
-              <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-6 text-center text-[var(--pw-ink-secondary)]">
+              <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-6 text-center text-[var(--ob-ink-secondary)]">
                 No sprints created for this board yet.
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="divide-y divide-[var(--pw-border)] rounded border border-[var(--pw-border)] bg-[var(--pw-bg)]">
+                <div className="divide-y divide-[var(--ob-border)] rounded border border-[var(--ob-border)] bg-[var(--ob-bg)]">
                   {sprints.map((s) => (
                     <div
                       key={s.id}
@@ -335,7 +335,7 @@ export function BoardSprintsModal({
                               s.status === "active"
                                 ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                                 : s.status === "completed"
-                                ? "bg-[var(--pw-surface-muted)] text-[var(--pw-ink-secondary)]"
+                                ? "bg-[var(--ob-surface-muted)] text-[var(--ob-ink-secondary)]"
                                 : "bg-sky-500/15 text-sky-700 dark:text-sky-300"
                             }`}
                           >
@@ -344,16 +344,16 @@ export function BoardSprintsModal({
                           <button
                             type="button"
                             onClick={() => loadData(s.id)}
-                            className="font-semibold text-[var(--pw-ink)] hover:underline"
+                            className="font-semibold text-[var(--ob-ink)] hover:underline"
                           >
                             {s.name}
                           </button>
-                          <span className="font-mono text-[11px] tabular-nums text-[var(--pw-ink-secondary)]">
+                          <span className="font-mono text-[11px] tabular-nums text-[var(--ob-ink-secondary)]">
                             {s.completedTickets}/{s.totalTickets} done
                           </span>
                         </div>
                         {s.goal && (
-                          <p className="text-[11px] text-[var(--pw-ink-secondary)] truncate">
+                          <p className="text-[11px] text-[var(--ob-ink-secondary)] truncate">
                             {s.goal}
                           </p>
                         )}
@@ -366,7 +366,7 @@ export function BoardSprintsModal({
                               type="button"
                               disabled={busy}
                               onClick={() => handleActivate(s.id)}
-                              className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2 py-1 text-[11px] font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-muted)]"
+                              className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2 py-1 text-[11px] font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-muted)]"
                             >
                               <Play className="h-3 w-3" />
                               Start
@@ -388,7 +388,7 @@ export function BoardSprintsModal({
                             disabled={busy}
                             onClick={() => handleDelete(s.id)}
                             aria-label={`Delete ${s.name}`}
-                            className="rounded p-1 text-[var(--pw-ink-tertiary)] hover:text-red-600"
+                            className="rounded p-1 text-[var(--ob-ink-tertiary)] hover:text-red-600"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -399,15 +399,15 @@ export function BoardSprintsModal({
                 </div>
 
                 {selectedSprint && burndown.length > 0 && (
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5 space-y-2">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--pw-ink)]">
-                        <TrendingDown className="h-3.5 w-3.5 text-[var(--pw-accent)]" />
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ob-ink)]">
+                        <TrendingDown className="h-3.5 w-3.5 text-[var(--ob-accent)]" />
                         Burndown — {selectedSprint.name}
                       </span>
-                      <div className="flex items-center gap-3 text-[10px] text-[var(--pw-ink-secondary)]">
+                      <div className="flex items-center gap-3 text-[10px] text-[var(--ob-ink-secondary)]">
                         <span>Dashed: Ideal</span>
-                        <span className="text-[var(--pw-accent)] font-semibold">Solid: Remaining</span>
+                        <span className="text-[var(--ob-accent)] font-semibold">Solid: Remaining</span>
                       </div>
                     </div>
                     <svg
@@ -426,7 +426,7 @@ export function BoardSprintsModal({
                       />
                       <polyline
                         fill="none"
-                        stroke="var(--pw-accent)"
+                        stroke="var(--ob-accent)"
                         strokeWidth="2"
                         points={burndown.map((p, i) => toPoint(i, p.actualRemaining)).join(" ")}
                       />
@@ -435,22 +435,22 @@ export function BoardSprintsModal({
                 )}
 
                 {velocity.length > 0 && (
-                  <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3.5 space-y-2">
-                    <div className="font-semibold text-[var(--pw-ink)]">
+                  <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3.5 space-y-2">
+                    <div className="font-semibold text-[var(--ob-ink)]">
                       Completed Sprint Velocity
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {velocity.map((v) => (
                         <div
                           key={v.sprintId}
-                          className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2"
+                          className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2"
                         >
-                          <div className="truncate text-[11px] font-medium text-[var(--pw-ink)]">
+                          <div className="truncate text-[11px] font-medium text-[var(--ob-ink)]">
                             {v.name}
                           </div>
-                          <div className="font-mono text-sm font-bold tabular-nums text-[var(--pw-accent)]">
+                          <div className="font-mono text-sm font-bold tabular-nums text-[var(--ob-accent)]">
                             {v.completedTickets}
-                            <span className="text-[10px] font-normal text-[var(--pw-ink-secondary)]">
+                            <span className="text-[10px] font-normal text-[var(--ob-ink-secondary)]">
                               /{v.totalTickets}
                             </span>
                           </div>

@@ -27,8 +27,8 @@ export const MOTION_STAGGER = {
   maxItems: 12,
 } as const;
 
-export const REDUCE_MOTION_STORAGE_KEY = "patchwork_reduce_motion";
-export const REDUCE_MOTION_EVENT = "patchwork:reduce-motion-change";
+export const REDUCE_MOTION_STORAGE_KEY = "oddbrick_reduce_motion";
+export const REDUCE_MOTION_EVENT = "oddbrick-tickets:reduce-motion-change";
 
 export function getReduceMotionPreference(): boolean {
   if (typeof window === "undefined") return false;
@@ -58,9 +58,9 @@ export function setReduceMotionPreference(enabled: boolean): void {
 export function isTestAnimationsDisabled(): boolean {
   if (process.env.NEXT_PUBLIC_DISABLE_ANIMATIONS === "1") return true;
   if (typeof window === "undefined") return false;
-  const win = window as unknown as { __PATCHWORK_TEST_DISABLE_ANIMATIONS__?: boolean };
+  const win = window as unknown as { __ODDBRICK_TEST_DISABLE_ANIMATIONS__?: boolean };
   return (
-    Boolean(win.__PATCHWORK_TEST_DISABLE_ANIMATIONS__) ||
+    Boolean(win.__ODDBRICK_TEST_DISABLE_ANIMATIONS__) ||
     document.documentElement.dataset.testAnimations === "off"
   );
 }
@@ -111,7 +111,7 @@ export function useDocumentHidden(): boolean {
     const onVisibilityChange = () => {
       const isHidden = document.hidden;
       setHidden(isHidden);
-      document.documentElement.classList.toggle("pw-tab-hidden", isHidden);
+      document.documentElement.classList.toggle("ob-tab-hidden", isHidden);
     };
     onVisibilityChange();
     document.addEventListener("visibilitychange", onVisibilityChange);

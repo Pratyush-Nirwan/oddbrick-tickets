@@ -216,7 +216,7 @@ describe("QA Open Decisions (QA-10 & QA-11)", () => {
 
       const req = new NextRequest("http://localhost:3000/api/workspace", {
         headers: {
-          cookie: `patchwork_session=${session.id}`,
+          cookie: `oddbrick_session=${session.id}`,
         },
       });
       await expect(requireRequestAuth(req)).rejects.toMatchObject({
@@ -317,9 +317,9 @@ describe("QA Open Decisions (QA-10 & QA-11)", () => {
       );
 
       expect(staticCaddy).not.toContain("/s3/");
-      expect(staticCaddy).toContain("files.patchwork.example.com");
+      expect(staticCaddy).toContain("files.oddbrick-tickets.example.com");
       expect(staticNginx).not.toContain("/s3/");
-      expect(staticNginx).toContain("server_name files.patchwork.example.com;");
+      expect(staticNginx).toContain("server_name files.oddbrick-tickets.example.com;");
       expect(staticNginx).toContain("proxy_set_header Host $http_host;");
       expect(envExample).toContain("MINIO_PUBLIC_URL=http://localhost:9000");
     });

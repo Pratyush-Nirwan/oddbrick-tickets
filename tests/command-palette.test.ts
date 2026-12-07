@@ -114,11 +114,11 @@ describe("Command Palette: parser, shortcuts, registry, search & server executio
     ticketId = ticket.id;
 
     const adminSess = await createSession(adminUser.id);
-    adminCookie = `patchwork_session=${adminSess.id}`;
+    adminCookie = `oddbrick_session=${adminSess.id}`;
     adminCsrf = adminSess.csrfToken;
 
     const viewerSess = await createSession(viewerUser.id);
-    viewerCookie = `patchwork_session=${viewerSess.id}`;
+    viewerCookie = `oddbrick_session=${viewerSess.id}`;
     viewerCsrf = viewerSess.csrfToken;
   });
 

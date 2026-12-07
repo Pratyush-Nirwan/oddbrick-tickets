@@ -115,12 +115,12 @@ export function SecuritySection({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[var(--pw-border)] pb-4 flex items-center justify-between">
+      <div className="border-b border-[var(--ob-border)] pb-4 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+          <h2 className="text-base font-semibold text-[var(--ob-ink)]">
             Security & Authentication Policy
           </h2>
-          <p className="text-xs text-[var(--pw-ink-secondary)]">
+          <p className="text-xs text-[var(--ob-ink-secondary)]">
             Manage password complexity, session duration, and rate limiting thresholds.
           </p>
         </div>
@@ -128,7 +128,7 @@ export function SecuritySection({
           type="button"
           data-testid="reset-security-defaults"
           onClick={handleReset}
-          className="text-xs text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)] underline"
+          className="text-xs text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)] underline"
         >
           Reset to default
         </button>
@@ -136,13 +136,13 @@ export function SecuritySection({
 
       <form onSubmit={handleSave} className="max-w-xl space-y-6 text-xs">
         {/* Password Policy */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-          <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+          <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
             Password Policy
           </h3>
 
           <div>
-            <label className="block text-[var(--pw-ink-secondary)] mb-1">
+            <label className="block text-[var(--ob-ink-secondary)] mb-1">
               Minimum Password Length (characters)
             </label>
             <input
@@ -152,7 +152,7 @@ export function SecuritySection({
               data-testid="security-password-min-length"
               value={passwordMinLength}
               onChange={(e) => setPasswordMinLength(parseInt(e.target.value, 10))}
-              className="w-24 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs"
+              className="w-24 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs"
             />
           </div>
 
@@ -163,7 +163,7 @@ export function SecuritySection({
                 data-testid="security-require-mixed-case"
                 checked={passwordRequireMixedCase}
                 onChange={(e) => setPasswordRequireMixedCase(e.target.checked)}
-                className="rounded border-[var(--pw-border)]"
+                className="rounded border-[var(--ob-border)]"
               />
               <span>Require mixed case (uppercase & lowercase letters)</span>
             </label>
@@ -174,7 +174,7 @@ export function SecuritySection({
                 data-testid="security-require-digit"
                 checked={passwordRequireDigit}
                 onChange={(e) => setPasswordRequireDigit(e.target.checked)}
-                className="rounded border-[var(--pw-border)]"
+                className="rounded border-[var(--ob-border)]"
               />
               <span>Require at least one digit (0-9)</span>
             </label>
@@ -185,7 +185,7 @@ export function SecuritySection({
                 data-testid="security-require-symbol"
                 checked={passwordRequireSymbol}
                 onChange={(e) => setPasswordRequireSymbol(e.target.checked)}
-                className="rounded border-[var(--pw-border)]"
+                className="rounded border-[var(--ob-border)]"
               />
               <span>Require at least one symbol / special character</span>
             </label>
@@ -193,9 +193,9 @@ export function SecuritySection({
         </div>
 
         {/* Sessions */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+            <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
               Session Management
             </h3>
             <HoldToConfirmButton
@@ -211,7 +211,7 @@ export function SecuritySection({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block text-[var(--ob-ink-secondary)] mb-1">
                 Session Lifetime (days)
               </label>
               <input
@@ -221,11 +221,11 @@ export function SecuritySection({
                 data-testid="security-session-lifetime"
                 value={sessionLifetimeDays}
                 onChange={(e) => setSessionLifetimeDays(parseInt(e.target.value, 10))}
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs"
               />
             </div>
             <div>
-              <label className="block text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block text-[var(--ob-ink-secondary)] mb-1">
                 Idle Timeout (mins, 0 = disabled)
               </label>
               <input
@@ -235,9 +235,9 @@ export function SecuritySection({
                 data-testid="security-session-idle-timeout"
                 value={sessionIdleTimeoutMins}
                 onChange={(e) => setSessionIdleTimeoutMins(parseInt(e.target.value, 10))}
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs"
               />
-              <p className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+              <p className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                 0 = disabled; otherwise 1–43,200 minutes (up to 30 days). Separate from total session lifetime.
               </p>
             </div>
@@ -245,14 +245,14 @@ export function SecuritySection({
         </div>
 
         {/* Rate Limiting */}
-        <div className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
-          <h3 className="font-semibold text-xs text-[var(--pw-ink)]">
+        <div className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
+          <h3 className="font-semibold text-xs text-[var(--ob-ink)]">
             Login Protection & Rate Limiting
           </h3>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block text-[var(--ob-ink-secondary)] mb-1">
                 Max Failed Attempts
               </label>
               <input
@@ -262,11 +262,11 @@ export function SecuritySection({
                 data-testid="security-rate-limit-failures"
                 value={rateLimitMaxFailures}
                 onChange={(e) => setRateLimitMaxFailures(parseInt(e.target.value, 10))}
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs"
               />
             </div>
             <div>
-              <label className="block text-[var(--pw-ink-secondary)] mb-1">
+              <label className="block text-[var(--ob-ink-secondary)] mb-1">
                 Lockout Window (minutes)
               </label>
               <input
@@ -276,7 +276,7 @@ export function SecuritySection({
                 data-testid="security-rate-limit-window"
                 value={rateLimitWindowMins}
                 onChange={(e) => setRateLimitWindowMins(parseInt(e.target.value, 10))}
-                className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-1.5 text-xs"
+                className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-1.5 text-xs"
               />
             </div>
           </div>
@@ -286,7 +286,7 @@ export function SecuritySection({
           type="submit"
           disabled={pending}
           data-testid="save-security-btn"
-          className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+          className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
         >
           {pending ? "Saving..." : "Save Security Policy"}
         </button>

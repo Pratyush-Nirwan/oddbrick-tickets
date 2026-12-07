@@ -49,7 +49,7 @@ function getAppUrl(): string {
 function getUnsubscribeHmacKey(): Buffer {
   const base = parseEncryptionKey();
   try {
-    return crypto.createHmac("sha256", base).update("patchwork-unsubscribe-v1").digest();
+    return crypto.createHmac("sha256", base).update("oddbrick-tickets-unsubscribe-v1").digest();
   } finally {
     base.fill(0);
   }
@@ -147,7 +147,7 @@ export async function sendTestEmail(toAddress: string): Promise<{ ok: boolean; e
     if (!ctx) {
       return { ok: false, error: "SMTP is disabled or missing host/from address." };
     }
-    const fromName = sanitizeEmailHeader(ctx.smtp.fromName || "Patchwork");
+    const fromName = sanitizeEmailHeader(ctx.smtp.fromName || "Tickets by Oddbrick");
     const fromAddr = sanitizeEmailHeader(ctx.smtp.fromAddress);
     const to = sanitizeEmailHeader(toAddress);
 
@@ -155,9 +155,9 @@ export async function sendTestEmail(toAddress: string): Promise<{ ok: boolean; e
       from: `${fromName} <${fromAddr}>`,
       to,
       replyTo: ctx.smtp.replyTo ? sanitizeEmailHeader(ctx.smtp.replyTo) : undefined,
-      subject: "Patchwork SMTP test email",
-      text: `This is a test email from Patchwork (${getAppUrl()}). Your SMTP settings are working.`,
-      html: `<p>This is a test email from <strong>Patchwork</strong> (<a href="${escapeHtml(getAppUrl())}">${escapeHtml(getAppUrl())}</a>). Your SMTP settings are working.</p>`,
+      subject: "Tickets by Oddbrick SMTP test email",
+      text: `This is a test email from Tickets by Oddbrick (${getAppUrl()}). Your SMTP settings are working.`,
+      html: `<p>This is a test email from <strong>Tickets by Oddbrick</strong> (<a href="${escapeHtml(getAppUrl())}">${escapeHtml(getAppUrl())}</a>). Your SMTP settings are working.</p>`,
     });
     return { ok: true };
   } catch (err) {
@@ -211,8 +211,8 @@ export async function enqueueImmediateEmailForNotification(input: {
   const actorName = sanitizeEmailHeader(actorRow?.name || "Someone");
   const subject =
     input.type === "mention"
-      ? sanitizeEmailHeader(`[Patchwork] ${actorName} mentioned you in ${ticket.key}`)
-      : sanitizeEmailHeader(`[Patchwork] ${actorName} assigned ${ticket.key} to you`);
+      ? sanitizeEmailHeader(`[Tickets by Oddbrick] ${actorName} mentioned you in ${ticket.key}`)
+      : sanitizeEmailHeader(`[Tickets by Oddbrick] ${actorName} assigned ${ticket.key} to you`);
 
   await db
     .insert(emailOutbox)
@@ -265,7 +265,7 @@ function buildEmailContent(input: {
         }>)
       : [];
     const textLines = [
-      "Your Patchwork notification digest:",
+      "Your Tickets by Oddbrick notification digest:",
       "",
       ...items.map(
         (it) => `- ${it.ticketKey}: ${it.ticketTitle} (${it.count} update${it.count === 1 ? "" : "s"}) — ${appUrl}/?ticket=${it.ticketId}`
@@ -281,7 +281,7 @@ function buildEmailContent(input: {
       )
       .join("");
     const html = `<div style="font-family:sans-serif;font-size:14px;color:#111">
-      <p>Your <strong>Patchwork</strong> notification digest:</p>
+      <p>Your <strong>Tickets by Oddbrick</strong> notification digest:</p>
       <ul>${htmlItems}</ul>
       <hr style="border:none;border-top:1px solid #ddd;margin:16px 0"/>
       <p style="font-size:12px;color:#666">
@@ -325,7 +325,7 @@ function buildEmailContent(input: {
   const html = `<div style="font-family:sans-serif;font-size:14px;color:#111">
     <p>${escapeHtml(headline)}</p>
     ${snippet ? `<blockquote style="border-left:3px solid #ccc;padding-left:10px;color:#444">${escapeHtml(snippet)}</blockquote>` : ""}
-    <p><a href="${escapeHtml(deepLink)}">Open in Patchwork</a></p>
+    <p><a href="${escapeHtml(deepLink)}">Open in Tickets by Oddbrick</a></p>
     <hr style="border:none;border-top:1px solid #ddd;margin:16px 0"/>
     <p style="font-size:12px;color:#666">
       <a href="${escapeHtml(settingsUrl)}">Notification settings</a> ·
@@ -426,7 +426,7 @@ export async function processEmailOutboxBatch(limit = 20): Promise<number> {
         });
 
         await ctx.transporter.sendMail({
-          from: `${sanitizeEmailHeader(ctx.smtp.fromName || "Patchwork")} <${sanitizeEmailHeader(ctx.smtp.fromAddress)}>`,
+          from: `${sanitizeEmailHeader(ctx.smtp.fromName || "Tickets by Oddbrick")} <${sanitizeEmailHeader(ctx.smtp.fromAddress)}>`,
           to: sanitizeEmailHeader(recipient.email),
           replyTo: ctx.smtp.replyTo ? sanitizeEmailHeader(ctx.smtp.replyTo) : undefined,
           subject: sanitizeEmailHeader(row.subject),
@@ -601,7 +601,7 @@ export async function runDigestScheduler(now = new Date()): Promise<number> {
         ticketId: null,
         notificationIds: notifIds,
         subject: sanitizeEmailHeader(
-          `[Patchwork] Your ${pref.digestFrequency} notification digest (${notifIds.length})`
+          `[Tickets by Oddbrick] Your ${pref.digestFrequency} notification digest (${notifIds.length})`
         ),
         payload: { items: [...grouped.values()] },
         idempotencyKey: `digest:${pref.userId}:${local.dateKey}`,

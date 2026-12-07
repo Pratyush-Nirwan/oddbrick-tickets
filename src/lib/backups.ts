@@ -32,7 +32,7 @@ export interface BackupManifest {
 }
 
 export function getBackupDir(): string {
-  const dir = process.env.BACKUP_DIR?.trim() || path.join(process.cwd(), ".patchwork-backups");
+  const dir = process.env.BACKUP_DIR?.trim() || path.join(process.cwd(), ".oddbrick-tickets-backups");
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -139,7 +139,7 @@ export function extractTarGzBuffer(gzBuf: Buffer): Array<{ name: string; data: B
 
 async function runDefaultPgDump(outFile: string): Promise<void> {
   const dbUrl =
-    process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+    process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
   await execFileAsync("pg_dump", ["-F", "c", "-b", "-f", outFile, dbUrl], {
     shell: false,
     timeout: 120_000,
@@ -148,7 +148,7 @@ async function runDefaultPgDump(outFile: string): Promise<void> {
 
 async function runDefaultPgRestore(dumpFile: string): Promise<void> {
   const dbUrl =
-    process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+    process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
   await execFileAsync(
     "pg_restore",
     ["--clean", "--if-exists", "-d", dbUrl, dumpFile],
@@ -250,7 +250,7 @@ export async function createBackupJob(options: {
     })
     .returning();
 
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pw-backup-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ob-backup-"));
   const dumpPath = path.join(tmpDir, "database.dump");
 
   try {
@@ -295,7 +295,7 @@ export async function createBackupJob(options: {
 
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
     const filename = sanitizeFilename(
-      `patchwork-backup-${stamp}-${job.id.slice(0, 8)}.tar.gz`,
+      `oddbrick-tickets-backup-${stamp}-${job.id.slice(0, 8)}.tar.gz`,
       `backup-${job.id.slice(0, 8)}.tar.gz`
     );
     const archivePath = resolveSafeBackupPath(filename);
@@ -455,7 +455,7 @@ export async function restoreBackupJob(
     throw new AppError("Backup archive is missing database.dump", 400, "BACKUP_VERIFICATION_FAILED");
   }
 
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pw-restore-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ob-restore-"));
   const dumpPath = path.join(tmpDir, "database.dump");
 
   try {

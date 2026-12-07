@@ -66,18 +66,18 @@ export function OrganizationSection({
 
   return (
     <div className="space-y-4">
-      <div className="border-b border-[var(--pw-border)] pb-4">
-        <h2 className="text-base font-semibold text-[var(--pw-ink)]">
+      <div className="border-b border-[var(--ob-border)] pb-4">
+        <h2 className="text-base font-semibold text-[var(--ob-ink)]">
           Organization Profile
         </h2>
-        <p className="text-xs text-[var(--pw-ink-secondary)]">
+        <p className="text-xs text-[var(--ob-ink-secondary)]">
           Configure organization identity and routing slug.
         </p>
       </div>
 
       <form onSubmit={handleSave} className="max-w-xl space-y-4 text-xs">
         <div>
-          <label className="block font-medium text-[var(--pw-ink)] mb-1">
+          <label className="block font-medium text-[var(--ob-ink)] mb-1">
             Organization Name
           </label>
           <input
@@ -86,12 +86,12 @@ export function OrganizationSection({
             data-testid="org-name-input"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs text-[var(--pw-ink)]"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs text-[var(--ob-ink)]"
           />
         </div>
 
         <div>
-          <label className="block font-medium text-[var(--pw-ink)] mb-1">
+          <label className="block font-medium text-[var(--ob-ink)] mb-1">
             Organization Slug
           </label>
           <input
@@ -100,7 +100,7 @@ export function OrganizationSection({
             data-testid="org-slug-input"
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs text-[var(--pw-ink)] font-mono"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs text-[var(--ob-ink)] font-mono"
           />
           {slug !== initialSlug && (
             <div className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400">
@@ -111,7 +111,7 @@ export function OrganizationSection({
         </div>
 
         <div>
-          <label className="block font-medium text-[var(--pw-ink)] mb-1">
+          <label className="block font-medium text-[var(--ob-ink)] mb-1">
             Description
           </label>
           <textarea
@@ -120,7 +120,7 @@ export function OrganizationSection({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Engineering organization workspace..."
-            className="w-full rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2 text-xs text-[var(--pw-ink)]"
+            className="w-full rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2 text-xs text-[var(--ob-ink)]"
           />
         </div>
 
@@ -128,7 +128,7 @@ export function OrganizationSection({
           type="submit"
           disabled={pending}
           data-testid="save-org-btn"
-          className="rounded bg-[var(--pw-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--pw-accent-hover)] disabled:opacity-50"
+          className="rounded bg-[var(--ob-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--ob-accent-hover)] disabled:opacity-50"
         >
           {pending ? "Saving..." : "Save Organization"}
         </button>

@@ -26,7 +26,7 @@ function OrgAnalyticsSkeleton() {
           <Surface
             key={i}
             variant="card"
-            className="rounded-lg border border-[var(--pw-border)] p-4 space-y-2"
+            className="rounded-lg border border-[var(--ob-border)] p-4 space-y-2"
           >
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-6 w-16" />
@@ -39,7 +39,7 @@ function OrgAnalyticsSkeleton() {
           <Surface
             key={i}
             variant="card"
-            className="rounded-lg border border-[var(--pw-border)] p-4 space-y-3"
+            className="rounded-lg border border-[var(--ob-border)] p-4 space-y-3"
           >
             <Skeleton className="h-4 w-44" />
             <Skeleton className="h-44 w-full" />
@@ -68,8 +68,8 @@ class OrgAnalyticsErrorBoundary extends React.Component<
           data-testid="org-analytics-error"
           className="m-4 flex flex-col items-center justify-center rounded-lg border border-red-500/30 bg-red-500/5 p-8 text-center"
         >
-          <AlertCircle className="mb-2 h-6 w-6 text-[var(--pw-urgent)]" />
-          <p className="text-sm font-medium text-[var(--pw-ink)]">
+          <AlertCircle className="mb-2 h-6 w-6 text-[var(--ob-urgent)]" />
+          <p className="text-sm font-medium text-[var(--ob-ink)]">
             Something went wrong rendering organization analytics.
           </p>
           <button
@@ -78,7 +78,7 @@ class OrgAnalyticsErrorBoundary extends React.Component<
               this.setState({ hasError: false });
               this.props.onRetry();
             }}
-            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)]"
+            className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -99,16 +99,16 @@ function DefinitionPopover({ title, text }: { title: string; text: string }) {
         aria-label={`Definition of ${title}`}
         onClick={() => setOpen((p) => !p)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        className="rounded p-0.5 text-[var(--pw-ink-tertiary)] hover:text-[var(--pw-ink)]"
+        className="rounded p-0.5 text-[var(--ob-ink-tertiary)] hover:text-[var(--ob-ink)]"
       >
         <Info className="h-3.5 w-3.5" />
       </button>
       {open && (
         <div
           role="tooltip"
-          className="absolute right-0 top-6 z-30 w-64 rounded-md border border-[var(--pw-border)] bg-[var(--pw-surface)] p-2.5 text-[11px] leading-relaxed text-[var(--pw-ink-secondary)] shadow-lg"
+          className="absolute right-0 top-6 z-30 w-64 rounded-md border border-[var(--ob-border)] bg-[var(--ob-surface)] p-2.5 text-[11px] leading-relaxed text-[var(--ob-ink-secondary)] shadow-lg"
         >
-          <div className="mb-1 font-semibold text-[var(--pw-ink)]">{title}</div>
+          <div className="mb-1 font-semibold text-[var(--ob-ink)]">{title}</div>
           {text}
         </div>
       )}
@@ -124,7 +124,7 @@ function DeltaPill({ delta, lowerIsBetter = false }: { delta: number | null; low
     <span
       className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${good
           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-          : "bg-red-500/15 text-[var(--pw-urgent)]"
+          : "bg-red-500/15 text-[var(--ob-urgent)]"
         }`}
     >
       {sign}
@@ -237,12 +237,12 @@ function OrgAnalyticsViewInner({
         data-testid="org-analytics-error"
         className="m-4 flex flex-col items-center justify-center rounded-lg border border-red-500/30 bg-red-500/5 p-8 text-center"
       >
-        <AlertCircle className="mb-2 h-6 w-6 text-[var(--pw-urgent)]" />
-        <p className="text-sm font-medium text-[var(--pw-ink)]">{errorMsg}</p>
+        <AlertCircle className="mb-2 h-6 w-6 text-[var(--ob-urgent)]" />
+        <p className="text-sm font-medium text-[var(--ob-ink)]">{errorMsg}</p>
         <button
           type="button"
           onClick={() => void fetchOrgAnalytics()}
-          className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pw-ink)]"
+          className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ob-ink)]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Retry
@@ -261,13 +261,13 @@ function OrgAnalyticsViewInner({
       data-testid="org-analytics-view"
     >
       {/* Header & Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--pw-border)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ob-border)] pb-4">
         <div>
-          <h1 className="text-lg font-semibold text-[var(--pw-ink)]">
+          <h1 className="text-lg font-semibold text-[var(--ob-ink)]">
             {orgName ? `${orgName} Analytics` : "Organization Analytics"}
           </h1>
           {data && (
-            <p className="mt-0.5 text-xs text-[var(--pw-ink-secondary)]">
+            <p className="mt-0.5 text-xs text-[var(--ob-ink-secondary)]">
               Cross-team delivery, bottleneck, and workload telemetry · Timezone:{" "}
               <span className="font-mono">{data.timezone}</span>
               {data.timezoneFallback ? " (fallback to UTC)" : ""}
@@ -286,7 +286,7 @@ function OrgAnalyticsViewInner({
                   setTeamId(e.target.value);
                   setProjectId("");
                 }}
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
               >
                 <option value="">All Teams</option>
                 {data.filters.teams.map((t) => (
@@ -301,7 +301,7 @@ function OrgAnalyticsViewInner({
                 data-testid="org-analytics-project-filter"
                 value={projectId}
                 onChange={(e) => setProjectId(e.target.value)}
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs text-[var(--pw-ink)]"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs text-[var(--ob-ink)]"
               >
                 <option value="">All Projects</option>
                 {availableProjects.map((p) => (
@@ -316,7 +316,7 @@ function OrgAnalyticsViewInner({
           <div
             role="group"
             aria-label="Analytics time range"
-            className="flex items-center rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] p-0.5"
+            className="flex items-center rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] p-0.5"
           >
             {(["7d", "30d", "90d"] as AnalyticsRange[]).map((r) => (
               <button
@@ -325,8 +325,8 @@ function OrgAnalyticsViewInner({
                 data-testid={`org-analytics-range-${r}`}
                 onClick={() => setRange(r)}
                 className={`rounded px-2.5 py-1 text-xs font-medium transition ${range === r
-                    ? "bg-[var(--pw-accent)] text-white"
-                    : "text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    ? "bg-[var(--ob-accent)] text-white"
+                    : "text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   }`}
               >
                 {r}
@@ -337,7 +337,7 @@ function OrgAnalyticsViewInner({
           <a
             href={csvUrl}
             data-testid="org-analytics-export-csv"
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--pw-ink)] hover:bg-[var(--pw-surface-hover)]"
+            className="inline-flex items-center gap-1.5 rounded border border-[var(--ob-border)] bg-[var(--ob-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ob-ink)] hover:bg-[var(--ob-surface-hover)]"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -357,7 +357,7 @@ function OrgAnalyticsViewInner({
         {data && (
           <div className="space-y-6">
             {data.kpis.hygiene.incompleteHistoryCount > 0 && (
-              <div className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--pw-ink)]">
+              <div className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--ob-ink)]">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
                 <span>
                   {data.kpis.hygiene.incompleteHistoryCount} ticket
@@ -369,52 +369,52 @@ function OrgAnalyticsViewInner({
 
             {/* Section 1: Executive KPI Strip */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-              <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
-                <div className="flex items-center justify-between text-xs text-[var(--pw-ink-secondary)]">
+              <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
+                <div className="flex items-center justify-between text-xs text-[var(--ob-ink-secondary)]">
                   <span>Cycle Time (Med)</span>
                   <DefinitionPopover title="Cycle Time" text={data.definitions.cycleTime} />
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2">
-                  <span className="text-xl font-semibold text-[var(--pw-ink)] tabular-nums">
+                  <span className="text-xl font-semibold text-[var(--ob-ink)] tabular-nums">
                     {formatDurationHours(data.kpis.cycleTime.medianHours)}
                   </span>
                   <DeltaPill delta={data.kpis.cycleTime.deltaPct} lowerIsBetter />
                 </div>
-                <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                   Avg {formatDurationHours(data.kpis.cycleTime.avgHours)} ·{" "}
                   {data.kpis.cycleTime.count} tickets
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
-                <div className="flex items-center justify-between text-xs text-[var(--pw-ink-secondary)]">
+              <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
+                <div className="flex items-center justify-between text-xs text-[var(--ob-ink-secondary)]">
                   <span>Lead Time (Med)</span>
                   <DefinitionPopover title="Lead Time" text={data.definitions.leadTime} />
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2">
-                  <span className="text-xl font-semibold text-[var(--pw-ink)] tabular-nums">
+                  <span className="text-xl font-semibold text-[var(--ob-ink)] tabular-nums">
                     {formatDurationHours(data.kpis.leadTime.medianHours)}
                   </span>
                   <DeltaPill delta={data.kpis.leadTime.deltaPct} lowerIsBetter />
                 </div>
-                <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                   Avg {formatDurationHours(data.kpis.leadTime.avgHours)} ·{" "}
                   {data.kpis.leadTime.count} completed
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
-                <div className="flex items-center justify-between text-xs text-[var(--pw-ink-secondary)]">
+              <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
+                <div className="flex items-center justify-between text-xs text-[var(--ob-ink-secondary)]">
                   <span>Throughput ({data.range})</span>
                   <DefinitionPopover title="Throughput" text={data.definitions.throughput} />
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2">
-                  <span className="text-xl font-semibold text-[var(--pw-ink)] tabular-nums">
+                  <span className="text-xl font-semibold text-[var(--ob-ink)] tabular-nums">
                     {data.kpis.throughput.completedCount}
                   </span>
                   <DeltaPill delta={data.kpis.throughput.deltaPct} />
                 </div>
-                <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                   Reopen: {data.kpis.throughput.reopenCount} (
                   {data.kpis.throughput.reopenRatePct !== null
                     ? `${data.kpis.throughput.reopenRatePct}%`
@@ -423,17 +423,17 @@ function OrgAnalyticsViewInner({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
-                <div className="flex items-center justify-between text-xs text-[var(--pw-ink-secondary)]">
+              <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
+                <div className="flex items-center justify-between text-xs text-[var(--ob-ink-secondary)]">
                   <span>Active WIP</span>
                   <DefinitionPopover title="WIP" text={data.definitions.wip} />
                 </div>
-                <div className="mt-1.5 text-xl font-semibold text-[var(--pw-ink)] tabular-nums">
+                <div className="mt-1.5 text-xl font-semibold text-[var(--ob-ink)] tabular-nums">
                   {data.kpis.wip.totalActiveWip}
                 </div>
-                <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                   {data.kpis.wip.overLimitColumns > 0 ? (
-                    <span className="inline-flex items-center gap-1 font-medium text-[var(--pw-urgent)]">
+                    <span className="inline-flex items-center gap-1 font-medium text-[var(--ob-urgent)]">
                       <AlertTriangle className="h-3 w-3" />
                       {data.kpis.wip.overLimitColumns} over WIP limit
                     </span>
@@ -443,28 +443,28 @@ function OrgAnalyticsViewInner({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
-                <div className="text-xs text-[var(--pw-ink-secondary)]">Schedule Health</div>
-                <div className="mt-1.5 text-xl font-semibold text-[var(--pw-ink)] tabular-nums">
+              <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
+                <div className="text-xs text-[var(--ob-ink-secondary)]">Schedule Health</div>
+                <div className="mt-1.5 text-xl font-semibold text-[var(--ob-ink)] tabular-nums">
                   {data.kpis.schedule.overdueCount}
-                  <span className="ml-1 text-xs font-normal text-[var(--pw-ink-secondary)]">
+                  <span className="ml-1 text-xs font-normal text-[var(--ob-ink-secondary)]">
                     overdue
                   </span>
                 </div>
-                <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                   Due next 7d: {data.kpis.schedule.dueSoonCount}
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
-                <div className="text-xs text-[var(--pw-ink-secondary)]">Backlog Hygiene</div>
-                <div className="mt-1.5 text-xl font-semibold text-[var(--pw-ink)] tabular-nums">
+              <div className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4">
+                <div className="text-xs text-[var(--ob-ink-secondary)]">Backlog Hygiene</div>
+                <div className="mt-1.5 text-xl font-semibold text-[var(--ob-ink)] tabular-nums">
                   {data.kpis.hygiene.unassignedOpenCount}
-                  <span className="ml-1 text-xs font-normal text-[var(--pw-ink-secondary)]">
+                  <span className="ml-1 text-xs font-normal text-[var(--ob-ink-secondary)]">
                     unassigned
                   </span>
                 </div>
-                <div className="mt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                <div className="mt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                   Stale (&gt;14d): {data.bottlenecks.risk.staleOver14d}
                 </div>
               </div>
@@ -472,16 +472,16 @@ function OrgAnalyticsViewInner({
 
             {/* Section 2: Delivery Flow & Backlog Growth */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <section className="flex flex-col justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+              <section className="flex flex-col justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Created vs. Completed Weekly Trend
                   </h2>
                   <button
                     type="button"
                     data-testid="toggle-org-flow-table"
                     onClick={() => setFlowTable((p) => !p)}
-                    className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   >
                     {flowTable ? (
                       <>
@@ -497,14 +497,14 @@ function OrgAnalyticsViewInner({
 
                 {flowTable ? (
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                    <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                       <tr>
                         <th className="py-1.5">Week (Mon)</th>
                         <th className="py-1.5 text-right">Created</th>
                         <th className="py-1.5 text-right">Completed</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--pw-border)]">
+                    <tbody className="divide-y divide-[var(--ob-border)]">
                       {data.deliveryFlow.weekly.map((w) => (
                         <tr key={w.weekStart}>
                           <td className="py-1.5 font-mono text-[11px]">{w.weekStart}</td>
@@ -519,16 +519,16 @@ function OrgAnalyticsViewInner({
                 )}
               </section>
 
-              <section className="flex flex-col justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+              <section className="flex flex-col justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Stage Distribution by Team
                   </h2>
                   <button
                     type="button"
                     data-testid="toggle-org-stage-table"
                     onClick={() => setStageTable((p) => !p)}
-                    className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   >
                     {stageTable ? (
                       <>
@@ -544,7 +544,7 @@ function OrgAnalyticsViewInner({
 
                 {stageTable ? (
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                    <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                       <tr>
                         <th className="py-1.5">Team</th>
                         <th className="py-1.5 text-right">Todo</th>
@@ -553,7 +553,7 @@ function OrgAnalyticsViewInner({
                         <th className="py-1.5 text-right">Overdue</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--pw-border)]">
+                    <tbody className="divide-y divide-[var(--ob-border)]">
                       {data.deliveryFlow.stageByTeam.map((s) => (
                         <tr key={s.teamId}>
                           <td className="py-1.5 font-medium">{s.teamName}</td>
@@ -568,7 +568,7 @@ function OrgAnalyticsViewInner({
                 ) : (
                   <div className="space-y-3">
                     {data.deliveryFlow.stageByTeam.length === 0 ? (
-                      <p className="py-8 text-center text-xs text-[var(--pw-ink-secondary)]">
+                      <p className="py-8 text-center text-xs text-[var(--ob-ink-secondary)]">
                         No teams in scope.
                       </p>
                     ) : (
@@ -577,12 +577,12 @@ function OrgAnalyticsViewInner({
                         return (
                           <div key={s.teamId} className="space-y-1">
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                              <span className="font-medium text-[var(--pw-ink)]">
+                              <span className="font-medium text-[var(--ob-ink)]">
                                 {s.teamName}
                               </span>
-                              <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--pw-ink-secondary)]">
+                              <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--ob-ink-secondary)]">
                                 {s.overLimitColumns > 0 && (
-                                  <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--pw-urgent)]">
+                                  <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ob-urgent)]">
                                     <AlertTriangle className="h-3 w-3" />
                                     {s.overLimitColumns} over WIP
                                   </span>
@@ -600,7 +600,7 @@ function OrgAnalyticsViewInner({
                             <div
                               role="img"
                               aria-label={`${s.teamName}: ${s.todo} todo, ${s.active} active, ${s.done} done`}
-                              className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--pw-surface-muted)]"
+                              className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--ob-surface-muted)]"
                             >
                               {s.todo > 0 && (
                                 <div
@@ -610,7 +610,7 @@ function OrgAnalyticsViewInner({
                               )}
                               {s.active > 0 && (
                                 <div
-                                  className="h-full bg-[var(--pw-accent)]"
+                                  className="h-full bg-[var(--ob-accent)]"
                                   style={{ width: `${(s.active / sum) * 100}%` }}
                                 />
                               )}
@@ -625,12 +625,12 @@ function OrgAnalyticsViewInner({
                         );
                       })
                     )}
-                    <div className="flex items-center gap-4 pt-1 text-[11px] text-[var(--pw-ink-tertiary)]">
+                    <div className="flex items-center gap-4 pt-1 text-[11px] text-[var(--ob-ink-tertiary)]">
                       <span className="inline-flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-slate-400" /> Todo
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[var(--pw-accent)]" /> Active
+                        <span className="h-2 w-2 rounded-full bg-[var(--ob-accent)]" /> Active
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" /> Done
@@ -642,16 +642,16 @@ function OrgAnalyticsViewInner({
             </div>
 
             {/* Section 3: Team Speed vs Output & Expandable Matrix */}
-            <section className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-4">
+            <section className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                   Team &amp; Board Performance Matrix
                 </h2>
                 <button
                   type="button"
                   data-testid="toggle-org-scatter-table"
                   onClick={() => setScatterTable((p) => !p)}
-                  className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                  className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                 >
                   {scatterTable ? (
                     <>
@@ -669,7 +669,7 @@ function OrgAnalyticsViewInner({
 
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[760px] text-left text-xs">
-                  <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                  <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                     <tr>
                       <th className="py-2 pr-3">Team / Board</th>
                       <th className="py-2 px-2 text-right">Completed</th>
@@ -682,13 +682,13 @@ function OrgAnalyticsViewInner({
                       <th className="py-2 pl-2 text-right">Reopen %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--pw-border)]">
+                  <tbody className="divide-y divide-[var(--ob-border)]">
                     {data.teamMatrix.map((tm) => {
                       const isExpanded = Boolean(expandedTeams[tm.teamId]);
                       return (
                         <React.Fragment key={tm.teamId}>
-                          <tr className="hover:bg-[var(--pw-surface-hover)]">
-                            <td className="py-2 pr-3 font-semibold text-[var(--pw-ink)]">
+                          <tr className="hover:bg-[var(--ob-surface-hover)]">
+                            <td className="py-2 pr-3 font-semibold text-[var(--ob-ink)]">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -697,7 +697,7 @@ function OrgAnalyticsViewInner({
                                     [tm.teamId]: !p[tm.teamId],
                                   }))
                                 }
-                                className="inline-flex items-center gap-1.5 hover:text-[var(--pw-accent)]"
+                                className="inline-flex items-center gap-1.5 hover:text-[var(--ob-accent)]"
                               >
                                 {isExpanded ? (
                                   <ChevronDown className="h-3.5 w-3.5" />
@@ -717,7 +717,7 @@ function OrgAnalyticsViewInner({
                             <td className="py-2 px-2 text-right font-mono">{tm.activeWip}</td>
                             <td className="py-2 px-2 text-right font-mono">
                               {tm.overLimitColumns > 0 ? (
-                                <span className="text-[var(--pw-urgent)] font-semibold">
+                                <span className="text-[var(--ob-urgent)] font-semibold">
                                   {tm.overLimitColumns}
                                 </span>
                               ) : (
@@ -734,13 +734,13 @@ function OrgAnalyticsViewInner({
                             tm.boards.map((b) => (
                               <tr
                                 key={b.boardId}
-                                className="bg-[var(--pw-surface-muted)]/40 text-[var(--pw-ink-secondary)]"
+                                className="bg-[var(--ob-surface-muted)]/40 text-[var(--ob-ink-secondary)]"
                               >
                                 <td className="py-1.5 pl-7 pr-3">
                                   <button
                                     type="button"
                                     onClick={() => onOpenBoardAnalytics(b.boardId)}
-                                    className="hover:text-[var(--pw-accent)] hover:underline"
+                                    className="hover:text-[var(--ob-accent)] hover:underline"
                                   >
                                     {b.projectKey} · {b.boardName}
                                   </button>
@@ -779,16 +779,16 @@ function OrgAnalyticsViewInner({
 
             {/* Section 4: Bottlenecks & Priority Risk */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-              <section className="lg:col-span-2 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+              <section className="lg:col-span-2 rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Slowest Columns Across Organization
                   </h2>
                   <button
                     type="button"
                     data-testid="toggle-org-dwell-table"
                     onClick={() => setDwellTable((p) => !p)}
-                    className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   >
                     {dwellTable ? (
                       <>
@@ -804,7 +804,7 @@ function OrgAnalyticsViewInner({
 
                 {dwellTable ? (
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                    <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                       <tr>
                         <th className="py-1.5">Column</th>
                         <th className="py-1.5">Board</th>
@@ -813,11 +813,11 @@ function OrgAnalyticsViewInner({
                         <th className="py-1.5 text-right">Tickets</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--pw-border)]">
+                    <tbody className="divide-y divide-[var(--ob-border)]">
                       {data.bottlenecks.slowestColumns.map((c) => (
                         <tr key={c.columnId}>
                           <td className="py-1.5 font-medium">{c.name}</td>
-                          <td className="py-1.5 text-[var(--pw-ink-secondary)]">{c.boardName}</td>
+                          <td className="py-1.5 text-[var(--ob-ink-secondary)]">{c.boardName}</td>
                           <td className="py-1.5 text-right font-mono">
                             {formatDurationHours(c.avgHours)}
                           </td>
@@ -834,16 +834,16 @@ function OrgAnalyticsViewInner({
                 )}
               </section>
 
-              <section className="flex flex-col justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+              <section className="flex flex-col justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Priority &amp; Risk Mix
                   </h2>
                   <button
                     type="button"
                     data-testid="toggle-org-priority-table"
                     onClick={() => setPriorityTable((p) => !p)}
-                    className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   >
                     {priorityTable ? (
                       <>
@@ -859,13 +859,13 @@ function OrgAnalyticsViewInner({
 
                 {priorityTable ? (
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                    <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                       <tr>
                         <th className="py-1.5">Priority</th>
                         <th className="py-1.5 text-right">Open Tickets</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--pw-border)]">
+                    <tbody className="divide-y divide-[var(--ob-border)]">
                       {data.bottlenecks.priorityBreakdown.map((p) => (
                         <tr key={p.priority}>
                           <td className="py-1.5 capitalize font-medium">{p.priority}</td>
@@ -878,12 +878,12 @@ function OrgAnalyticsViewInner({
                   <PriorityDonutSvg items={data.bottlenecks.priorityBreakdown} />
                 )}
 
-                <div className="grid grid-cols-3 gap-2 border-t border-[var(--pw-border)] pt-3 text-center">
+                <div className="grid grid-cols-3 gap-2 border-t border-[var(--ob-border)] pt-3 text-center">
                   <div>
-                    <div className="font-mono text-sm font-semibold text-[var(--pw-urgent)]">
+                    <div className="font-mono text-sm font-semibold text-[var(--ob-urgent)]">
                       {data.bottlenecks.risk.urgentHighOverdue}
                     </div>
-                    <div className="text-[10px] text-[var(--pw-ink-secondary)]">
+                    <div className="text-[10px] text-[var(--ob-ink-secondary)]">
                       Urgent/High Overdue
                     </div>
                   </div>
@@ -891,32 +891,32 @@ function OrgAnalyticsViewInner({
                     <div className="font-mono text-sm font-semibold text-amber-600 dark:text-amber-400">
                       {data.bottlenecks.risk.urgentHighUnassigned}
                     </div>
-                    <div className="text-[10px] text-[var(--pw-ink-secondary)]">
+                    <div className="text-[10px] text-[var(--ob-ink-secondary)]">
                       Urgent/High Unassigned
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-sm font-semibold text-[var(--pw-ink)]">
+                    <div className="font-mono text-sm font-semibold text-[var(--ob-ink)]">
                       {data.bottlenecks.risk.staleOver14d}
                     </div>
-                    <div className="text-[10px] text-[var(--pw-ink-secondary)]">
+                    <div className="text-[10px] text-[var(--ob-ink-secondary)]">
                       Stale (&gt;14d)
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 border-t border-[var(--pw-border)] pt-3">
+                <div className="grid grid-cols-2 gap-2 border-t border-[var(--ob-border)] pt-3">
                   {data.bottlenecks.stageDwell.map((sd) => (
                     <div
                       key={sd.stage}
-                      className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] px-2.5 py-2"
+                      className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] px-2.5 py-2"
                     >
-                      <div className="text-[10px] font-medium uppercase tracking-wide text-[var(--pw-ink-tertiary)]">
+                      <div className="text-[10px] font-medium uppercase tracking-wide text-[var(--ob-ink-tertiary)]">
                         {sd.stage === "todo" ? "Todo Stage Dwell" : "Active Stage Dwell"}
                       </div>
-                      <div className="mt-0.5 font-mono text-xs font-semibold text-[var(--pw-ink)]">
+                      <div className="mt-0.5 font-mono text-xs font-semibold text-[var(--ob-ink)]">
                         {formatDurationHours(sd.avgHours)} avg
-                        <span className="ml-1.5 font-normal text-[var(--pw-ink-secondary)]">
+                        <span className="ml-1.5 font-normal text-[var(--ob-ink-secondary)]">
                           · {formatDurationHours(sd.medianHours)} med
                         </span>
                       </div>
@@ -928,16 +928,16 @@ function OrgAnalyticsViewInner({
 
             {/* Section 5: Engineering Activity & Rework */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <section className="flex flex-col justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+              <section className="flex flex-col justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Engineering Activity by Source ({data.range})
                   </h2>
                   <button
                     type="button"
                     data-testid="toggle-org-activity-table"
                     onClick={() => setActivityTable((p) => !p)}
-                    className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                    className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                   >
                     {activityTable ? (
                       <>
@@ -951,16 +951,16 @@ function OrgAnalyticsViewInner({
                   </button>
                 </div>
 
-                <div className="flex gap-4 text-xs text-[var(--pw-ink-secondary)]">
+                <div className="flex gap-4 text-xs text-[var(--ob-ink-secondary)]">
                   <span>
                     Comments:{" "}
-                    <strong className="font-mono text-[var(--pw-ink)]">
+                    <strong className="font-mono text-[var(--ob-ink)]">
                       {data.engineeringActivity.commentsInRange}
                     </strong>
                   </span>
                   <span>
                     Forge Links:{" "}
-                    <strong className="font-mono text-[var(--pw-ink)]">
+                    <strong className="font-mono text-[var(--ob-ink)]">
                       {data.engineeringActivity.linksInRange}
                     </strong>
                   </span>
@@ -968,13 +968,13 @@ function OrgAnalyticsViewInner({
 
                 {activityTable ? (
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                    <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                       <tr>
                         <th className="py-1.5">Source</th>
                         <th className="py-1.5 text-right">Events</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--pw-border)]">
+                    <tbody className="divide-y divide-[var(--ob-border)]">
                       {data.engineeringActivity.bySource.map((s) => (
                         <tr key={s.source}>
                           <td className="py-1.5 capitalize font-medium">{s.source}</td>
@@ -994,13 +994,13 @@ function OrgAnalyticsViewInner({
                         <div key={s.source} className="space-y-1">
                           <div className="flex justify-between text-xs">
                             <span className="capitalize font-medium">{s.source}</span>
-                            <span className="font-mono text-[11px] text-[var(--pw-ink-secondary)]">
+                            <span className="font-mono text-[11px] text-[var(--ob-ink-secondary)]">
                               {s.count}
                             </span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--pw-surface-muted)]">
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--ob-surface-muted)]">
                             <div
-                              className="h-full rounded-full bg-[var(--pw-accent)]"
+                              className="h-full rounded-full bg-[var(--ob-accent)]"
                               style={{ width: `${Math.round((s.count / maxSrc) * 100)}%` }}
                             />
                           </div>
@@ -1011,19 +1011,19 @@ function OrgAnalyticsViewInner({
                 )}
               </section>
 
-              <section className="flex flex-col justify-between rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3">
+              <section className="flex flex-col justify-between rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3">
                 <div className="flex items-center gap-1.5">
-                  <Activity className="h-3.5 w-3.5 text-[var(--pw-ink-secondary)]" />
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <Activity className="h-3.5 w-3.5 text-[var(--ob-ink-secondary)]" />
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Top Reopened Tickets ({data.range})
                   </h2>
                 </div>
                 {data.engineeringActivity.topReopenedTickets.length === 0 ? (
-                  <p className="py-8 text-center text-xs text-[var(--pw-ink-secondary)]">
+                  <p className="py-8 text-center text-xs text-[var(--ob-ink-secondary)]">
                     No reopened tickets in the selected window.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-[var(--pw-border)] text-xs">
+                  <ul className="divide-y divide-[var(--ob-border)] text-xs">
                     {data.engineeringActivity.topReopenedTickets.map((t) => (
                       <li key={t.id} className="flex items-center justify-between gap-2 py-2">
                         <button
@@ -1031,12 +1031,12 @@ function OrgAnalyticsViewInner({
                           onClick={() => onSelectTicket(t.boardId, t.id)}
                           className="min-w-0 flex-1 truncate text-left hover:underline"
                         >
-                          <span className="mr-2 font-mono font-semibold text-[var(--pw-accent)]">
+                          <span className="mr-2 font-mono font-semibold text-[var(--ob-accent)]">
                             {t.key}
                           </span>
-                          <span className="text-[var(--pw-ink)]">{t.title}</span>
+                          <span className="text-[var(--ob-ink)]">{t.title}</span>
                         </button>
-                        <span className="shrink-0 rounded bg-red-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--pw-urgent)]">
+                        <span className="shrink-0 rounded bg-red-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ob-urgent)]">
                           {t.reopenCount}x reopened
                         </span>
                       </li>
@@ -1049,14 +1049,14 @@ function OrgAnalyticsViewInner({
             {/* Section 6: Org-wide Contributor Performance */}
             <section
               data-testid="org-analytics-contributors"
-              className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4 space-y-3"
+              className="rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-4 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-xs font-semibold text-[var(--pw-ink)]">
+                  <h2 className="text-xs font-semibold text-[var(--ob-ink)]">
                     Organization Contributors ({data.range})
                   </h2>
-                  <p className="text-[11px] text-[var(--pw-ink-tertiary)]">
+                  <p className="text-[11px] text-[var(--ob-ink-tertiary)]">
                     Ranked by completed tickets and fastest median cycle time across all boards
                   </p>
                 </div>
@@ -1064,7 +1064,7 @@ function OrgAnalyticsViewInner({
                   type="button"
                   data-testid="toggle-org-contrib-table"
                   onClick={() => setContribTable((p) => !p)}
-                  className="inline-flex items-center gap-1 rounded border border-[var(--pw-border)] px-2 py-1 text-[11px] text-[var(--pw-ink-secondary)] hover:text-[var(--pw-ink)]"
+                  className="inline-flex items-center gap-1 rounded border border-[var(--ob-border)] px-2 py-1 text-[11px] text-[var(--ob-ink-secondary)] hover:text-[var(--ob-ink)]"
                 >
                   {contribTable ? (
                     <>
@@ -1079,13 +1079,13 @@ function OrgAnalyticsViewInner({
               </div>
 
               {data.contributors.length === 0 ? (
-                <p className="py-8 text-center text-xs text-[var(--pw-ink-secondary)]">
+                <p className="py-8 text-center text-xs text-[var(--ob-ink-secondary)]">
                   No contributor activity in selected scope.
                 </p>
               ) : contribTable ? (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-xs">
-                    <thead className="border-b border-[var(--pw-border)] text-[11px] text-[var(--pw-ink-secondary)]">
+                    <thead className="border-b border-[var(--ob-border)] text-[11px] text-[var(--ob-ink-secondary)]">
                       <tr>
                         <th className="py-2 pr-3">Contributor</th>
                         <th className="py-2 px-2">Teams</th>
@@ -1096,11 +1096,11 @@ function OrgAnalyticsViewInner({
                         <th className="py-2 pl-2 text-right">Overdue</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--pw-border)]">
+                    <tbody className="divide-y divide-[var(--ob-border)]">
                       {data.contributors.map((c) => (
                         <tr key={c.userId || "__unassigned"}>
                           <td className="py-2 pr-3 font-medium">{c.name}</td>
-                          <td className="py-2 px-2 text-[11px] text-[var(--pw-ink-secondary)]">
+                          <td className="py-2 px-2 text-[11px] text-[var(--ob-ink-secondary)]">
                             {c.teams.join(", ") || "—"}
                           </td>
                           <td className="py-2 px-2 text-right font-mono font-semibold">
@@ -1136,12 +1136,12 @@ function OrgAnalyticsViewInner({
                   return (
                     <div className="space-y-3">
                       {unassigned && (unassigned.completedCount > 0 || unassigned.activeWipCount > 0) && (
-                        <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-[var(--pw-border)] bg-[var(--pw-bg)] px-3 py-2 text-xs text-[var(--pw-ink-secondary)]">
-                          <span className="font-medium text-[var(--pw-ink)]">Unassigned tickets:</span>
+                        <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-[var(--ob-border)] bg-[var(--ob-bg)] px-3 py-2 text-xs text-[var(--ob-ink-secondary)]">
+                          <span className="font-medium text-[var(--ob-ink)]">Unassigned tickets:</span>
                           <span className="font-mono">{unassigned.completedCount} done</span>
                           <span className="font-mono">{unassigned.activeWipCount} wip</span>
                           {unassigned.overdueCount > 0 && (
-                            <span className="font-mono text-[var(--pw-urgent)]">
+                            <span className="font-mono text-[var(--ob-urgent)]">
                               {unassigned.overdueCount} overdue
                             </span>
                           )}
@@ -1161,7 +1161,7 @@ function OrgAnalyticsViewInner({
                               key={c.userId}
                               className={`flex items-center gap-3.5 rounded-lg border p-3.5 ${isTop
                                   ? "border-emerald-500/40 bg-emerald-500/5"
-                                  : "border-[var(--pw-border)] bg-[var(--pw-bg)]"
+                                  : "border-[var(--ob-border)] bg-[var(--ob-bg)]"
                                 }`}
                             >
                               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
@@ -1171,7 +1171,7 @@ function OrgAnalyticsViewInner({
                                     cy="24"
                                     r={r}
                                     fill="none"
-                                    stroke="var(--pw-surface-muted)"
+                                    stroke="var(--ob-surface-muted)"
                                     strokeWidth="4.5"
                                   />
                                   {pct > 0 && (
@@ -1180,7 +1180,7 @@ function OrgAnalyticsViewInner({
                                       cy="24"
                                       r={r}
                                       fill="none"
-                                      stroke={isTop ? "#10B981" : "var(--pw-accent)"}
+                                      stroke={isTop ? "#10B981" : "var(--ob-accent)"}
                                       strokeWidth="4.5"
                                       strokeLinecap="round"
                                       strokeDasharray={circ}
@@ -1194,10 +1194,10 @@ function OrgAnalyticsViewInner({
                               </div>
                               <div className="min-w-0 flex-1 space-y-1">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="font-mono text-[10px] font-semibold text-[var(--pw-ink-tertiary)]">
+                                  <span className="font-mono text-[10px] font-semibold text-[var(--ob-ink-tertiary)]">
                                     #{idx + 1}
                                   </span>
-                                  <span className="truncate text-xs font-semibold text-[var(--pw-ink)]">
+                                  <span className="truncate text-xs font-semibold text-[var(--ob-ink)]">
                                     {c.name}
                                   </span>
                                   {isTop && (
@@ -1206,12 +1206,12 @@ function OrgAnalyticsViewInner({
                                     </span>
                                   )}
                                 </div>
-                                <div className="flex flex-wrap gap-x-2.5 font-mono text-[11px] text-[var(--pw-ink-secondary)]">
+                                <div className="flex flex-wrap gap-x-2.5 font-mono text-[11px] text-[var(--ob-ink-secondary)]">
                                   <span>{c.completedCount} done</span>
                                   <span>cyc {formatDurationHours(c.medianCycleTimeHours)}</span>
                                   <span>{c.activeWipCount} wip</span>
                                   {c.overdueCount > 0 && (
-                                    <span className="text-[var(--pw-urgent)]">
+                                    <span className="text-[var(--ob-urgent)]">
                                       {c.overdueCount} overdue
                                     </span>
                                   )}
@@ -1240,7 +1240,7 @@ function CreatedVsCompletedSvg({
 }) {
   if (items.length === 0) {
     return (
-      <p className="py-8 text-center text-xs text-[var(--pw-ink-secondary)]">
+      <p className="py-8 text-center text-xs text-[var(--ob-ink-secondary)]">
         No weeks in selected range.
       </p>
     );
@@ -1267,12 +1267,12 @@ function CreatedVsCompletedSvg({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-end gap-4 text-[11px] text-[var(--pw-ink-secondary)]">
+      <div className="flex items-center justify-end gap-4 text-[11px] text-[var(--ob-ink-secondary)]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--pw-accent)]" /> Completed
+          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--ob-accent)]" /> Completed
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-0.5 w-4 bg-[var(--pw-ink)]" /> Created
+          <span className="h-0.5 w-4 bg-[var(--ob-ink)]" /> Created
         </span>
       </div>
       <svg
@@ -1290,7 +1290,7 @@ function CreatedVsCompletedSvg({
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke="var(--pw-border)"
+                stroke="var(--ob-border)"
                 strokeDasharray={t === 0 ? undefined : "3 3"}
               />
               <text
@@ -1299,7 +1299,7 @@ function CreatedVsCompletedSvg({
                 textAnchor="end"
                 fontSize="9"
                 fontFamily="monospace"
-                fill="var(--pw-ink-tertiary)"
+                fill="var(--ob-ink-tertiary)"
               >
                 {t}
               </text>
@@ -1320,7 +1320,7 @@ function CreatedVsCompletedSvg({
                   width={barW}
                   height={h}
                   rx={3}
-                  fill="var(--pw-accent)"
+                  fill="var(--ob-accent)"
                   opacity={0.85}
                 />
               )}
@@ -1329,7 +1329,7 @@ function CreatedVsCompletedSvg({
                 y={height - 8}
                 textAnchor="middle"
                 fontSize="9"
-                fill="var(--pw-ink-tertiary)"
+                fill="var(--ob-ink-tertiary)"
               >
                 {item.weekStart.slice(5)}
               </text>
@@ -1340,7 +1340,7 @@ function CreatedVsCompletedSvg({
         {items.length > 1 && (
           <polyline
             fill="none"
-            stroke="var(--pw-ink)"
+            stroke="var(--ob-ink)"
             strokeWidth="1.75"
             points={linePts}
           />
@@ -1349,7 +1349,7 @@ function CreatedVsCompletedSvg({
           const cx = padLeft + idx * slotW + slotW / 2;
           const y = padTop + chartH - (item.created / max) * chartH;
           return (
-            <circle key={`pt-${item.weekStart}`} cx={cx} cy={y} r={3} fill="var(--pw-ink)">
+            <circle key={`pt-${item.weekStart}`} cx={cx} cy={y} r={3} fill="var(--ob-ink)">
               <title>{`${item.weekStart}: ${item.created} created`}</title>
             </circle>
           );
@@ -1396,15 +1396,15 @@ function TeamQuadrantScatterSvg({
 
   return (
     <div ref={containerRef} className="w-full space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--pw-ink-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ob-ink-secondary)]">
         <span className="font-medium">Team Speed vs. Output</span>
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--pw-accent)]/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--ob-accent)]/80" />
             <span>Size = Active WIP</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full border-2 border-[var(--pw-urgent)] bg-[var(--pw-accent)]/50" />
+            <span className="h-2.5 w-2.5 rounded-full border-2 border-[var(--ob-urgent)] bg-[var(--ob-accent)]/50" />
             <span>Red ring = Over WIP / Overdue</span>
           </span>
         </div>
@@ -1414,7 +1414,7 @@ function TeamQuadrantScatterSvg({
         role="img"
         aria-label="Team speed versus output scatter plot"
         viewBox={`0 0 ${width} ${height}`}
-        className="h-[270px] w-full rounded-md border border-[var(--pw-border)] bg-[var(--pw-bg)]"
+        className="h-[270px] w-full rounded-md border border-[var(--ob-border)] bg-[var(--ob-bg)]"
       >
         <rect x={padLeft} y={padTop} width={plotW / 2} height={plotH / 2} fill="rgba(239, 68, 68, 0.05)" />
         <rect x={midX} y={padTop} width={plotW / 2} height={plotH / 2} fill="rgba(245, 158, 11, 0.04)" />
@@ -1427,7 +1427,7 @@ function TeamQuadrantScatterSvg({
           width={plotW}
           height={plotH}
           fill="none"
-          stroke="var(--pw-border)"
+          stroke="var(--ob-border)"
           strokeWidth="1.25"
         />
 
@@ -1436,7 +1436,7 @@ function TeamQuadrantScatterSvg({
           y1={padTop}
           x2={midX}
           y2={padTop + plotH}
-          stroke="var(--pw-ink-tertiary)"
+          stroke="var(--ob-ink-tertiary)"
           strokeOpacity="0.45"
           strokeWidth="1.25"
           strokeDasharray="4 4"
@@ -1446,19 +1446,19 @@ function TeamQuadrantScatterSvg({
           y1={midY}
           x2={width - padRight}
           y2={midY}
-          stroke="var(--pw-ink-tertiary)"
+          stroke="var(--ob-ink-tertiary)"
           strokeOpacity="0.45"
           strokeWidth="1.25"
           strokeDasharray="4 4"
         />
 
-        <text x={padLeft - 8} y={padTop + 6} textAnchor="end" fontSize="9.5" fontFamily="monospace" fill="var(--pw-ink-secondary)">
+        <text x={padLeft - 8} y={padTop + 6} textAnchor="end" fontSize="9.5" fontFamily="monospace" fill="var(--ob-ink-secondary)">
           {formatDurationHours(maxY)}
         </text>
-        <text x={padLeft - 8} y={midY + 3} textAnchor="end" fontSize="9.5" fontFamily="monospace" fill="var(--pw-ink-tertiary)">
+        <text x={padLeft - 8} y={midY + 3} textAnchor="end" fontSize="9.5" fontFamily="monospace" fill="var(--ob-ink-tertiary)">
           {formatDurationHours(maxY / 2)}
         </text>
-        <text x={padLeft - 8} y={padTop + plotH} textAnchor="end" fontSize="9.5" fontFamily="monospace" fill="var(--pw-ink-secondary)">
+        <text x={padLeft - 8} y={padTop + plotH} textAnchor="end" fontSize="9.5" fontFamily="monospace" fill="var(--ob-ink-secondary)">
           0h
         </text>
         <text
@@ -1467,19 +1467,19 @@ function TeamQuadrantScatterSvg({
           textAnchor="middle"
           fontSize="9.5"
           fontWeight="600"
-          fill="var(--pw-ink-secondary)"
+          fill="var(--ob-ink-secondary)"
           transform={`rotate(-90 16 ${midY})`}
         >
           ← Faster · Cycle Time · Slower →
         </text>
 
-        <text x={padLeft} y={padTop + plotH + 14} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="var(--pw-ink-tertiary)">
+        <text x={padLeft} y={padTop + plotH + 14} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="var(--ob-ink-tertiary)">
           0
         </text>
-        <text x={midX} y={padTop + plotH + 14} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="var(--pw-ink-tertiary)">
+        <text x={midX} y={padTop + plotH + 14} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="var(--ob-ink-tertiary)">
           {Math.round(maxX / 2)}
         </text>
-        <text x={width - padRight} y={padTop + plotH + 14} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="var(--pw-ink-tertiary)">
+        <text x={width - padRight} y={padTop + plotH + 14} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="var(--ob-ink-tertiary)">
           {Math.round(maxX)}
         </text>
 
@@ -1489,7 +1489,7 @@ function TeamQuadrantScatterSvg({
         <text x={width - padRight - 10} y={padTop + 16} textAnchor="end" fontSize="10" fontWeight="600" fill="#D97706">
           Slow · High Output
         </text>
-        <text x={padLeft + 10} y={padTop + plotH - 10} fontSize="10" fontWeight="600" fill="var(--pw-ink-secondary)">
+        <text x={padLeft + 10} y={padTop + plotH - 10} fontSize="10" fontWeight="600" fill="var(--ob-ink-secondary)">
           Fast · Low Output
         </text>
         <text x={width - padRight - 10} y={padTop + plotH - 10} textAnchor="end" fontSize="10" fontWeight="600" fill="#059669">
@@ -1510,9 +1510,9 @@ function TeamQuadrantScatterSvg({
                 cx={x}
                 cy={y}
                 r={r}
-                fill="var(--pw-accent)"
+                fill="var(--ob-accent)"
                 fillOpacity={0.82}
-                stroke={hasRisk ? "var(--pw-urgent)" : "var(--pw-surface)"}
+                stroke={hasRisk ? "var(--ob-urgent)" : "var(--ob-surface)"}
                 strokeWidth={2.25}
               />
               <text
@@ -1521,7 +1521,7 @@ function TeamQuadrantScatterSvg({
                 textAnchor="middle"
                 fontSize="10.5"
                 fontWeight="600"
-                fill="var(--pw-ink)"
+                fill="var(--ob-ink)"
               >
                 {t.teamName}
               </text>
@@ -1529,7 +1529,7 @@ function TeamQuadrantScatterSvg({
           );
         })}
 
-        <text x={midX} y={height - 8} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--pw-ink-secondary)">
+        <text x={midX} y={height - 8} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--ob-ink-secondary)">
           Completed Tickets →
         </text>
       </svg>
@@ -1557,7 +1557,7 @@ function SlowestColumnsLineSvg({
 
   if (items.length === 0) {
     return (
-      <p className="py-8 text-center text-xs text-[var(--pw-ink-secondary)]">
+      <p className="py-8 text-center text-xs text-[var(--ob-ink-secondary)]">
         No column dwell data in selected range.
       </p>
     );
@@ -1597,10 +1597,10 @@ function SlowestColumnsLineSvg({
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke="var(--pw-border)"
+                stroke="var(--ob-border)"
                 strokeDasharray={t === 0 ? undefined : "3 3"}
               />
-              <text x={padLeft - 8} y={y + 3} textAnchor="end" fontSize="10" fontFamily="monospace" fill="var(--pw-ink-tertiary)">
+              <text x={padLeft - 8} y={y + 3} textAnchor="end" fontSize="10" fontFamily="monospace" fill="var(--ob-ink-tertiary)">
                 {formatDurationHours(val)}
               </text>
             </g>
@@ -1608,8 +1608,8 @@ function SlowestColumnsLineSvg({
         })}
         {items.length > 1 && (
           <>
-            <polyline fill="none" stroke="var(--pw-ink-secondary)" strokeWidth="1.5" strokeDasharray="4 4" points={medPts} />
-            <polyline fill="none" stroke="var(--pw-accent)" strokeWidth="2.25" points={avgPts} />
+            <polyline fill="none" stroke="var(--ob-ink-secondary)" strokeWidth="1.5" strokeDasharray="4 4" points={medPts} />
+            <polyline fill="none" stroke="var(--ob-accent)" strokeWidth="2.25" points={avgPts} />
           </>
         )}
         {items.map((c, idx) => {
@@ -1617,13 +1617,13 @@ function SlowestColumnsLineSvg({
           const lbl = c.name.length > 13 ? `${c.name.slice(0, 11)}…` : c.name;
           return (
             <g key={c.columnId}>
-              <circle cx={x} cy={yFor(c.avgHours)} r={4} fill="var(--pw-accent)">
+              <circle cx={x} cy={yFor(c.avgHours)} r={4} fill="var(--ob-accent)">
                 <title>{`${c.boardName} · ${c.name}: avg ${formatDurationHours(c.avgHours)}, med ${formatDurationHours(c.medianHours)}`}</title>
               </circle>
-              <text x={x} y={height - 16} textAnchor="middle" fontSize="9.5" fill="var(--pw-ink-secondary)">
+              <text x={x} y={height - 16} textAnchor="middle" fontSize="9.5" fill="var(--ob-ink-secondary)">
                 {lbl}
               </text>
-              <text x={x} y={height - 4} textAnchor="middle" fontSize="9" fontFamily="monospace" fill="var(--pw-ink-tertiary)">
+              <text x={x} y={height - 4} textAnchor="middle" fontSize="9" fontFamily="monospace" fill="var(--ob-ink-tertiary)">
                 {formatDurationHours(c.avgHours)}
               </text>
             </g>
@@ -1655,7 +1655,7 @@ function PriorityDonutSvg({
     <div className="flex items-center gap-4">
       <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
         <svg viewBox="0 0 100 100" className="h-24 w-24 -rotate-90">
-          <circle cx="50" cy="50" r={r} fill="none" stroke="var(--pw-surface-muted)" strokeWidth="12" />
+          <circle cx="50" cy="50" r={r} fill="none" stroke="var(--ob-surface-muted)" strokeWidth="12" />
           {total > 0 &&
             items.map((p) => {
               if (p.count === 0) return null;
@@ -1686,7 +1686,7 @@ function PriorityDonutSvg({
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colors[p.priority] }} />
               {p.priority}
             </span>
-            <span className="font-mono text-[var(--pw-ink-secondary)]">{p.count}</span>
+            <span className="font-mono text-[var(--ob-ink-secondary)]">{p.count}</span>
           </div>
         ))}
       </div>

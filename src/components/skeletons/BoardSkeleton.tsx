@@ -17,7 +17,7 @@ export function BoardSkeleton() {
         <Surface
           key={colIdx}
           variant="surface"
-          className="flex w-72 shrink-0 flex-col rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-3"
+          className="flex w-72 shrink-0 flex-col rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-3"
         >
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -32,7 +32,7 @@ export function BoardSkeleton() {
               <Surface
                 key={cardIdx}
                 variant="card"
-                className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-2.5 space-y-2"
+                className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-2.5 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <Skeleton className="h-3 w-14" />

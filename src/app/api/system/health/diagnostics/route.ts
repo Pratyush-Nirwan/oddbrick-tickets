@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
         status: 200,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Content-Disposition": `attachment; filename="patchwork-diagnostics-${Date.now()}.json"`,
+          "Content-Disposition": `attachment; filename="oddbrick-tickets-diagnostics-${Date.now()}.json"`,
         },
       });
     }

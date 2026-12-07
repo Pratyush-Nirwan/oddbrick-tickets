@@ -41,7 +41,7 @@ export async function runRepair(options = {}) {
       found.push(`Stale PostgreSQL postmaster.pid (${pidClean.pid || "unknown"})`);
       fixed.push("Removed stale PostgreSQL postmaster.pid");
     }
-    for (const staleFile of [".patchwork.pid", ".patchwork-minio.pid", ".patchwork-supervisor.pid"]) {
+    for (const staleFile of [".oddbrick-tickets.pid", ".oddbrick-tickets-minio.pid", ".oddbrick-tickets-supervisor.pid"]) {
       const p = path.join(projectDir, staleFile);
       if (fs.existsSync(p)) {
         try {
@@ -117,7 +117,7 @@ export async function runRepair(options = {}) {
             cwd: projectDir,
             env: {
               ...process.env,
-              MINIO_ROOT_USER: currentValues.S3_ACCESS_KEY || "patchwork",
+              MINIO_ROOT_USER: currentValues.S3_ACCESS_KEY || "oddbrick",
               MINIO_ROOT_PASSWORD: currentValues.S3_SECRET_KEY || "minioadmin",
             },
             stdio: "ignore",
@@ -137,11 +137,11 @@ export async function runRepair(options = {}) {
         endpoint: s3Endpoint,
         consolePort: Number(currentValues.MINIO_CONSOLE_PORT || 19001),
         region: currentValues.S3_REGION || "us-east-1",
-        accessKeyId: currentValues.S3_ACCESS_KEY || "patchwork",
+        accessKeyId: currentValues.S3_ACCESS_KEY || "oddbrick-tickets",
         secretAccessKey: currentValues.S3_SECRET_KEY || "minioadmin",
-        bucket: currentValues.S3_BUCKET || "patchwork",
+        bucket: currentValues.S3_BUCKET || "oddbrick-tickets",
       });
-      fixed.push(`Verified MinIO data directory and bucket '${currentValues.S3_BUCKET || "patchwork"}'`);
+      fixed.push(`Verified MinIO data directory and bucket '${currentValues.S3_BUCKET || "oddbrick-tickets"}'`);
     } finally {
       if (tempMinioPid) {
         killProcessTree(tempMinioPid);
@@ -192,7 +192,7 @@ export async function runRepair(options = {}) {
   });
 
   if (initialState.upgradeAvailable) {
-    const msg = `Upgrade available: run migrations (installed ${initialState.installedDisplayVersion} -> disk ${initialState.diskDisplayVersion}). Run 'npm run db:migrate' and see https://getpatchwork.in/documentation/operations/backups-and-upgrades/.`;
+    const msg = `Upgrade available: run migrations (installed ${initialState.installedDisplayVersion} -> disk ${initialState.diskDisplayVersion}). Run 'npm run db:migrate' and see https://tickets.oddbrick.in/documentation/operations/backups-and-upgrades/.`;
     found.push(msg);
     manualActions.push(msg);
   }
@@ -206,7 +206,7 @@ export async function runRepair(options = {}) {
     DATABASE_URL:
       options.databaseUrl ||
       currentValues.DATABASE_URL ||
-      "postgres://patchwork:patchwork@localhost:5432/patchwork",
+      "postgres://oddbrick-tickets:oddbrick-tickets@localhost:5432/oddbrick",
     PORT: currentValues.PORT || String(options.appPort || 3000),
     APP_URL:
       currentValues.APP_URL ||
@@ -221,7 +221,7 @@ export async function runRepair(options = {}) {
       currentValues.S3_ACCESS_KEY || options.s3AccessKey || "minioadmin",
     S3_SECRET_KEY:
       currentValues.S3_SECRET_KEY || options.s3SecretKey || "minioadmin",
-    S3_BUCKET: currentValues.S3_BUCKET || options.s3Bucket || "patchwork",
+    S3_BUCKET: currentValues.S3_BUCKET || options.s3Bucket || "oddbrick-tickets",
     MAX_ATTACHMENT_BYTES: currentValues.MAX_ATTACHMENT_BYTES || "10485760",
   };
 
@@ -275,8 +275,8 @@ export async function runRepair(options = {}) {
     found.push("Database or role unreachable/missing");
     const parsedDb = new URL(databaseUrl);
     const dbName = decodeURIComponent(parsedDb.pathname.replace(/^\//, ""));
-    const dbUser = decodeURIComponent(parsedDb.username || "patchwork");
-    const dbPassword = decodeURIComponent(parsedDb.password || "patchwork");
+    const dbUser = decodeURIComponent(parsedDb.username || "oddbrick");
+    const dbPassword = decodeURIComponent(parsedDb.password || "oddbrick-tickets");
     const host = parsedDb.hostname || "localhost";
     const port = Number(parsedDb.port || 5432);
 
@@ -357,7 +357,7 @@ export async function runRepair(options = {}) {
     checkMinioAnyway: true,
   });
 
-  const troubleshootUrl = "https://getpatchwork.in/documentation/operations/troubleshooting/";
+  const troubleshootUrl = "https://tickets.oddbrick.in/documentation/operations/troubleshooting/";
 
   if (!finalState.token.exists && !finalState.wizard.completed) {
     found.push("Admin setup_token row is missing in database");

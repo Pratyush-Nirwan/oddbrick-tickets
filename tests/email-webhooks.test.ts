@@ -50,7 +50,7 @@ function startLocalSmtpStub(): Promise<{
     const server = net.createServer((socket) => {
       let inData = false;
       let buf = "";
-      socket.write("220 localhost ESMTP PatchworkTest\r\n");
+      socket.write("220 localhost ESMTP OddbrickTest\r\n");
       socket.on("data", (chunk) => {
         const text = chunk.toString("utf8");
         if (inData) {
@@ -212,8 +212,8 @@ describe("Step 5 & 6: Email, Webhooks, and SSRF Protections", () => {
         port: smtpStub.port,
         security: "none",
         username: "",
-        fromName: "Patchwork Test",
-        fromAddress: "noreply@patchwork.local",
+        fromName: "Tickets by Oddbrick Test",
+        fromAddress: "noreply@oddbrick-tickets.local",
         replyTo: "",
       },
     });
@@ -320,9 +320,9 @@ describe("Step 5 & 6: Email, Webhooks, and SSRF Protections", () => {
     expect(webhookStub.requests.length).toBe(1);
 
     const req = webhookStub.requests[0];
-    const ts = Number(req.headers["x-patchwork-timestamp"]);
+    const ts = Number(req.headers["x-oddbrick-tickets-timestamp"]);
     const expectedSig = signWebhookPayload(created.secret, ts, req.body);
-    expect(req.headers["x-patchwork-signature"]).toBe(expectedSig);
+    expect(req.headers["x-oddbrick-tickets-signature"]).toBe(expectedSig);
 
     // Format shapes
     const slackBody = JSON.parse(formatWebhookBody("slack", genericPayload));
@@ -330,7 +330,7 @@ describe("Step 5 & 6: Email, Webhooks, and SSRF Protections", () => {
     const discordBody = JSON.parse(formatWebhookBody("discord", genericPayload));
     expect(discordBody.embeds[0].title).toContain("EW-1");
     const mmBody = JSON.parse(formatWebhookBody("mattermost", genericPayload));
-    expect(mmBody.username).toBe("Patchwork");
+    expect(mmBody.username).toBe("Tickets by Oddbrick");
 
     // Rotate secret
     const rotated = await rotateWebhookSecret(epRow.id, orgId);

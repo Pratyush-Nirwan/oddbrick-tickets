@@ -138,7 +138,7 @@ describe("Audit Log Writer & Viewer", () => {
     );
     expect(csvRes.status).toBe(200);
     expect(csvRes.headers.get("content-type")).toContain("text/csv");
-    expect(csvRes.headers.get("content-disposition")).toContain("patchwork-audit-logs-");
+    expect(csvRes.headers.get("content-disposition")).toContain("oddbrick-tickets-audit-logs-");
 
     const csvText = await csvRes.text();
     expect(csvText).toContain("system.settings.updated");

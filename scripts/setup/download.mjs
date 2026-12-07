@@ -121,7 +121,7 @@ async function requestStream(targetUrl, { headers = {}, timeoutMs = DEFAULT_TIME
       {
         method: "GET",
         headers: {
-          "User-Agent": "patchwork-installer",
+          "User-Agent": "oddbrick-tickets-installer",
           ...headers,
         },
         timeout: timeoutMs,

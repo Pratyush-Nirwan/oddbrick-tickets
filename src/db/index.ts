@@ -6,7 +6,7 @@ import path from "path";
 import { deduplicateExistingEmails } from "@/lib/deduplicate-emails";
 
 const connectionString =
-  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/patchwork_test";
+  process.env.DATABASE_URL || "postgres://postgres:postgres@localhost:5432/oddbrick_test";
 
 const globalForDb = globalThis as unknown as {
   pgPool?: Pool;

@@ -94,7 +94,7 @@ server {
     listen 80;
     server_name files.${domain};
 
-    # Match Patchwork attachment upload limit
+    # Match Tickets by Oddbrick attachment upload limit
     client_max_body_size 20M;
 
     # Dedicated host for MinIO API without path rewriting so S3 v4 presigned URLs validate
@@ -129,7 +129,7 @@ export function buildDomainSetupGuide({
       : "Linux detected (`ufw` not installed): open ports 80/tcp and 443/tcp in your firewall."
     : `Detected ${sys.platform}: ufw is Linux-only. On Windows/macOS, configure reverse proxy and firewall rules on your production host.`;
 
-  return `# Patchwork Domain & HTTPS Setup Guide
+  return `# Tickets by Oddbrick Domain & HTTPS Setup Guide
 
 ## 1. Create DNS Records
 Point both your app domain \`${domain}\` and your dedicated MinIO file host \`files.${domain}\` to your server's public IP (\`${publicIp}\`):
@@ -158,16 +158,16 @@ sudo systemctl reload caddy
 ### Option B: Nginx + Certbot (\`deploy/nginx.conf\`)
 \`\`\`bash
 sudo apt install -y nginx certbot python3-certbot-nginx
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/patchwork.conf
-sudo ln -sf /etc/nginx/sites-available/patchwork.conf /etc/nginx/sites-enabled/patchwork.conf
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/oddbrick-tickets.conf
+sudo ln -sf /etc/nginx/sites-available/oddbrick-tickets.conf /etc/nginx/sites-enabled/oddbrick-tickets.conf
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d ${domain} -d files.${domain}
 \`\`\`
 
 ## 4. Update \`.env\` and Verify with \`curl\`
-Set \`APP_URL=${publicUrl}\` and \`MINIO_PUBLIC_URL=https://files.${domain}\` in \`.env\`, restart Patchwork, and test:
+Set \`APP_URL=${publicUrl}\` and \`MINIO_PUBLIC_URL=https://files.${domain}\` in \`.env\`, restart Tickets by Oddbrick, and test:
 \`\`\`bash
-sudo systemctl restart patchwork.service
+sudo systemctl restart oddbrick-tickets.service
 curl -I ${publicUrl}/api/health
 \`\`\`
 

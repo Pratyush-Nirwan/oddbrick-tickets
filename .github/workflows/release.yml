@@ -56,7 +56,7 @@ jobs:
             fs.writeFileSync("release-notes.md", `${body}\n`, "utf8");
 
             // Stage only files needed for public installation & operation
-            const stageRoot = path.join("release-stage", `patchwork-${tag}`);
+            const stageRoot = path.join("release-stage", `oddbrick-tickets-${tag}`);
             fs.mkdirSync(stageRoot, { recursive: true });
 
             const publicEntries = [
@@ -101,9 +101,9 @@ jobs:
 
           TAG="$RELEASE_TAG"
           mkdir -p release-assets
-          tar -C release-stage -czf "release-assets/patchwork-${TAG}.tar.gz" "patchwork-${TAG}"
-          (cd release-stage && zip -qr "../release-assets/patchwork-${TAG}.zip" "patchwork-${TAG}")
-          (cd release-assets && sha256sum "patchwork-${TAG}.tar.gz" "patchwork-${TAG}.zip" > "patchwork-${TAG}.sha256")
+          tar -C release-stage -czf "release-assets/oddbrick-tickets-${TAG}.tar.gz" "oddbrick-tickets-${TAG}"
+          (cd release-stage && zip -qr "../release-assets/oddbrick-tickets-${TAG}.zip" "oddbrick-tickets-${TAG}")
+          (cd release-assets && sha256sum "oddbrick-tickets-${TAG}.tar.gz" "oddbrick-tickets-${TAG}.zip" > "oddbrick-tickets-${TAG}.sha256")
 
       - name: Create or update GitHub Release
         env:
@@ -112,9 +112,9 @@ jobs:
           PRERELEASE: ${{ steps.notes.outputs.prerelease }}
         run: |
           ASSETS=(
-            "release-assets/patchwork-${TAG}.tar.gz"
-            "release-assets/patchwork-${TAG}.zip"
-            "release-assets/patchwork-${TAG}.sha256"
+            "release-assets/oddbrick-tickets-${TAG}.tar.gz"
+            "release-assets/oddbrick-tickets-${TAG}.zip"
+            "release-assets/oddbrick-tickets-${TAG}.sha256"
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" \

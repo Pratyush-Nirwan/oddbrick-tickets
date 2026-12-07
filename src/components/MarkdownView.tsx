@@ -36,7 +36,7 @@ export function MarkdownView({
         return (
           <code
             key={k}
-            className="rounded bg-[var(--pw-surface-muted)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--pw-accent)]"
+            className="rounded bg-[var(--ob-surface-muted)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ob-accent)]"
           >
             {tok.slice(1, -1)}
           </code>
@@ -44,7 +44,7 @@ export function MarkdownView({
       }
       if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
         return (
-          <strong key={k} className="font-semibold text-[var(--pw-ink)]">
+          <strong key={k} className="font-semibold text-[var(--ob-ink)]">
             {tok.slice(2, -2)}
           </strong>
         );
@@ -60,7 +60,7 @@ export function MarkdownView({
             <span
               key={k}
               data-mention-user-id={uid}
-              className="inline-flex items-center rounded bg-[var(--pw-accent-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--pw-accent)]"
+              className="inline-flex items-center rounded bg-[var(--ob-accent-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ob-accent)]"
             >
               @{displayName}
             </span>
@@ -75,7 +75,7 @@ export function MarkdownView({
             href={linkMatch[2]}
             target="_blank"
             rel="noreferrer"
-            className="underline decoration-[var(--pw-accent)] underline-offset-3 text-[var(--pw-accent)] hover:opacity-80"
+            className="underline decoration-[var(--ob-accent)] underline-offset-3 text-[var(--ob-accent)] hover:opacity-80"
           >
             {linkMatch[1]}
           </a>
@@ -92,7 +92,7 @@ export function MarkdownView({
         elements.push(
           <pre
             key={`code-${i}`}
-            className="my-2 overflow-x-auto rounded border border-[var(--pw-border)] bg-[var(--pw-surface-muted)] p-2.5 font-mono text-xs leading-relaxed"
+            className="my-2 overflow-x-auto rounded border border-[var(--ob-border)] bg-[var(--ob-surface-muted)] p-2.5 font-mono text-xs leading-relaxed"
           >
             <code>{codeLines.join("\n")}</code>
           </pre>
@@ -116,26 +116,26 @@ export function MarkdownView({
 
     if (line.startsWith("### ")) {
       elements.push(
-        <h4 key={i} className="mt-3 mb-1 text-xs font-semibold tracking-tight text-[var(--pw-ink)]">
+        <h4 key={i} className="mt-3 mb-1 text-xs font-semibold tracking-tight text-[var(--ob-ink)]">
           {renderInline(line.slice(4), `h4-${i}`)}
         </h4>
       );
     } else if (line.startsWith("## ")) {
       elements.push(
-        <h3 key={i} className="mt-3.5 mb-1 text-sm font-semibold tracking-tight text-[var(--pw-ink)]">
+        <h3 key={i} className="mt-3.5 mb-1 text-sm font-semibold tracking-tight text-[var(--ob-ink)]">
           {renderInline(line.slice(3), `h3-${i}`)}
         </h3>
       );
     } else if (line.startsWith("# ")) {
       elements.push(
-        <h2 key={i} className="mt-4 mb-1.5 text-base font-semibold tracking-tight text-[var(--pw-ink)]">
+        <h2 key={i} className="mt-4 mb-1.5 text-base font-semibold tracking-tight text-[var(--ob-ink)]">
           {renderInline(line.slice(2), `h2-${i}`)}
         </h2>
       );
     } else if (line.startsWith("- ") || line.startsWith("* ")) {
       elements.push(
-        <div key={i} className="flex items-start gap-2 pl-2 text-xs leading-relaxed text-[var(--pw-ink)]">
-          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--pw-accent)]" />
+        <div key={i} className="flex items-start gap-2 pl-2 text-xs leading-relaxed text-[var(--ob-ink)]">
+          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--ob-accent)]" />
           <span>{renderInline(line.slice(2), `li-${i}`)}</span>
         </div>
       );
@@ -143,14 +143,14 @@ export function MarkdownView({
       elements.push(
         <blockquote
           key={i}
-          className="my-1.5 border-l border-[var(--pw-border)] pl-3 text-xs italic text-[var(--pw-ink-secondary)]"
+          className="my-1.5 border-l border-[var(--ob-border)] pl-3 text-xs italic text-[var(--ob-ink-secondary)]"
         >
           {renderInline(line.slice(2), `bq-${i}`, false)}
         </blockquote>
       );
     } else {
       elements.push(
-        <p key={i} className="my-1 text-xs leading-relaxed text-[var(--pw-ink)] max-w-[70ch]">
+        <p key={i} className="my-1 text-xs leading-relaxed text-[var(--ob-ink)] max-w-[70ch]">
           {renderInline(line, `p-${i}`)}
         </p>
       );

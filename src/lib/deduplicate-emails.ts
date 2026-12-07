@@ -119,7 +119,7 @@ export async function deduplicateExistingEmails(
 
   const lines: string[] = [
     `================================================================================`,
-    `PATCHWORK DATABASE MIGRATION: DUPLICATE EMAIL AUDIT REPORT`,
+    `TICKETS BY ODDBRICK DATABASE MIGRATION: DUPLICATE EMAIL AUDIT REPORT`,
     `Generated at: ${new Date().toISOString()}`,
     `Duplicate email groups resolved: ${resolutions.length}`,
     `Total duplicate accounts renamed: ${totalRenamed}`,

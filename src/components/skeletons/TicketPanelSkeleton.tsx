@@ -9,9 +9,9 @@ export function TicketPanelSkeleton() {
       variant="panel"
       data-testid="ticket-panel-skeleton"
       aria-hidden="true"
-      className="flex h-full flex-col bg-[var(--pw-surface)]"
+      className="flex h-full flex-col bg-[var(--ob-surface)]"
     >
-      <div className="flex items-center justify-between border-b border-[var(--pw-border)] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-[var(--ob-border)] px-4 py-3">
         <Skeleton className="h-5 w-16" />
         <div className="flex items-center gap-2">
           <Skeleton className="h-7 w-16" />
@@ -38,18 +38,18 @@ export function TicketPanelSkeleton() {
             <SkeletonChip width={56} height={18} />
             <SkeletonChip width={64} height={18} />
           </div>
-          <Surface variant="card" className="rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3">
+          <Surface variant="card" className="rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3">
             <SkeletonText lines={4} lineHeightClass="h-3" />
           </Surface>
         </div>
 
-        <div className="border-t border-[var(--pw-border)] pt-4 space-y-3">
+        <div className="border-t border-[var(--ob-border)] pt-4 space-y-3">
           <Skeleton className="h-3.5 w-24" />
           {[0, 1].map((idx) => (
             <Surface
               key={idx}
               variant="card"
-              className="flex items-start gap-2.5 rounded border border-[var(--pw-border)] bg-[var(--pw-bg)] p-3"
+              className="flex items-start gap-2.5 rounded border border-[var(--ob-border)] bg-[var(--ob-bg)] p-3"
             >
               <SkeletonCircle size={24} />
               <div className="flex-1 space-y-2">

@@ -6,12 +6,12 @@ export default function IntakeLoading() {
       variant="page"
       aria-label="Loading intake form"
       aria-busy="true"
-      className="min-h-screen bg-[var(--pw-bg)] flex items-center justify-center p-4"
+      className="min-h-screen bg-[var(--ob-bg)] flex items-center justify-center p-4"
     >
       <Surface
         variant="card"
         aria-hidden="true"
-        className="w-full max-w-lg rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] p-6 space-y-3"
+        className="w-full max-w-lg rounded-lg border border-[var(--ob-border)] bg-[var(--ob-surface)] p-6 space-y-3"
       >
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-3 w-full" />

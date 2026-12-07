@@ -45,7 +45,7 @@ export async function checkMinioBucketReachable({
   region = "us-east-1",
   accessKeyId = "minioadmin",
   secretAccessKey = "minioadmin",
-  bucket = "patchwork",
+  bucket = "oddbrick-tickets",
 }) {
   const s3 = createS3Client({ endpoint, region, accessKeyId, secretAccessKey });
   try {
@@ -129,7 +129,7 @@ export async function setupMinioBucketAndVerify({
   region = "us-east-1",
   accessKeyId = "minioadmin",
   secretAccessKey = "minioadmin",
-  bucket = "patchwork",
+  bucket = "oddbrick-tickets",
 }) {
   await ensureMinioServerRunning({
     projectDir,
@@ -150,8 +150,8 @@ export async function setupMinioBucketAndVerify({
   }
 
   // Verify read/write with a test object
-  const probeKey = `.patchwork-setup-probe-${Date.now()}.txt`;
-  const probeContent = `patchwork-probe-${Date.now()}`;
+  const probeKey = `.oddbrick-tickets-setup-probe-${Date.now()}.txt`;
+  const probeContent = `oddbrick-tickets-probe-${Date.now()}`;
 
   await s3.send(
     new PutObjectCommand({
@@ -208,7 +208,7 @@ export async function verifyPresignedUrlsWork({
   region = "us-east-1",
   accessKeyId,
   secretAccessKey,
-  bucket = "patchwork",
+  bucket = "oddbrick-tickets",
 }) {
   const publicClient = createS3Client({
     endpoint: publicUrl,
@@ -216,7 +216,7 @@ export async function verifyPresignedUrlsWork({
     accessKeyId,
     secretAccessKey,
   });
-  const key = `.patchwork-presign-probe-${Date.now()}.txt`;
+  const key = `.oddbrick-tickets-presign-probe-${Date.now()}.txt`;
   const payload = `presign-${Date.now()}`;
 
   const putUrl = await getSignedUrl(
