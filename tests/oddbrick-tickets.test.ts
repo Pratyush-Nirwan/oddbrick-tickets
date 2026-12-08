@@ -2385,6 +2385,12 @@ startxref
       field: "email",
       message: "This email is already used by another user.",
     });
+
+    // Postgres codes 22P02 (invalid UUID) and 22021 (invalid UTF-8 / null byte) return 400 instead of 500
+    const resPg22P02 = handleApiError({ code: "22P02" });
+    expect(resPg22P02.status).toBe(400);
+    const resPg22021 = handleApiError({ code: "22021" });
+    expect(resPg22021.status).toBe(400);
   }, 90000);
 });
 

@@ -284,7 +284,7 @@ export async function uploadTicketAttachment(
   }
 
   const extractedText = await extractAttachmentText(
-    input.filename,
+    safeName,
     input.contentType,
     input.buffer
   );
@@ -297,7 +297,7 @@ export async function uploadTicketAttachment(
         orgId: ticket.orgId,
         teamId: ticket.teamId,
         uploaderId: actorId,
-        filename: input.filename.trim(),
+        filename: safeName,
         contentType: input.contentType,
         sizeBytes: input.buffer.byteLength,
         storageKey,

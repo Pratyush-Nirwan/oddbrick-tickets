@@ -106,6 +106,20 @@ export function handleApiError(err: unknown): NextResponse {
     errWithCode.originalError?.code ||
     errWithCode.cause?.code;
 
+  if (pgCode === "22P02") {
+    return NextResponse.json(
+      { error: "Invalid identifier format.", code: "INVALID_INPUT" },
+      { status: 400 }
+    );
+  }
+
+  if (pgCode === "22021") {
+    return NextResponse.json(
+      { error: "Invalid character in input.", code: "INVALID_INPUT" },
+      { status: 400 }
+    );
+  }
+
   if (pgCode === "23505") {
     return NextResponse.json(
       {

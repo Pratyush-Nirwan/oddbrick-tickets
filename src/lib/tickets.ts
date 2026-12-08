@@ -629,6 +629,8 @@ export async function moveTicket(
 
   if (isSameColumn) {
     const { updated, desiredIndex } = await db.transaction(async (tx) => {
+      // Serialize concurrent column/position rewrites per board to prevent 40P01 deadlocks
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${ticket.boardId}))`);
       const colTickets = await tx
         .select()
         .from(tickets)
@@ -677,6 +679,8 @@ export async function moveTicket(
     return updated;
   } else {
     const { updated, desiredIndex, domainEvent } = await db.transaction(async (tx) => {
+      // Serialize concurrent column/position rewrites per board to prevent 40P01 deadlocks
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${ticket.boardId}))`);
       const sourceTickets = await tx
         .select()
         .from(tickets)

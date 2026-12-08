@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+- **Security:** Return HTTP 400 on invalid UUIDs or null bytes, sanitize attachment filenames in DB, and serialize board ticket moves.
+
 ## [v0.9.0-beta] - 2026-12-03
 
 ### Highlights
