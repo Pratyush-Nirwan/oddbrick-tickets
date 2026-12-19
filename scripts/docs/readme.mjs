@@ -96,6 +96,7 @@ export function renderReadme(repoRoot = DEFAULT_REPO_ROOT) {
     `![Platforms Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2563EB?style=flat-square)`,
     `![Status ${channel}](https://img.shields.io/badge/status-${encodeURIComponent(channel)}-D97706?style=flat-square)`,
     `[![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/oddbrick-tickets.openrepos.org.json&style=flat-square)](https://oddbrick-tickets.openrepos.org/)`,
+    `[![Listed on Open Source Alternative](https://opensourcealternative.dev/badges/listed.svg)](https://opensourcealternative.dev/)`,
   ].join(" ");
 
   const quickLinks = [
